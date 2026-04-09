@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journey Failure Map · Credit Direct BNPL Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1E3C;
+    --navy-mid: #162849;
+    --cream: #FAFAF5;
+    --muted: #F0EDE4;
+    --text: #1A1A2E;
+    --text-muted: #6B7080;
+    --border: #E2DDD4;
+    --white: #FFFFFF;
+
+    --onboard: #D97706;
+    --onboard-light: #FEF3E2;
+    --payment: #C42B2B;
+    --payment-light: #FDF0EF;
+    --offer: #6B7080;
+    --offer-light: #F4F4F6;
+    --technical: #1A6DB8;
+    --technical-light: #EBF3FC;
+    --unspec: #4B5563;
+    --unspec-light: #F1F3F5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+
+  /* ── NAV ── */
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .topnav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 28px; height: 28px; border-radius: 6px; background: linear-gradient(135deg,#E8521A,#C4420E); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: white; }
+  .logo-text { font-size: 13px; font-weight: 600; color: #fff; }
+  .logo-sub { font-size: 10.5px; color: rgba(255,255,255,0.4); margin-top: -2px; }
+  .topnav-links { display: flex; align-items: center; gap: 2px; }
+  .topnav-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 12.5px; padding: 6px 11px; border-radius: 6px; transition: all 0.18s; font-weight: 500; }
+  .topnav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+  .topnav-links a.active { color: white; background: rgba(232,82,26,0.8); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 4rem 2.5rem 0;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 79px,
+      rgba(255,255,255,0.025) 79px,
+      rgba(255,255,255,0.025) 80px
+    );
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-breadcrumb { font-size: 11.5px; color: rgba(255,255,255,0.35); margin-bottom: 1.5rem; letter-spacing: 0.3px; }
+  .hero-breadcrumb a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  .hero-breadcrumb a:hover { color: white; }
+  .hero-breadcrumb span { color: #E8521A; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(196,43,43,0.15); border: 1px solid rgba(196,43,43,0.3); color: #E05454; font-size: 11px; font-weight: 600; padding: 5px 13px; border-radius: 20px; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 1rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.4rem); color: white; font-weight: 700; line-height: 1.1; margin-bottom: 0.75rem; }
+  .hero-desc { color: rgba(255,255,255,0.5); font-size: 15px; max-width: 560px; line-height: 1.7; font-weight: 300; margin-bottom: 2.5rem; }
+
+  .hero-stats-bar {
+    display: flex; gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin: 0 -2.5rem;
+  }
+  .hstat { flex: 1; padding: 1.1rem 2rem; border-right: 1px solid rgba(255,255,255,0.08); }
+  .hstat:last-child { border-right: none; }
+  .hstat-val { font-family: 'DM Mono', monospace; font-size: 1.5rem; color: white; font-weight: 500; line-height: 1; }
+  .hstat-val small { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+  .hstat-label { font-size: 10.5px; color: rgba(255,255,255,0.35); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ── LAYOUT ── */
+  .page-wrap { max-width: 1100px; margin: 0 auto; padding: 3.5rem 2.5rem; }
+  .two-col { display: grid; grid-template-columns: 1fr 340px; gap: 2.5rem; align-items: start; }
+  .section-block { margin-bottom: 3rem; }
+  .sec-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; color: var(--text-muted); margin-bottom: 0.4rem; }
+  .sec-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); font-weight: 700; margin-bottom: 0.5rem; }
+  .sec-body { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── EVIDENCE BOX ── */
+  .evidence-box {
+    background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.5rem; margin-bottom: 2rem;
+  }
+  .evidence-box-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-muted); margin-bottom: 1rem; }
+  .evidence-counts { display: flex; gap: 0; }
+  .ecount { flex: 1; padding: 0.8rem 1rem; border-right: 1px solid var(--border); }
+  .ecount:last-child { border-right: none; }
+  .ecount-val { font-family: 'DM Mono', monospace; font-size: 1.4rem; font-weight: 500; color: var(--navy); line-height: 1; }
+  .ecount-label { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow-section { background: var(--navy); padding: 3.5rem 0; margin: 0 -2.5rem; }
+  .flow-inner { max-width: 1100px; margin: 0 auto; padding: 0 2.5rem; }
+  .flow-header { margin-bottom: 2.5rem; }
+  .flow-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: white; font-weight: 700; margin-bottom: 0.3rem; }
+  .flow-sub { font-size: 13.5px; color: rgba(255,255,255,0.4); }
+
+  .flow-track {
+    display: flex; align-items: stretch; gap: 0;
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden;
+  }
+  .flow-stage {
+    flex: 1; padding: 1.5rem 1.25rem; position: relative;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.2s; cursor: default;
+  }
+  .flow-stage:last-child { border-right: none; }
+  .flow-stage:hover { background: rgba(255,255,255,0.04); }
+
+  .fs-name { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.75rem; }
+  .fs-bar-wrap { height: 4px; background: rgba(255,255,255,0.07); border-radius: 2px; margin-bottom: 0.75rem; overflow: hidden; }
+  .fs-bar { height: 100%; border-radius: 2px; transition: width 1s ease; }
+  .fs-count { font-family: 'DM Mono', monospace; font-size: 2rem; color: white; font-weight: 500; line-height: 1; margin-bottom: 3px; }
+  .fs-sub { font-size: 11px; color: rgba(255,255,255,0.35); margin-bottom: 0.75rem; }
+  .fs-users { display: flex; flex-direction: column; gap: 4px; }
+  .fs-user { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.4; }
+
+  /* Stage colours */
+  .fs-onboard .fs-name { color: var(--onboard); }
+  .fs-onboard .fs-bar { background: var(--onboard); width: 40%; }
+  .fs-payment .fs-name { color: #E05454; }
+  .fs-payment .fs-bar { background: #E05454; width: 100%; }
+  .fs-offer .fs-name { color: rgba(255,255,255,0.3); }
+  .fs-offer .fs-bar { background: rgba(255,255,255,0.15); width: 0%; }
+  .fs-offer .fs-count { color: rgba(255,255,255,0.3); }
+  .fs-technical .fs-name { color: #4A9AE0; }
+  .fs-technical .fs-bar { background: #4A9AE0; width: 20%; }
+  .fs-unspec .fs-name { color: rgba(255,255,255,0.4); }
+  .fs-unspec .fs-bar { background: rgba(255,255,255,0.3); width: 20%; }
+
+  /* ── STAGE CARDS ── */
+  .stage-cards { display: flex; flex-direction: column; gap: 1.25rem; }
+  .stage-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+  }
+  .stage-card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--border);
+    cursor: pointer; user-select: none; transition: background 0.15s;
+  }
+  .stage-card-head:hover { background: var(--muted); }
+  .sch-left { display: flex; align-items: center; gap: 12px; }
+  .stage-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+  .stage-name-text { font-size: 14px; font-weight: 700; color: var(--navy); }
+  .stage-count-pill { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+  .stage-chevron { font-size: 12px; color: var(--text-muted); transition: transform 0.25s; }
+  .stage-card.open .stage-chevron { transform: rotate(180deg); }
+
+  .stage-card-body { display: none; padding: 1.5rem; border-top: 1px solid var(--border); }
+  .stage-card.open .stage-card-body { display: block; }
+
+  /* Colour variants */
+  .sc-onboard .stage-badge { background: var(--onboard-light); color: var(--onboard); }
+  .sc-onboard .stage-count-pill { background: var(--onboard-light); color: var(--onboard); }
+  .sc-payment .stage-badge { background: var(--payment-light); color: var(--payment); }
+  .sc-payment .stage-count-pill { background: var(--payment-light); color: var(--payment); }
+  .sc-offer .stage-badge { background: var(--offer-light); color: var(--offer); }
+  .sc-offer .stage-count-pill { background: var(--offer-light); color: var(--offer); }
+  .sc-technical .stage-badge { background: var(--technical-light); color: var(--technical); }
+  .sc-technical .stage-count-pill { background: var(--technical-light); color: var(--technical); }
+  .sc-unspec .stage-badge { background: var(--unspec-light); color: var(--unspec); }
+  .sc-unspec .stage-count-pill { background: var(--unspec-light); color: var(--unspec); }
+
+  /* ── QUOTES ── */
+  .quote-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .quote-item { border-left: 3px solid; border-radius: 0 8px 8px 0; padding: 0.9rem 1.1rem; }
+  .quote-item p { font-size: 13.5px; font-style: italic; color: var(--navy); line-height: 1.65; margin-bottom: 5px; }
+  .quote-item .qa { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .sc-onboard .quote-item { border-left-color: var(--onboard); background: var(--onboard-light); }
+  .sc-onboard .quote-item .qa { color: var(--onboard); }
+  .sc-payment .quote-item { border-left-color: var(--payment); background: var(--payment-light); }
+  .sc-payment .quote-item .qa { color: var(--payment); }
+  .sc-technical .quote-item { border-left-color: var(--technical); background: var(--technical-light); }
+  .sc-technical .quote-item .qa { color: var(--technical); }
+  .sc-unspec .quote-item { border-left-color: #9CA3AF; background: #F9FAFB; }
+  .sc-unspec .quote-item .qa { color: #6B7280; }
+
+  .respondent-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0.6rem 0; border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .respondent-row:last-child { border-bottom: none; }
+  .r-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .r-name { font-weight: 600; color: var(--navy); flex: 1; }
+  .r-desc { font-size: 12px; color: var(--text-muted); }
+
+  .fix-box { background: var(--muted); border-radius: 10px; padding: 1rem 1.25rem; margin-top: 1rem; }
+  .fix-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 5px; }
+  .fix-text { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+
+  .zero-state { background: var(--offer-light); border: 1px dashed #D1D5DB; border-radius: 10px; padding: 1.25rem; text-align: center; }
+  .zero-state p { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
+
+  /* ── SIDEBAR ── */
+  .sidebar-sticky { position: sticky; top: 76px; }
+
+  .persona-dist {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; margin-bottom: 1.25rem;
+  }
+  .pd-head { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); }
+  .pd-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); }
+  .pd-row { display: flex; align-items: center; gap: 10px; padding: 0.8rem 1.25rem; border-bottom: 1px solid var(--border); }
+  .pd-row:last-child { border-bottom: none; }
+  .pd-color { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .pd-name { font-size: 13px; color: var(--text); flex: 1; font-weight: 500; }
+  .pd-count { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 600; color: var(--navy); }
+  .pd-bar-wrap { width: 60px; height: 6px; background: var(--muted); border-radius: 3px; overflow: hidden; flex-shrink: 0; }
+  .pd-bar { height: 100%; border-radius: 3px; }
+
+  .method-card {
+    background: var(--navy); border-radius: 14px;
+    padding: 1.5rem; margin-bottom: 1.25rem;
+  }
+  .mc-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.35); margin-bottom: 0.75rem; }
+  .mc-rule { padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 12.5px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+  .mc-rule:last-child { border-bottom: none; }
+  .mc-rule strong { color: rgba(255,255,255,0.85); font-weight: 600; display: block; margin-bottom: 1px; }
+
+  .what-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem;
+  }
+  .wc-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .wc-p { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 0.6rem; }
+  .wc-p:last-child { margin-bottom: 0; }
+
+  /* ── FOOTER ── */
+  .site-footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.06); padding: 3rem 2.5rem; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-persona-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 2rem; }
+  .fp-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 1rem 1.1rem; text-decoration: none; display: block; transition: all 0.18s; }
+  .fp-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+  .fp-card.current { border-color: #E8521A; background: rgba(232,82,26,0.1); }
+  .fp-num { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.3); margin-bottom: 4px; }
+  .fp-name { font-size: 12.5px; font-weight: 600; color: white; margin-bottom: 3px; }
+  .fp-count { font-size: 11px; color: rgba(255,255,255,0.35); }
+  .footer-meta { padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.07); font-size: 11.5px; color: rgba(255,255,255,0.25); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .sidebar-sticky { position: static; }
+    .flow-track { flex-wrap: wrap; }
+    .flow-stage { flex: 1 1 45%; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  }
+  @media (max-width: 600px) {
+    .topnav-links { display: none; }
+    .hero { padding: 3rem 1.5rem 0; }
+    .hero-stats-bar { flex-wrap: wrap; }
+    .hstat { flex: 1 1 50%; }
+    .page-wrap { padding: 2.5rem 1.5rem; }
+    .flow-section { margin: 0 -1.5rem; }
+    .flow-inner { padding: 0 1.5rem; }
+    .flow-stage { flex: 1 1 100%; }
+    .evidence-counts { flex-wrap: wrap; }
+    .ecount { flex: 1 1 50%; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="index.html" class="topnav-logo">
+    <div class="logo-mark">CD</div>
+    <div>
+      <div class="logo-text">Credit Direct</div>
+      <div class="logo-sub">BNPL Handbook</div>
+    </div>
+  </a>
+  <div class="topnav-links">
+    <a href="index.html">Home</a>
+    <a href="persona-1-impulse-buyer.html">impulse buyer</a>
+    <a href="persona-2-necessity-driven-professional.html">Necessity-Driven Pro</a>
+    <a href="persona-3-Cashflow-Optimizer .html">Cashflow Optimizer </a>
+    <a href="persona-4-skeptical-first-timer.html">Skeptical First-Timer</a>
+    <a href="persona-5-convenience-shopper.html">Convenience Shopper</a>
+    <a href="journey-map.html" class="active">Journey Map</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-breadcrumb">
+      <a href="index.html">Home</a> → <span>Journey Failure Map</span>
+    </div>
+    <div class="hero-eyebrow">Operational Failure Analysis</div>
+    <h1 class="hero-title">Journey Failure Map</h1>
+    <p class="hero-desc">A stage-by-stage breakdown of where users dropped off in the Credit Direct checkout flow, and what issue patterns were present at each point. Based on 9 recorded drop-off moments across 20 respondents.</p>
+  </div>
+  <div class="hero-stats-bar" style="margin-left:-2.5rem; margin-right:-2.5rem;">
+    <div class="hstat" style="padding-left:2.5rem;">
+      <div class="hstat-val">9</div>
+      <div class="hstat-label">Drop-off Moments</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val">9</div>
+      <div class="hstat-label">Confusion Points</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val">8</div>
+      <div class="hstat-label">Improvement Needs</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val">0</div>
+      <div class="hstat-label">Trust Issues Recorded</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val">4</div>
+      <div class="hstat-label">Distinct Failure Stages</div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW TRACK -->
+<section class="flow-section">
+  <div class="flow-inner">
+    <div class="flow-header">
+      <div class="flow-title">Drop-off Distribution by Stage</div>
+      <div class="flow-sub">9 drop-off moments mapped across the checkout journey. Bar height represents share of total drop-offs.</div>
+    </div>
+    <div class="flow-track">
+
+      <div class="flow-stage fs-onboard">
+        <div class="fs-name">Onboarding</div>
+        <div class="fs-bar-wrap"><div class="fs-bar" style="width:40%"></div></div>
+        <div class="fs-count">2</div>
+        <div class="fs-sub">drop-off moments</div>
+        <div class="fs-users">
+          <div class="fs-user">OLAWALE GABRIEL</div>
+          <div class="fs-user">EREAYOMI NEWSONG</div>
+        </div>
+      </div>
+
+      <div class="flow-stage fs-payment" style="background:rgba(196,43,43,0.05)">
+        <div class="fs-name">Payment Page ← Highest</div>
+        <div class="fs-bar-wrap"><div class="fs-bar" style="width:100%"></div></div>
+        <div class="fs-count">5</div>
+        <div class="fs-sub">drop-off moments</div>
+        <div class="fs-users">
+          <div class="fs-user">Ayomide Oduniyi</div>
+          <div class="fs-user">ISAAC AYO</div>
+          <div class="fs-user">ONWAYAMI SEFINAT</div>
+          <div class="fs-user">Babagana Muhammad</div>
+          <div class="fs-user">AFOLAKE ABIODUN</div>
+        </div>
+      </div>
+
+      <div class="flow-stage fs-offer">
+        <div class="fs-name">Offer</div>
+        <div class="fs-bar-wrap"><div class="fs-bar" style="width:0%"></div></div>
+        <div class="fs-count">0</div>
+        <div class="fs-sub">drop-off moments</div>
+        <div class="fs-users">
+          <div class="fs-user" style="color:rgba(255,255,255,0.2)">No direct evidence</div>
+        </div>
+      </div>
+
+      <div class="flow-stage fs-technical">
+        <div class="fs-name">Technical</div>
+        <div class="fs-bar-wrap"><div class="fs-bar" style="width:20%"></div></div>
+        <div class="fs-count">1</div>
+        <div class="fs-sub">drop-off moments</div>
+        <div class="fs-users">
+          <div class="fs-user">DORCAS YEMISI</div>
+        </div>
+      </div>
+
+      <div class="flow-stage fs-unspec">
+        <div class="fs-name">Unspecified</div>
+        <div class="fs-bar-wrap"><div class="fs-bar" style="width:20%"></div></div>
+        <div class="fs-count">1</div>
+        <div class="fs-sub">drop-off moments</div>
+        <div class="fs-users">
+          <div class="fs-user">OBIAGELI FAVOUR</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="page-wrap">
+  <div class="two-col">
+
+    <!-- LEFT: STAGE DETAIL -->
+    <div>
+
+      <div class="section-block">
+        <div class="sec-label">Evidence Base</div>
+        <div class="sec-title">Issue Taxonomy</div>
+        <div class="sec-body" style="margin-bottom:1.25rem;">All issues were sourced from the issues analysis dataset. Only <code style="font-family:'DM Mono',monospace;font-size:12px;background:var(--muted);padding:1px 5px;border-radius:4px;">dropoff_moment</code> entries were used for stage assignment. Mapping was done from explicit wording in each issue statement, with Payment treated as its own stage.</div>
+        <div class="evidence-box">
+          <div class="evidence-box-title">Issue Count by Type</div>
+          <div class="evidence-counts">
+            <div class="ecount">
+              <div class="ecount-val" style="color:#C42B2B">9</div>
+              <div class="ecount-label">Drop-off Moments</div>
+            </div>
+            <div class="ecount">
+              <div class="ecount-val" style="color:#D97706">9</div>
+              <div class="ecount-label">Confusion Points</div>
+            </div>
+            <div class="ecount">
+              <div class="ecount-val" style="color:#1A6DB8">8</div>
+              <div class="ecount-label">Improvement Needs</div>
+            </div>
+            <div class="ecount">
+              <div class="ecount-val" style="color:#6B7080">0</div>
+              <div class="ecount-label">Trust Issues</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE ACCORDION CARDS -->
+      <div class="section-block">
+        <div class="sec-label">Stage-by-Stage Breakdown</div>
+        <div class="sec-title">Five Critical Stages with Evidence</div>
+        <p class="sec-body" style="margin-bottom:1.5rem;">Each stage is expanded with direct respondent quotes, affected users, and fix focus areas. Only data present in the source dataset is shown.</p>
+
+        <div class="stage-cards">
+
+          <!-- STAGE 1: ONBOARDING -->
+          <div class="stage-card sc-onboard open" id="card-onboard">
+            <div class="stage-card-head" onclick="toggleCard('card-onboard')">
+              <div class="sch-left">
+                <div class="stage-badge">01</div>
+                <div class="stage-name-text">Onboarding</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="stage-count-pill">2 drop-offs</span>
+                <span class="stage-chevron">▼</span>
+              </div>
+            </div>
+            <div class="stage-card-body">
+              <p style="font-size:13.5px;color:var(--text-muted);line-height:1.65;margin-bottom:1.25rem;">Issues at the onboarding stage centred on repetitive data entry for returning users, and employment-type mismatch where the form only accommodated salaried workers — leaving contract and remote staff without a valid path.</p>
+
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:0.6rem;">Direct Quotes</div>
+              <div class="quote-list">
+                <div class="quote-item">
+                  <p>"I didn't like the fact that I have to input my names and phone number and other details multiple times. I believe since I registered before, you guys should have all the details. I already input my details when going through the Credit Direct process."</p>
+                  <div class="qa">— OLAWALE GABRIEL</div>
+                </div>
+                <div class="quote-item">
+                  <p>"I feel there were a lot of restrictions… we were on a salaried employment whereas, I was a remote contract staff…"</p>
+                  <div class="qa">— EREAYOMI NEWSONG</div>
+                </div>
+              </div>
+
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:0.5rem;">Affected Respondents</div>
+              <div style="margin-bottom:1.25rem;">
+                <div class="respondent-row">
+                  <div class="r-dot" style="background:var(--onboard)"></div>
+                  <div class="r-name">OLAWALE GABRIEL</div>
+                  <div class="r-desc">Private company employee — repeated data entry friction</div>
+                </div>
+                <div class="respondent-row">
+                  <div class="r-dot" style="background:var(--onboard)"></div>
+                  <div class="r-name">EREAYOMI NEWSONG</div>
+                  <div class="r-desc">Lawyer (self-employed) — employment classification mismatch</div>
+                </div>
+              </div>
+
+              <div class="fix-box">
+                <div class="fix-label">Fix Focus</div>
+                <div class="fix-text">Data persistence for returning users, fewer repeated fields, and inclusive employment-path handling that accommodates contract, freelance, and remote workers — not just salary earners.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 2: PAYMENT PAGE -->
+          <div class="stage-card sc-payment open" id="card-payment">
+            <div class="stage-card-head" onclick="toggleCard('card-payment')">
+              <div class="sch-left">
+                <div class="stage-badge">02</div>
+                <div class="stage-name-text">Payment Page <span style="font-size:11px;font-weight:400;color:var(--payment);margin-left:4px;">← Most Critical</span></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="stage-count-pill">5 drop-offs</span>
+                <span class="stage-chevron">▼</span>
+              </div>
+            </div>
+            <div class="stage-card-body">
+              <p style="font-size:13.5px;color:var(--text-muted);line-height:1.65;margin-bottom:1.25rem;">The payment page is the single largest failure point in the journey — 5 of 9 recorded drop-off moments occur here. Issues include bank linking failures, blank page redirects, silent spinning loaders with no error feedback, and hidden eligibility criteria (6-month statement requirement) that disqualified users without notification.</p>
+
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:0.6rem;">Direct Quotes</div>
+              <div class="quote-list">
+                <div class="quote-item">
+                  <p>"I was having issues at the beginning connecting my GTB to your platform. It's the only difficult part of the process. The first time I tried, I was directed to a blank page showing me to create an account for business owner."</p>
+                  <div class="qa">— OLAWALE GABRIEL</div>
+                </div>
+                <div class="quote-item">
+                  <p>"That is the annoying part because there was no error message. I had to figure out what went wrong by myself. It was just rolling and rolling. I spent 2 days trying to figure out what went wrong and I kept on trying and it was very annoying."</p>
+                  <div class="qa">— Ayomide Oduniyi</div>
+                </div>
+                <div class="quote-item">
+                  <p>"Apparently, it was because the statement of the account I was using which was my salary account was not up to six months. If from the very first time, an error just showed telling me I wasn't qualified, it would have saved me the stress and time."</p>
+                  <div class="qa">— Ayomide Oduniyi</div>
+                </div>
+                <div class="quote-item">
+                  <p>"The downpayment process was stressful and I would have dropped off if I had other alternatives."</p>
+                  <div class="qa">— FRANKLIN CHUKWUDI</div>
+                </div>
+                <div class="quote-item">
+                  <p>"The point where I was asked to link my ATM card was also taking our time and really delaying us."</p>
+                  <div class="qa">— EREAYOMI NEWSONG</div>
+                </div>
+              </div>
+
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:0.5rem;">Affected Respondents</div>
+              <div style="margin-bottom:1.25rem;">
+                <div class="respondent-row">
+                  <div class="r-dot" style="background:var(--payment)"></div>
+                  <div class="r-name">Ayomide Oduniyi</div>
+                  <div class="r-desc">Silent failure — 2-day troubleshooting, no error message shown</div>
+                </div>
+                <div class="respondent-row">
+                  <div class="r-dot" style="background:var(--payment)"></div>
+                  <div class="r-name">ISAAC AYO</div>
+                  <div class="r-desc">Payment friction at downpayment stage</div>
+                </div>
+                <div class="respondent-row">
+                  <div class="r-dot" style="background:var(--payment)"></div>
+                  <div class="r-name">ONWAYAMI SEFINAT</div>
+                  <div class="r-desc">Payment page drop-off moment</div>
+                </div>
+                <div class="respondent-row">
+                  <div class="r-dot" style="background:var(--payment)"></div>
+                  <div class="r-name">Babagana Muhammad</div>
+                  <div class="r-desc">Payment page drop-off moment</div>
+                </div>
+                <div class="respondent-row">
+                  <div class="r-dot" style="background:var(--payment)"></div>
+                  <div class="r-name">AFOLAKE ABIODUN</div>
+                  <div class="r-desc">Payment page drop-off moment</div>
+                </div>
+              </div>
+
+              <div class="fix-box" style="background:#FDF0EF;border:1px solid #FCCACA;">
+                <div class="fix-label" style="color:#B91C1C;">Fix Focus — Highest Priority</div>
+                <div class="fix-text">Payment-page reliability across bank linking and card/debit flows; clear error states at every failure point; transparent eligibility criteria surfaced <em>before</em> users invest time in the flow (e.g. 6-month statement requirement shown upfront); and graceful recovery paths when bank connections fail.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 3: OFFER -->
+          <div class="stage-card sc-offer" id="card-offer">
+            <div class="stage-card-head" onclick="toggleCard('card-offer')">
+              <div class="sch-left">
+                <div class="stage-badge">03</div>
+                <div class="stage-name-text">Offer</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="stage-count-pill">0 drop-offs</span>
+                <span class="stage-chevron">▼</span>
+              </div>
+            </div>
+            <div class="stage-card-body">
+              <div class="zero-state">
+                <p>No direct <code style="font-family:'DM Mono',monospace;font-size:12px;">dropoff_moment</code> entries in the source dataset map to an offer-stage failure. This stage has no confirmed drop-off evidence and is presented as-is to avoid inferring counts without direct data support.</p>
+                <p style="margin-top:0.75rem;font-size:12.5px;color:#9CA3AF;">Fix focus: Keep monitoring via future data capture. Do not infer counts without direct evidence.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 4: TECHNICAL -->
+          <div class="stage-card sc-technical" id="card-technical">
+            <div class="stage-card-head" onclick="toggleCard('card-technical')">
+              <div class="sch-left">
+                <div class="stage-badge">04</div>
+                <div class="stage-name-text">Technical</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="stage-count-pill">1 drop-off</span>
+                <span class="stage-chevron">▼</span>
+              </div>
+            </div>
+            <div class="stage-card-body">
+              <p style="font-size:13.5px;color:var(--text-muted);line-height:1.65;margin-bottom:1.25rem;">One drop-off moment was recorded at the checkout entry stage due to a server-level technical failure. The respondent had no specific improvement suggestion — the failure was simply a system outage that interrupted the checkout start.</p>
+
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:0.6rem;">Direct Quote</div>
+              <div class="quote-list">
+                <div class="quote-item">
+                  <p>"None. But I was stuck at the checkout start stage."</p>
+                  <div class="qa">— DORCAS YEMISI</div>
+                </div>
+              </div>
+
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:0.5rem;">Affected Respondent</div>
+              <div style="margin-bottom:1.25rem;">
+                <div class="respondent-row">
+                  <div class="r-dot" style="background:var(--technical)"></div>
+                  <div class="r-name">DORCAS YEMISI</div>
+                  <div class="r-desc">Customer Service — stuck at checkout start, later redirected to alternative BNPL provider</div>
+                </div>
+              </div>
+
+              <div class="fix-box">
+                <div class="fix-label">Fix Focus</div>
+                <div class="fix-text">Checkout entry uptime and server reliability. Graceful error recovery that preserves user progress when a session is interrupted, rather than dropping them back to start.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 5: UNSPECIFIED -->
+          <div class="stage-card sc-unspec" id="card-unspec">
+            <div class="stage-card-head" onclick="toggleCard('card-unspec')">
+              <div class="sch-left">
+                <div class="stage-badge">05</div>
+                <div class="stage-name-text">Unspecified</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="stage-count-pill">1 drop-off</span>
+                <span class="stage-chevron">▼</span>
+              </div>
+            </div>
+            <div class="stage-card-body">
+              <p style="font-size:13.5px;color:var(--text-muted);line-height:1.65;margin-bottom:1.25rem;">One drop-off moment could not be assigned to a specific stage due to insufficient detail in the respondent's description. The user acknowledged something failed but could not identify where.</p>
+
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:0.6rem;">Direct Quote</div>
+              <div class="quote-list">
+                <div class="quote-item" style="border-left-color:#9CA3AF;background:#F9FAFB;">
+                  <p>"I just know it wasn't going…"</p>
+                  <div class="qa" style="color:#6B7280;">— OBIAGELI FAVOUR</div>
+                </div>
+              </div>
+
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:0.5rem;">Affected Respondent</div>
+              <div style="margin-bottom:1.25rem;">
+                <div class="respondent-row">
+                  <div class="r-dot" style="background:#9CA3AF"></div>
+                  <div class="r-name">OBIAGELI FAVOUR</div>
+                  <div class="r-desc">Student — cross-channel confusion (called store, sent online), process ultimately abandoned</div>
+                </div>
+              </div>
+
+              <div class="fix-box">
+                <div class="fix-label">Note</div>
+                <div class="fix-text">This drop-off is consistent with cross-channel confusion — the respondent was told to apply online after calling a physical store but could not navigate the process. Stage cannot be confirmed from the source data alone. Treat as unresolved in any quantitative analysis.</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /stage-cards -->
+      </div><!-- /section-block -->
+
+    </div><!-- /left col -->
+
+    <!-- RIGHT: SIDEBAR -->
+    <aside>
+      <div class="sidebar-sticky">
+
+        <div class="what-card" style="margin-bottom:1.25rem;">
+          <div class="wc-title">What This Map Is</div>
+          <p class="wc-p">A stage-by-stage breakdown of where users dropped off and what issue pattern was present at that point.</p>
+          <p class="wc-p">This is <strong>not</strong> a persona definition — it is a journey failure view. Personas explain user intent; this map isolates operational failure points.</p>
+          <p class="wc-p">Only <code style="font-family:'DM Mono',monospace;font-size:11.5px;background:var(--muted);padding:1px 4px;border-radius:3px;">dropoff_moment</code> entries were used for stage assignment.</p>
+        </div>
+
+        <!-- PERSONA DISTRIBUTION -->
+        <div class="persona-dist">
+          <div class="pd-head">
+            <div class="pd-title">Drop-offs by Persona</div>
+          </div>
+          <div class="pd-row">
+            <div class="pd-color" style="background:#6B35A8"></div>
+            <div class="pd-name">Aspirational Upgrader</div>
+            <div class="pd-bar-wrap"><div class="pd-bar" style="background:#6B35A8;width:80%"></div></div>
+            <div class="pd-count">4</div>
+          </div>
+          <div class="pd-row">
+            <div class="pd-color" style="background:#1A7B4B"></div>
+            <div class="pd-name">Essential Problem Solver</div>
+            <div class="pd-bar-wrap"><div class="pd-bar" style="background:#1A7B4B;width:60%"></div></div>
+            <div class="pd-count">3</div>
+          </div>
+          <div class="pd-row">
+            <div class="pd-color" style="background:#1A6DB8"></div>
+            <div class="pd-name">High-Stakes Planner</div>
+            <div class="pd-bar-wrap"><div class="pd-bar" style="background:#1A6DB8;width:40%"></div></div>
+            <div class="pd-count">2</div>
+          </div>
+          <div class="pd-row" style="background:var(--muted);">
+            <div class="pd-color" style="background:var(--border)"></div>
+            <div class="pd-name" style="font-weight:700;">Total</div>
+            <div class="pd-bar-wrap"><div class="pd-bar" style="background:var(--navy);width:100%"></div></div>
+            <div class="pd-count" style="font-weight:700;">9</div>
+          </div>
+        </div>
+
+        <!-- MAPPING RULES -->
+        <div class="method-card">
+          <div class="mc-label">Mapping Rules</div>
+          <div class="mc-rule">
+            <strong>Onboarding</strong>
+            Repeated data entry, restart flow, employment-form mismatch
+          </div>
+          <div class="mc-rule">
+            <strong>Payment Page</strong>
+            Bank linking, ATM-card step confusion, missing / unclear qualification feedback, payment failures, debit-reflection failures
+          </div>
+          <div class="mc-rule">
+            <strong>Technical</strong>
+            Checkout start and server reliability failures
+          </div>
+          <div class="mc-rule">
+            <strong>Unspecified</strong>
+            Insufficient detail to assign a stage from source wording
+          </div>
+        </div>
+
+        <!-- QUICK STAT CARD -->
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+          <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border);">
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);">Stage Summary</div>
+          </div>
+          <div style="padding:0.25rem 0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0.65rem 1.25rem;border-bottom:1px solid var(--border);">
+              <span style="font-size:13px;color:var(--text-muted);">Onboarding</span>
+              <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--onboard);">2 / 9</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0.65rem 1.25rem;border-bottom:1px solid var(--border);background:#FDF8F7;">
+              <span style="font-size:13px;font-weight:600;color:var(--payment);">Payment Page</span>
+              <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:700;color:var(--payment);">5 / 9</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0.65rem 1.25rem;border-bottom:1px solid var(--border);">
+              <span style="font-size:13px;color:var(--text-muted);">Offer</span>
+              <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--text-muted);">0 / 9</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0.65rem 1.25rem;border-bottom:1px solid var(--border);">
+              <span style="font-size:13px;color:var(--technical);">Technical</span>
+              <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--technical);">1 / 9</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0.65rem 1.25rem;">
+              <span style="font-size:13px;color:var(--text-muted);">Unspecified</span>
+              <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--unspec);">1 / 9</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </div><!-- /two-col -->
+</div><!-- /page-wrap -->
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:white;margin-bottom:1.5rem;font-weight:600;">Explore Personas</div>
+    <div class="footer-persona-grid">
+      <a href="persona-1-impulse-buyer.html" class="fp-card">
+        <div class="fp-num">01</div>
+        <div class="fp-name">impulse buyer</div>
+        <div class="fp-count">4 respondents · 20%</div>
+      </a>
+      <a href="persona-2-necessity-driven-professional.html" class="fp-card">
+        <div class="fp-num">02</div>
+        <div class="fp-name">Necessity-Driven Pro</div>
+        <div class="fp-count">4 respondents · 20%</div>
+      </a>
+      <a href="persona-3-Cashflow-Optimizer .html" class="fp-card">
+        <div class="fp-num">03</div>
+        <div class="fp-name">Cashflow Optimizer </div>
+        <div class="fp-count">4 respondents · 20%</div>
+      </a>
+      <a href="persona-4-skeptical-first-timer.html" class="fp-card">
+        <div class="fp-num">04</div>
+        <div class="fp-name">Skeptical First-Timer</div>
+        <div class="fp-count">5 respondents · 25%</div>
+      </a>
+      <a href="persona-5-convenience-shopper.html" class="fp-card">
+        <div class="fp-num">05</div>
+        <div class="fp-name">Convenience Shopper</div>
+        <div class="fp-count">3 respondents · 15%</div>
+      </a>
+      <div class="fp-card current">
+        <div class="fp-num">↳ Current</div>
+        <div class="fp-name">Journey Failure Map</div>
+        <div class="fp-count">9 drop-off moments</div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>April 07, 2026 · Product Discovery & User Research</span>
+      <span>Sample: 20 Credit Direct Checkout Users · Credit Direct BNPL Handbook</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>

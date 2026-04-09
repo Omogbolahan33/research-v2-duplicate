@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Direct Checkout Online Users</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1E3C;
+    --navy-mid: #162849;
+    --cream: #FAFAF5;
+    --muted: #F0EDE4;
+    --text: #1A1A2E;
+    --text-muted: #6B7080;
+    --border: #E2DDD4;
+    --white: #FFFFFF;
+
+    /* Persona accent palette */
+    --p1: #E8521A;
+    --p1-light: #FFF0EA;
+    --p2: #1A7B4B;
+    --p2-light: #E6F5EE;
+    --p3: #6B35A8;
+    --p3-light: #F0EAFA;
+    --p4: #C42B2B;
+    --p4-light: #FDF0EF;
+    --p5: #1A6DB8;
+    --p5-light: #EBF3FC;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+
+  /* ── TOP NAV ── */
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .topnav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: linear-gradient(135deg, #E8521A, #C4420E);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px; color: white; letter-spacing: -0.5px;
+  }
+  .logo-text { font-size: 13px; font-weight: 600; color: #fff; }
+  .logo-sub { font-size: 10.5px; color: rgba(255,255,255,0.4); margin-top: -2px; }
+  .topnav-links { display: flex; align-items: center; gap: 2px; }
+  .topnav-links a {
+    color: rgba(255,255,255,0.55); text-decoration: none; font-size: 12.5px;
+    padding: 6px 11px; border-radius: 6px; transition: all 0.18s; font-weight: 500;
+  }
+  .topnav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+  .topnav-links a.active { color: white; background: rgba(232,82,26,0.8); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 5rem 2.5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute; right: -60px; bottom: -80px;
+    font-family: 'Playfair Display', serif;
+    font-size: 340px; font-weight: 700; line-height: 1;
+    color: rgba(255,255,255,0.025); pointer-events: none; user-select: none;
+    letter-spacing: -10px;
+  }
+  .hero-inner { max-width: 900px; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.65); font-size: 11px; font-weight: 600;
+    padding: 5px 13px; border-radius: 20px; letter-spacing: 1.2px;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #E8521A; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    color: white; font-weight: 700; line-height: 1.1;
+    margin-bottom: 1.25rem; letter-spacing: -0.5px;
+  }
+  .hero-title em { font-style: italic; color: rgba(255,255,255,0.65); }
+  .hero-desc {
+    color: rgba(255,255,255,0.55); font-size: 16px;
+    max-width: 620px; line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 2rem;
+    padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-meta-item { }
+  .hero-meta-value { font-family: 'DM Mono', monospace; font-size: 1.5rem; color: white; font-weight: 500; line-height: 1; }
+  .hero-meta-value span { font-size: 0.85rem; color: rgba(255,255,255,0.4); }
+  .hero-meta-label { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+  /* ── SECTION SCAFFOLDING ── */
+  .section-wrap { max-width: 1100px; margin: 0 auto; padding: 4rem 2.5rem; }
+  .section-label {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.8px; color: var(--text-muted); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--navy); font-weight: 700; margin-bottom: 0.6rem; line-height: 1.2;
+  }
+  .section-sub { font-size: 15px; color: var(--text-muted); max-width: 560px; line-height: 1.65; margin-bottom: 3rem; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ── PERSONA CARDS ── */
+  .persona-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+
+  .persona-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    text-decoration: none; display: flex; flex-direction: column;
+    transition: transform 0.22s, box-shadow 0.22s;
+  }
+  .persona-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(15,30,60,0.1); }
+
+  .persona-card-top { padding: 1.5rem 1.5rem 1rem; position: relative; }
+  .persona-num {
+    font-family: 'DM Mono', monospace; font-size: 10.5px; font-weight: 500;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .persona-name {
+    font-family: 'Playfair Display', serif; font-size: 1.25rem;
+    color: var(--navy); font-weight: 700; line-height: 1.2; margin-bottom: 0.3rem;
+  }
+  .persona-tagline { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem; }
+
+  .persona-stats { display: flex; gap: 0; border-top: 1px solid var(--border); }
+  .pstat { flex: 1; padding: 0.85rem 1rem; border-right: 1px solid var(--border); }
+  .pstat:last-child { border-right: none; }
+  .pstat-val { font-family: 'DM Mono', monospace; font-size: 1.1rem; font-weight: 500; color: var(--navy); line-height: 1; }
+  .pstat-val small { font-size: 0.7rem; color: var(--text-muted); }
+  .pstat-label { font-size: 10px; color: var(--text-muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+  .persona-card-body { padding: 1rem 1.5rem 1.25rem; flex: 1; }
+  .persona-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; margin-bottom: 1rem; }
+  .persona-completion { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 1rem; }
+  .completion-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px;
+  }
+
+  .persona-cta {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 1.5rem; border-top: 1px solid var(--border);
+    font-size: 12.5px; font-weight: 600; transition: background 0.18s;
+  }
+  .persona-cta .arrow { font-size: 16px; transition: transform 0.18s; }
+  .persona-card:hover .persona-cta .arrow { transform: translateX(4px); }
+
+  /* Per-persona colours */
+  .pc-1 .persona-num { color: var(--p1); }
+  .pc-1 .persona-cta { color: var(--p1); background: var(--p1-light); }
+  .pc-1:hover .persona-cta { background: #FFE4D6; }
+  .pc-1 .persona-card-top { border-top: 3px solid var(--p1); }
+
+  .pc-2 .persona-num { color: var(--p2); }
+  .pc-2 .persona-cta { color: var(--p2); background: var(--p2-light); }
+  .pc-2:hover .persona-cta { background: #D5EEE1; }
+  .pc-2 .persona-card-top { border-top: 3px solid var(--p2); }
+
+  .pc-3 .persona-num { color: var(--p3); }
+  .pc-3 .persona-cta { color: var(--p3); background: var(--p3-light); }
+  .pc-3:hover .persona-cta { background: #E4D9F5; }
+  .pc-3 .persona-card-top { border-top: 3px solid var(--p3); }
+
+  .pc-4 .persona-num { color: var(--p4); }
+  .pc-4 .persona-cta { color: var(--p4); background: var(--p4-light); }
+  .pc-4:hover .persona-cta { background: #FAE0DF; }
+  .pc-4 .persona-card-top { border-top: 3px solid var(--p4); }
+
+  .pc-5 .persona-num { color: var(--p5); }
+  .pc-5 .persona-cta { color: var(--p5); background: var(--p5-light); }
+  .pc-5:hover .persona-cta { background: #D9E9F8; }
+  .pc-5 .persona-card-top { border-top: 3px solid var(--p5); }
+
+  /* ── METHODOLOGY STEPS ── */
+  .method-section { background: var(--navy); }
+  .method-inner { max-width: 1100px; margin: 0 auto; padding: 4rem 2.5rem; }
+  .method-header { margin-bottom: 3rem; }
+  .method-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; color: rgba(255,255,255,0.35); margin-bottom: 0.5rem; }
+  .method-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3vw, 2rem); color: white; font-weight: 700; margin-bottom: 0.6rem; }
+  .method-sub { font-size: 15px; color: rgba(255,255,255,0.45); max-width: 520px; line-height: 1.65; }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden; }
+  .step-cell {
+    background: rgba(255,255,255,0.02); padding: 1.4rem 1.5rem;
+    transition: background 0.18s;
+  }
+  .step-cell:hover { background: rgba(255,255,255,0.05); }
+  .step-num { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .step-title { font-size: 13.5px; font-weight: 600; color: white; line-height: 1.4; }
+  .step-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.5; }
+
+  /* ── DROP-OFF SECTION ── */
+  .dropoff-section { background: var(--muted); }
+  .dropoff-inner { max-width: 1100px; margin: 0 auto; padding: 4rem 2.5rem; }
+
+  .critical-banner {
+    background: var(--navy); border-radius: 14px; padding: 1.75rem 2rem;
+    margin-bottom: 2.5rem; display: flex; align-items: flex-start; gap: 1.25rem;
+  }
+  .critical-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+  .critical-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #E8521A; margin-bottom: 0.4rem; }
+  .critical-title { font-size: 15px; font-weight: 600; color: white; margin-bottom: 0.4rem; line-height: 1.4; }
+  .critical-body { font-size: 13.5px; color: rgba(255,255,255,0.55); line-height: 1.65; }
+  .critical-body strong { color: rgba(255,255,255,0.85); font-weight: 600; }
+
+  .stages-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .stage-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem 1.5rem;
+    border-left: 4px solid;
+  }
+  .stage-card.s1 { border-left-color: var(--p1); }
+  .stage-card.s2 { border-left-color: var(--p4); }
+  .stage-card.s3 { border-left-color: var(--p3); }
+  .stage-card.s4 { border-left-color: var(--p5); }
+
+  .stage-name { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 4px; }
+  .stage-issue { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .stage-detail { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+  .dropoff-stat-row { display: flex; gap: 1rem; }
+  .dstat {
+    flex: 1; background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem; text-align: center;
+  }
+  .dstat-val { font-family: 'DM Mono', monospace; font-size: 2rem; font-weight: 500; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+  .dstat-val span { font-size: 1rem; color: var(--text-muted); }
+  .dstat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ── SAMPLE SUMMARY ── */
+  .summary-section { background: var(--white); }
+  .summary-inner { max-width: 1100px; margin: 0 auto; padding: 4rem 2.5rem; }
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .summary-table { width: 100%; border-collapse: collapse; }
+  .summary-table th {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--text-muted); padding: 0.6rem 1rem; text-align: left;
+    border-bottom: 2px solid var(--border); background: var(--cream);
+  }
+  .summary-table td { font-size: 13.5px; padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: var(--text); }
+  .summary-table tr:last-child td { border-bottom: none; }
+  .summary-table td:nth-child(2), .summary-table td:nth-child(3) { font-family: 'DM Mono', monospace; font-size: 12.5px; text-align: center; }
+
+  .color-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+  .key-finding { background: var(--navy); border-radius: 14px; padding: 2rem; }
+  .kf-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.35); margin-bottom: 1rem; }
+  .kf-item { display: flex; gap: 0.75rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .kf-item:last-child { border-bottom: none; }
+  .kf-num { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.25); flex-shrink: 0; padding-top: 1px; }
+  .kf-text { font-size: 13.5px; color: rgba(255,255,255,0.7); line-height: 1.55; }
+  .kf-text strong { color: white; font-weight: 600; }
+
+  /* ── FOOTER ── */
+  .site-footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.06); padding: 3rem 2.5rem; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 2rem; }
+  .footer-brand .logo-text { font-size: 14px; color: white; }
+  .footer-brand .logo-sub { font-size: 11px; color: rgba(255,255,255,0.35); }
+  .footer-nav-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.2px; color: rgba(255,255,255,0.3); margin-bottom: 0.75rem; font-weight: 600; }
+  .footer-nav-links { list-style: none; }
+  .footer-nav-links li { margin-bottom: 6px; }
+  .footer-nav-links a { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.15s; }
+  .footer-nav-links a:hover { color: white; }
+  .footer-meta {
+    padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.07);
+    font-size: 11.5px; color: rgba(255,255,255,0.25);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .stages-grid { grid-template-columns: 1fr; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .dropoff-stat-row { flex-wrap: wrap; }
+    .dstat { flex: 1 1 45%; }
+  }
+  @media (max-width: 600px) {
+    .topnav-links { display: none; }
+    .persona-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .hero { padding: 3.5rem 1.5rem 3rem; }
+    .section-wrap, .method-inner, .dropoff-inner, .summary-inner { padding: 3rem 1.5rem; }
+    .hero-meta { gap: 1.5rem; }
+    .footer-top { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <a href="index.html" class="topnav-logo">
+    <div class="logo-mark">CD</div>
+    <div>
+      <div class="logo-text">Credit Direct</div>
+      <div class="logo-sub">Credit Direct Checkout Online Users</div>
+    </div>
+  </a>
+  <div class="topnav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="persona-1-impulse-buyer.html">impulse buyer</a>
+    <a href="persona-2-necessity-driven-professional.html">Necessity-Driven Pro</a>
+    <a href="persona-3-Cashflow-Optimizer .html">Cashflow Optimizer </a>
+    <a href="persona-4-skeptical-first-timer.html">Skeptical First-Timer</a>
+    <a href="persona-5-convenience-shopper.html">Convenience Shopper</a>
+    <a href="journey-map.html">Journey Map</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">BNPL</div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Product Discovery & User Research</div>
+    <h1 class="hero-title">Credit Direct Checkout<br><em>Online </em>Users</h1>
+    <p class="hero-desc">Evidence-based user personas for Credit Direct checkout. A comprehensive analysis of 20 respondents across 5 intent-based personas, revealing deep insights into BNPL adoption, usage patterns, and experience expectations.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">20</div>
+        <div class="hero-meta-label">Respondents</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">5</div>
+        <div class="hero-meta-label">Distinct Personas</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">9</div>
+        <div class="hero-meta-label">Analysis Steps</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">75<span>%</span></div>
+        <div class="hero-meta-label">Drop-off Rate</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">Apr <span>2026</span></div>
+        <div class="hero-meta-label">Published</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<section>
+  <div class="section-wrap">
+    <div class="section-label">User Personas</div>
+    <h2 class="section-title">Meet Our Five Personas</h2>
+    <p class="section-sub">Our analysis identified five primary persona types based on user intent, motivation, and shopping behavior across 20 Credit Direct checkout respondents.</p>
+
+    <div class="persona-grid">
+
+      <!-- P1 -->
+      <a href="persona-1-impulse-buyer.html" class="persona-card pc-1">
+        <div class="persona-card-top">
+          <div class="persona-num">Persona 01 · 20% of sample</div>
+          <div class="persona-name">The impulse buyer</div>
+          <div class="persona-tagline">Desire-driven, mobile-first shoppers with prior BNPL familiarity</div>
+        </div>
+        <div class="persona-stats">
+          <div class="pstat">
+            <div class="pstat-val">4<small>/5</small></div>
+            <div class="pstat-label">Satisfaction</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val">4</div>
+            <div class="pstat-label">Respondents</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val">3<small>/4</small></div>
+            <div class="pstat-label">Completed</div>
+          </div>
+        </div>
+        <div class="persona-card-body">
+          <p class="persona-desc">Mobile-first shoppers motivated by desire rather than urgent need. They already had BNPL awareness (CDCare, EasyBuy) before encountering Credit Direct — lowering their adoption barrier. Discovery is passive: Instagram feeds and Jumia browsing.</p>
+          <div class="persona-completion">
+            <span class="completion-pill" style="background:#E6F5EE; color:#1A7B4B;">2 Successful</span>
+            <span class="completion-pill" style="background:#FDECEA; color:#B91C1C;">2 Drop-offs</span>
+          </div>
+        </div>
+        <div class="persona-cta">View Full Profile <span class="arrow">→</span></div>
+      </a>
+
+      <!-- P2 -->
+      <a href="persona-2-necessity-driven-professional.html" class="persona-card pc-2">
+        <div class="persona-card-top">
+          <div class="persona-num">Persona 02 · 20% of sample</div>
+          <div class="persona-name">The Necessity-Driven Professional</div>
+          <div class="persona-tagline">BNPL as a bridge when an urgent, real need meets a cash gap</div>
+        </div>
+        <div class="persona-stats">
+          <div class="pstat">
+            <div class="pstat-val">4.3<small>/5</small></div>
+            <div class="pstat-label">Satisfaction</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val">4</div>
+            <div class="pstat-label">Respondents</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val">1<small>/4</small></div>
+            <div class="pstat-label">Completed</div>
+          </div>
+        </div>
+        <div class="persona-card-body">
+          <p class="persona-desc">Employed professionals who turn to BNPL when a device breaks, is stolen, or a business need can't wait. They research interest rates across providers before committing. BNPL is not a lifestyle — it's a practical bridge.</p>
+          <div class="persona-completion">
+            <span class="completion-pill" style="background:#E6F5EE; color:#1A7B4B;">1 Successful</span>
+            <span class="completion-pill" style="background:#FDECEA; color:#B91C1C;">3 Drop-offs</span>
+          </div>
+        </div>
+        <div class="persona-cta">View Full Profile <span class="arrow">→</span></div>
+      </a>
+
+      <!-- P3 -->
+      <a href="persona-3-Cashflow-Optimizer .html" class="persona-card pc-3">
+        <div class="persona-card-top">
+          <div class="persona-num">Persona 03 · 20% of sample</div>
+          <div class="persona-name">The Cashflow Optimizer </div>
+          <div class="persona-tagline">BNPL as a deliberate financial tool for cash flow and capital management</div>
+        </div>
+        <div class="persona-stats">
+          <div class="pstat">
+            <div class="pstat-val">4.4<small>/5</small></div>
+            <div class="pstat-label">Satisfaction</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val">4</div>
+            <div class="pstat-label">Respondents</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val">2<small>/4</small></div>
+            <div class="pstat-label">Completed</div>
+          </div>
+        </div>
+        <div class="persona-card-body">
+          <p class="persona-desc">Business owners, freelancers, and tech-savvy users who treat BNPL as a capital allocation tool. Highest LTV potential in the dataset (₦2.5M transaction). They compare providers and will switch immediately when execution fails.</p>
+          <div class="persona-completion">
+            <span class="completion-pill" style="background:#E6F5EE; color:#1A7B4B;">2 Successful</span>
+            <span class="completion-pill" style="background:#FDECEA; color:#B91C1C;">2 Drop-offs</span>
+          </div>
+        </div>
+        <div class="persona-cta">View Full Profile <span class="arrow">→</span></div>
+      </a>
+
+      <!-- P4 -->
+      <a href="persona-4-skeptical-first-timer.html" class="persona-card pc-4">
+        <div class="persona-card-top">
+          <div class="persona-num">Persona 04 · 25% of sample — Largest Group</div>
+          <div class="persona-name">The Skeptical First-Timer</div>
+          <div class="persona-tagline">Cautious newcomers who dropped off before completing a single transaction</div>
+        </div>
+        <div class="persona-stats">
+          <div class="pstat">
+            <div class="pstat-val" style="color:#C42B2B">2.0<small>/5</small></div>
+            <div class="pstat-label">Lowest Rating</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val">5</div>
+            <div class="pstat-label">Respondents</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val" style="color:#C42B2B">0<small>/5</small></div>
+            <div class="pstat-label">Completed</div>
+          </div>
+        </div>
+        <div class="persona-card-body">
+          <p class="persona-desc">Users who attempted BNPL but abandoned due to high perceived interest rates, low credit limits, process complexity, or distrust of card-linking. Five of seven total dataset drop-offs originate here. The largest recovery opportunity.</p>
+          <div class="persona-completion">
+            <span class="completion-pill" style="background:#FDECEA; color:#B91C1C;">0 Successful · 5 Drop-offs</span>
+          </div>
+        </div>
+        <div class="persona-cta">View Full Profile <span class="arrow">→</span></div>
+      </a>
+
+      <!-- P5 -->
+      <a href="persona-5-convenience-shopper.html" class="persona-card pc-5">
+        <div class="persona-card-top">
+          <div class="persona-num">Persona 05 · 15% of sample</div>
+          <div class="persona-name">The Convenience Shopper</div>
+          <div class="persona-tagline">Time-driven online shoppers for whom BNPL is incidental, not essential</div>
+        </div>
+        <div class="persona-stats">
+          <div class="pstat">
+            <div class="pstat-val">5.0<small>/5</small></div>
+            <div class="pstat-label">Satisfaction*</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val">3</div>
+            <div class="pstat-label">Respondents</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val" style="color:#C4880A">0<small>/3</small></div>
+            <div class="pstat-label">Completed</div>
+          </div>
+        </div>
+        <div class="persona-card-body">
+          <p class="persona-desc">Income-stable professionals who shop online for time savings and convenience. BNPL adoption is incidental. All three gave top ease ratings yet none completed — technical failures and downpayment gaps caused graceful exits to cheaper alternatives.</p>
+          <div class="persona-completion">
+            <span class="completion-pill" style="background:#FEF3E2; color:#C4880A;">0 Completed · 3 Graceful Exits</span>
+          </div>
+        </div>
+        <div class="persona-cta">View Full Profile <span class="arrow">→</span></div>
+      </a>
+
+    </div>
+    <p style="font-size:11.5px; color:var(--text-muted); margin-top:1rem;">* Satisfaction among those who rated. Drop-off users without a rating are excluded from the average.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- METHODOLOGY -->
+<section class="method-section">
+  <div class="method-inner">
+    <div class="method-header">
+      <div class="method-label">Research Framework</div>
+      <h2 class="method-title">9-Step Analysis Framework</h2>
+      <p class="method-sub">Each persona was developed using a comprehensive framework applied consistently across all 20 respondents.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-cell">
+        <div class="step-num">Step 01</div>
+        <div class="step-title">Persona Definition</div>
+        <div class="step-sub">Identifying intent-based segments from respondent data</div>
+      </div>
+      <div class="step-cell">
+        <div class="step-num">Step 02</div>
+        <div class="step-title">Demographics & Economic Profiling</div>
+        <div class="step-sub">Employment, income stability, device use, and life stage</div>
+      </div>
+      <div class="step-cell">
+        <div class="step-num">Step 03</div>
+        <div class="step-title">Psychographic Analysis</div>
+        <div class="step-sub">Decision style, core motivators, risk appetite, and trust signals</div>
+      </div>
+      <div class="step-cell">
+        <div class="step-num">Step 04</div>
+        <div class="step-title">Shopping & Purchase Behavior</div>
+        <div class="step-sub">Frequency, categories, research behavior, and platforms</div>
+      </div>
+      <div class="step-cell">
+        <div class="step-num">Step 05</div>
+        <div class="step-title">BNPL First Contact & Triggers</div>
+        <div class="step-sub">Discovery channels, merchant context, and awareness moments</div>
+      </div>
+      <div class="step-cell">
+        <div class="step-num">Step 06</div>
+        <div class="step-title">BNPL Experience & Comparison</div>
+        <div class="step-sub">Other providers tried, value signals, and pain points</div>
+      </div>
+      <div class="step-cell">
+        <div class="step-num">Step 07</div>
+        <div class="step-title">Drop-off Analysis</div>
+        <div class="step-sub">Where and why users abandoned — by stage and persona</div>
+      </div>
+      <div class="step-cell">
+        <div class="step-num">Step 08</div>
+        <div class="step-title">Repeat Usage Patterns</div>
+        <div class="step-sub">Repeat intent, habit formation conditions, and LTV signals</div>
+      </div>
+      <div class="step-cell">
+        <div class="step-num">Step 09</div>
+        <div class="step-title">Expectations vs. Reality</div>
+        <div class="step-sub">Satisfaction ratings, positive surprises, and unmet needs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DROP-OFF MAP -->
+<section class="dropoff-section">
+  <div class="dropoff-inner">
+    <div class="section-label">Journey Failure Analysis</div>
+    <h2 class="section-title">Where the Checkout Journey Breaks</h2>
+    <p class="section-sub" style="margin-bottom:2rem;">Beyond personas, we mapped the stages at which users drop off and the specific friction causing each exit.</p>
+
+    <div class="critical-banner">
+      <div class="critical-icon">⚠️</div>
+      <div>
+        <div class="critical-label">Critical Finding</div>
+        <div class="critical-title">15 out of 20 respondents did not complete their purchase — a 75% drop-off rate.</div>
+        <div class="critical-body">Only <strong>5 successful completions</strong> were recorded: Franklin Chukwudi, Afolake Abiodun, Isaac Ayo, Onwayami Sefinat, and Babagana Muhammad. Drop-off causes span four distinct journey stages, with technical failures and interest rate perception driving the majority of exits.</div>
+      </div>
+    </div>
+
+    <div class="stages-grid">
+      <div class="stage-card s1">
+        <div class="stage-name">Onboarding Stage</div>
+        <div class="stage-issue">Repetitive Data Entry</div>
+        <div class="stage-detail">Returning users required to re-enter previously submitted personal details, signalling poor data persistence and degrading trust in technical quality.</div>
+      </div>
+      <div class="stage-card s2">
+        <div class="stage-name">Verification Stage</div>
+        <div class="stage-issue">Bank Linking & Statement Failures</div>
+        <div class="stage-detail">ATM card linking caused security concerns for first-timers. 6-month account statement requirement silently disqualified new employees with no error message shown.</div>
+      </div>
+      <div class="stage-card s3">
+        <div class="stage-name">Offer Stage</div>
+        <div class="stage-issue">Credit Limit vs. Purchase Gap</div>
+        <div class="stage-detail">Approved limits dramatically below purchase intent (₦40K offered vs ₦590K needed) rendered BNPL functionally useless, causing immediate exits to cash alternatives.</div>
+      </div>
+      <div class="stage-card s4">
+        <div class="stage-name">Checkout Stage</div>
+        <div class="stage-issue">Redirect & Technical Failures</div>
+        <div class="stage-detail">Post-approval redirect failures lost high-intent buyers at the final step. Some users sent to competitor platforms. 3-day approval wait times drove conditional defection.</div>
+      </div>
+    </div>
+
+    <div class="dropoff-stat-row">
+      <div class="dstat">
+        <div class="dstat-val">75<span>%</span></div>
+        <div class="dstat-label">Overall Drop-off Rate</div>
+      </div>
+      <div class="dstat">
+        <div class="dstat-val">5<span>/20</span></div>
+        <div class="dstat-label">Successful Completions</div>
+      </div>
+      <div class="dstat">
+        <div class="dstat-val">5<span>/7</span></div>
+        <div class="dstat-label">Drop-offs from Persona 04</div>
+      </div>
+      <div class="dstat">
+        <div class="dstat-val" style="color:#C42B2B">2.0<span>/5</span></div>
+        <div class="dstat-label">Lowest Ease Rating (EREAYOMI)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY TABLE + KEY FINDINGS -->
+<section class="summary-section">
+  <div class="summary-inner">
+    <div class="section-label">Overview</div>
+    <h2 class="section-title">Persona Summary & Key Findings</h2>
+    <p class="section-sub">All 20 respondents mapped across five personas, with completion rates and strategic priority signals.</p>
+
+    <div class="summary-grid">
+      <div>
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Persona</th>
+              <th>n</th>
+              <th>Completed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="color-dot" style="background:var(--p1)"></span>impulse buyer</td>
+              <td>4</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td><span class="color-dot" style="background:var(--p2)"></span>Necessity-Driven Pro</td>
+              <td>4</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td><span class="color-dot" style="background:var(--p3)"></span>Cashflow Optimizer </td>
+              <td>4</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td><span class="color-dot" style="background:var(--p4)"></span>Skeptical First-Timer</td>
+              <td>5</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td><span class="color-dot" style="background:var(--p5)"></span>Convenience Shopper</td>
+              <td>3</td>
+              <td>0</td>
+            </tr>
+            <tr style="font-weight:600; background:var(--cream);">
+              <td>Total</td>
+              <td>20</td>
+              <td>8*</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:11.5px; color:var(--text-muted); margin-top:0.75rem;">* Includes partial completions and redirected sales. 5 fully confirmed successful CDL transactions.</p>
+      </div>
+
+      <div class="key-finding">
+        <div class="kf-label">Key Findings</div>
+        <div class="kf-item">
+          <div class="kf-num">01</div>
+          <div class="kf-text"><strong>The product works — the onboarding doesn't.</strong> Satisfied users (4–5/5) exist in every persona. The failure is concentrated in verification, limits, and checkout reliability.</div>
+        </div>
+        <div class="kf-item">
+          <div class="kf-num">02</div>
+          <div class="kf-text"><strong>Skeptical First-Timers are the biggest opportunity.</strong> 25% of sample, 0% completion. Fixing rate transparency and card-linking could convert 2–3 users immediately.</div>
+        </div>
+        <div class="kf-item">
+          <div class="kf-num">03</div>
+          <div class="kf-text"><strong>Cashflow Optimizer s are the highest churn risk.</strong> Highest LTV, most vocal when dissatisfied, actively comparing CredPal and alternatives. Execution quality is the only retention lever.</div>
+        </div>
+        <div class="kf-item">
+          <div class="kf-num">04</div>
+          <div class="kf-text"><strong>Silent failures are destroying trust.</strong> No error messages during 2-day troubleshooting, invisible disqualification criteria, and rolling loaders with no feedback — all erode confidence at critical moments.</div>
+        </div>
+        <div class="kf-item">
+          <div class="kf-num">05</div>
+          <div class="kf-text"><strong>Convenience Shoppers gave 5/5 and still dropped off.</strong> The paradox: high top-of-funnel satisfaction, total bottom-of-funnel failure. Downpayment deadlines and eligibility checks are invisible until they kill the transaction.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="topnav-logo" style="margin-bottom:0.5rem;">
+          <div class="logo-mark">CD</div>
+          <div>
+            <div class="logo-text">Credit Direct</div>
+            <div class="footer-brand" style="font-size:11px; color:rgba(255,255,255,0.35);">BNPL Persona Handbook</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-nav-title">Personas</div>
+        <ul class="footer-nav-links">
+          <li><a href="persona-1-impulse-buyer.html">impulse buyer</a></li>
+          <li><a href="persona-2-necessity-driven-professional.html">Necessity-Driven Professional</a></li>
+          <li><a href="persona-3-Cashflow-Optimizer .html">Cashflow Optimizer </a></li>
+          <li><a href="persona-4-skeptical-first-timer.html">Skeptical First-Timer</a></li>
+          <li><a href="persona-5-convenience-shopper.html">Convenience Shopper</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-nav-title">Research</div>
+        <ul class="footer-nav-links">
+          <li><a href="#">9-Step Framework</a></li>
+          <li><a href="#">Drop-off Analysis</a></li>
+          <li><a href="#">Sample</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>Generated April 07, 2026 · Product Discovery & User Research</span>
+      <span>Sample: 20 Credit Direct Checkout Users</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

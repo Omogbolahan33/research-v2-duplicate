@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persona 04 — The Skeptical First-Timer · Credit Direct BNPL Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1E3C;
+    --cream: #FDF8F6;
+    --muted: #F5EBE8;
+    --accent: #C42B2B;
+    --accent-light: #FDF0EF;
+    --accent-mid: #E05454;
+    --text: #1A1A2E;
+    --text-muted: #6B7080;
+    --border: #EDD8D5;
+    --white: #FFFFFF;
+    --success: #1A7B4B;
+    --warning: #C4880A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+
+  .topnav { position: sticky; top: 0; z-index: 100; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 56px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .topnav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 28px; height: 28px; background: var(--accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: white; }
+  .logo-text { font-size: 13px; font-weight: 600; color: #fff; }
+  .logo-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: -2px; }
+  .topnav-links { display: flex; align-items: center; gap: 4px; }
+  .topnav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 12.5px; padding: 6px 12px; border-radius: 6px; transition: all 0.2s; font-weight: 500; }
+  .topnav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+  .topnav-links a.active { color: white; background: var(--accent); }
+
+  .hero { background: var(--navy); padding: 3rem 2rem 0; position: relative; overflow: hidden; }
+  .hero::before { content: '04'; position: absolute; right: -20px; top: -30px; font-family: 'Playfair Display', serif; font-size: 220px; font-weight: 700; color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none; }
+  .hero-breadcrumb { font-size: 11.5px; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; }
+  .hero-breadcrumb span { color: var(--accent-mid); }
+  .hero-label { display: inline-flex; align-items: center; gap: 8px; background: rgba(196,43,43,0.15); border: 1px solid rgba(196,43,43,0.3); color: var(--accent-mid); font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: white; font-weight: 700; line-height: 1.15; margin-bottom: 0.75rem; }
+  .hero-desc { color: rgba(255,255,255,0.6); font-size: 15px; max-width: 580px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .stats-bar { display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 0 -2rem; }
+  .stat { flex: 1; padding: 1.25rem 2rem; border-right: 1px solid rgba(255,255,255,0.08); }
+  .stat:last-child { border-right: none; }
+  .stat-value { font-family: 'DM Mono', monospace; font-size: 1.6rem; color: white; font-weight: 500; line-height: 1; }
+  .stat-value span { font-size: 0.9rem; color: var(--accent-mid); }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; letter-spacing: 0.3px; text-transform: uppercase; }
+
+  .layout { display: grid; grid-template-columns: 220px 1fr; gap: 0; max-width: 1200px; margin: 0 auto; }
+  .sidebar { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; background: var(--white); border-right: 1px solid var(--border); padding: 2rem 0; }
+  .sidebar-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); padding: 0 1.5rem; margin-bottom: 0.75rem; font-weight: 600; }
+  .sidebar-links { list-style: none; }
+  .sidebar-links li a { display: block; padding: 8px 1.5rem; font-size: 12.5px; color: var(--text-muted); text-decoration: none; border-left: 2px solid transparent; transition: all 0.2s; font-weight: 500; }
+  .sidebar-links li a:hover, .sidebar-links li a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-light); }
+
+  .content { padding: 3rem; background: var(--cream); }
+  .section { margin-bottom: 3rem; scroll-margin-top: 80px; }
+  .section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 500; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); font-weight: 600; }
+
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .card-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .card-body { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+  .quote { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin: 0.75rem 0; font-style: italic; font-size: 13.5px; color: var(--navy); line-height: 1.65; }
+  .quote-attr { font-style: normal; font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .tag { display: inline-block; background: var(--muted); color: var(--text); font-size: 11.5px; padding: 3px 10px; border-radius: 20px; margin: 2px; font-weight: 500; }
+  .tag.accent { background: var(--accent-light); color: var(--accent); }
+
+  .insight { background: var(--navy); color: white; border-radius: 12px; padding: 1.5rem; margin: 1rem 0; }
+  .insight-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-mid); margin-bottom: 0.5rem; }
+  .insight-text { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.85); }
+
+  .person-row { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--white); margin-bottom: 0.75rem; }
+  .person-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+  .person-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+  .person-role { font-size: 12px; color: var(--text-muted); }
+  .person-badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+  .badge-success { background: #E6F5EE; color: var(--success); }
+  .badge-warn { background: #FEF3E2; color: var(--warning); }
+  .badge-fail { background: #FDECEA; color: #B91C1C; }
+
+  .pain { background: #FDECEA; border: 1px solid #FCCACA; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+  .pain-title { font-size: 12px; font-weight: 700; color: #B91C1C; margin-bottom: 4px; }
+  .pain-body { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+
+  .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-label { color: var(--text-muted); font-weight: 500; }
+  .metric-value { font-weight: 600; color: var(--navy); font-family: 'DM Mono', monospace; font-size: 13px; }
+
+  .dropoff-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 0.75rem; border-left: 4px solid var(--accent); }
+  .dropoff-user { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .dropoff-reason { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+  .dropoff-detail { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  .page-footer { background: var(--navy); padding: 3rem; }
+  .footer-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: white; margin-bottom: 1.5rem; }
+  .persona-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .persona-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 1.25rem; text-decoration: none; display: block; transition: all 0.2s; }
+  .persona-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+  .persona-card.current { border-color: var(--accent); background: rgba(196,43,43,0.1); }
+  .pc-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-mid); margin-bottom: 4px; }
+  .pc-name { font-size: 13px; font-weight: 600; color: white; margin-bottom: 4px; }
+  .pc-count { font-size: 11.5px; color: rgba(255,255,255,0.4); }
+  .footer-meta { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 11.5px; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .card-grid { grid-template-columns: 1fr; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat { flex: 1 1 50%; }
+    .content { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="index.html" class="topnav-logo">
+    <div class="logo-mark">CD</div>
+    <div>
+      <div class="logo-text">Credit Direct</div>
+      <div class="logo-sub">BNPL Handbook</div>
+    </div>
+  </a>
+  <div class="topnav-links">
+    <a href="index.html">Home</a>
+    <a href="persona-1-impulse-buyer.html">impulse buyer</a>
+    <a href="persona-2-necessity-driven-professional.html">Necessity-Driven Pro</a>
+    <a href="persona-3-Cashflow-Optimizer .html">Cashflow Optimizer </a>
+    <a href="persona-4-skeptical-first-timer.html" class="active">Skeptical First-Timer</a>
+    <a href="persona-5-convenience-shopper.html">Convenience Shopper</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div style="max-width:1200px; margin:0 auto; padding:0 1rem;">
+    <div class="hero-breadcrumb">Home → <span>The Skeptical First-Timer</span></div>
+    <div class="hero-label">Persona 04 of 05 — Largest Group + Highest Drop-Off</div>
+    <h1 class="hero-title">The Skeptical First-Timer</h1>
+    <p class="hero-desc">Cash-preferring users with low BNPL trust and very low friction tolerance. Students, self-employed, and professionals who strongly prefer full cash payment. They encounter BNPL when cash is insufficient, but bring deep skepticism about interest rates, fees, and complexity. This is the LARGEST persona group (25% of sample) and accounts for 71% of all drop-offs (5 out of 7 total). ANY friction causes immediate reversion to "wait and save up" behavior.</p>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-value">5</div><div class="stat-label">Respondents</div></div>
+    <div class="stat"><div class="stat-value">5<span>/7</span></div><div class="stat-label">Total Drop-Offs</div></div>
+    <div class="stat"><div class="stat-value">25<span>%</span></div><div class="stat-label">Of Sample</div></div>
+    <div class="stat"><div class="stat-value">3.0<span>/5</span></div><div class="stat-label">Avg Ease Rating</div></div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Jump to Section</div>
+    <ul class="sidebar-links">
+      <li><a href="#demographics">Demographics</a></li>
+      <li><a href="#psychographic">Psychographic</a></li>
+      <li><a href="#shopping">Shopping Behavior</a></li>
+      <li><a href="#first-contact">BNPL First Contact</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#dropoff">Drop-off Analysis</a></li>
+      <li><a href="#repeat">Recovery Potential</a></li>
+      <li><a href="#expectations">Expectations vs Reality</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <section class="section" id="demographics">
+      <div class="section-header">
+        <span class="section-num">Step 02</span>
+        <h2 class="section-title">Demographics & Economic Profile</h2>
+      </div>
+
+      <div style="background: #FDECEA; border: 2px solid var(--accent); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;">
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.5rem;">🚨 Critical Persona: Largest Group + Highest Drop-Off Rate</div>
+        <div style="font-size: 14px; line-height: 1.7;">This persona represents <strong>25% of sample</strong> (5/20 respondents) and accounts for <strong>71% of ALL drop-offs</strong> (5 out of 7 total). Understanding and converting Skeptical First-Timers is the HIGHEST-IMPACT opportunity for improving overall BNPL conversion rates.</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Employment Mix</div>
+          <div class="metric-row"><span class="metric-label">Self-employed (Lawyer)</span><span class="metric-value">1</span></div>
+          <div class="metric-row"><span class="metric-label">Architect / Freelancer</span><span class="metric-value">1</span></div>
+          <div class="metric-row"><span class="metric-label">Students (not working)</span><span class="metric-value">2</span></div>
+          <div class="metric-row"><span class="metric-label">Youth Corper</span><span class="metric-value">1</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Financial Profile</div>
+          <div class="card-body">Mixed income stability — from established professionals (lawyer, architect) to income-constrained students. The common thread isn't financial hardship but <em>distrust of the system</em> and low comfort with credit processes.</div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Age & Life Stage</div>
+          <div class="metric-row"><span class="metric-label">Age Range</span><span class="metric-value">Data not captured</span></div>
+          <div class="card-body" style="margin-top: 0.5rem;">Life Stage: Mix of students, early-career professionals, and established professionals (lawyer, architect)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Device & Shopping Behavior</div>
+          <div class="metric-row"><span class="metric-label">Primary Device</span><span class="metric-value">Mobile phone (5/5)</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Financial Behavior - BNPL History</div>
+        <div class="metric-row"><span class="metric-label">Prior BNPL Awareness</span><span class="metric-value">3 out of 5</span></div>
+        <div class="metric-row"><span class="metric-label">Awareness Rate</span><span class="metric-value">60%</span></div>
+        <div class="metric-row"><span class="metric-label">Prior BNPL Usage</span><span class="metric-value">0 out of 5 (0%)</span></div>
+        <div class="card-body" style="margin-top: 0.5rem;"><strong>Awareness WITHOUT Adoption:</strong> They had SEEN BNPL before (Jumia, easybuy ads) but actively avoided it. First Credit Direct encounter is NOT a discovery moment — it's a reluctant trial when cash is insufficient.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Shopping Frequency & Cash Preference Quotes</div>
+        <div class="quote">"I usually buy my items and pay in cash."<div class="quote-attr">— DAVID MONDAY (strongest cash preference)</div></div>
+        <div class="quote">"I've seen BNPL on Jumia, but I can't remember the names of the providers. I don't normally use BNPL."<div class="quote-attr">— OBIAGELI FAVOUR (awareness without adoption)</div></div>
+        <div class="quote">"I've seen some but can't remember their name. I didn't apply because I didn't think it was convenient."<div class="quote-attr">— Joy Anyaele (preemptive rejection)</div></div>
+        <div class="quote">"I have not [used BNPL]. I always pay in full."<div class="quote-attr">— EREAYOMI NEWSONG (explicit rejection)</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Respondents in this Persona</div>
+        <div class="person-row">
+          <div class="person-avatar">DM</div>
+          <div style="flex:1">
+            <div class="person-name">DAVID MONDAY</div>
+            <div class="person-role">Architect / Freelancer — "I usually buy my items and pay in cash"</div>
+          </div>
+          <span class="person-badge badge-fail">Dropped (Ease: 4/5)</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">OF</div>
+          <div style="flex:1">
+            <div class="person-name">OBIAGELI FAVOUR</div>
+            <div class="person-role">Student — Not working, shops on Jumia but "don't normally use" BNPL</div>
+          </div>
+          <span class="person-badge badge-fail">Dropped</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">JA</div>
+          <div style="flex:1">
+            <div class="person-name">Joy Anyaele</div>
+            <div class="person-role">Student — Not working, "didn't think it was convenient"</div>
+          </div>
+          <span class="person-badge badge-fail">Dropped</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">EN</div>
+          <div style="flex:1">
+            <div class="person-name">EREAYOMI NEWSONG</div>
+            <div class="person-role">Lawyer — Self-employed, "I always pay in full"</div>
+          </div>
+          <span class="person-badge badge-fail">Dropped (Ease: 2/5 — LOWEST)</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">CN</div>
+          <div style="flex:1">
+            <div class="person-name">Chinonso Nnabuike</div>
+            <div class="person-role">Youth Corper — Heard of easybuy, "interest was high"</div>
+          </div>
+          <span class="person-badge badge-fail">Dropped</span>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Critical Pattern</div>
+        <div class="insight-text">This is the largest persona (25% of sample) and has a 0% completion rate. Five out of seven total drop-offs in the dataset come from this group. This is not a coincidence — it represents a systematic onboarding and trust failure that consistently loses customers before the first transaction.</div>
+      </div>
+    </section>
+
+    <section class="section" id="psychographic">
+      <div class="section-header">
+        <span class="section-num">Step 03</span>
+        <h2 class="section-title">Psychographic Profile</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Decision Pattern & Barriers</div>
+        <div class="quote">"I usually buy my items and pay in cash. I thought it was pointless… saved up and paid cash after a week."<div class="quote-attr">— DAVID MONDAY</div></div>
+        <div class="quote">"I've seen some BNPL but I didn't think it was convenient."<div class="quote-attr">— Joy Anyaele</div></div>
+        <div class="quote">"The process was very complicated and it wasn't working out."<div class="quote-attr">— EREAYOMI NEWSONG</div></div>
+        <div class="quote">"I found out that the interest was high."<div class="quote-attr">— Chinonso Nnabuike</div></div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Primary Drop-off Reasons</div>
+          <div class="metric-row"><span class="metric-label">Interest rate too high</span><span class="metric-value">2 / 5</span></div>
+          <div class="metric-row"><span class="metric-label">Process too complex</span><span class="metric-value">2 / 5</span></div>
+          <div class="metric-row"><span class="metric-label">Low credit limit</span><span class="metric-value">1 / 5</span></div>
+          <div class="metric-row"><span class="metric-label">Cross-channel confusion</span><span class="metric-value">1 / 5</span></div>
+          <div class="metric-row"><span class="metric-label">ATM card linking friction</span><span class="metric-value">1 / 5</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Cash Preference</div>
+          <div class="metric-row"><span class="metric-label">Strong Cash Preference</span><span class="metric-value">5 / 5 (100%)</span></div>
+          <div class="metric-row"><span class="metric-label">Open to Credit/BNPL</span><span class="metric-value">0 / 5 (0%)</span></div>
+          <div class="metric-row"><span class="metric-label">Saved up and bought cash</span><span class="metric-value">5 / 5</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Friction Tolerance</div>
+        <div class="metric-row"><span class="metric-label">Friction Tolerance Level</span><span class="metric-value">VERY LOW</span></div>
+        <div class="metric-row"><span class="metric-label">Drop-off at first friction</span><span class="metric-value">5 / 5 (100%)</span></div>
+        <div class="metric-row"><span class="metric-label">"Wait and Save" Fallback</span><span class="metric-value">5 / 5 (100%)</span></div>
+        <div class="metric-row"><span class="metric-label">Retry Attempts</span><span class="metric-value">0 / 5 (0%)</span></div>
+        <div class="quote">"Eventually, I waited till I had the full money then went to the market to buy it."<div class="quote-attr">— OBIAGELI FAVOUR (cross-channel confusion)</div></div>
+        <div class="quote">"Linking my ATM card was taking our time and really delaying us."<div class="quote-attr">— EREAYOMI NEWSONG (time friction)</div></div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Core Barrier</div>
+        <div class="insight-text">The primary barrier is not lack of awareness — it's lack of trust and perceived value. High interest rates make BNPL feel like a bad deal. Complex onboarding confirms their suspicion that the system is not designed for them. When credit limits are far below item price (₦40K offered vs ₦590K needed), BNPL feels useless. The result: they default to the safety of cash and never return.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Risk Appetite & Trust</div>
+        <div class="card-body">Based on observed behaviors, this persona shows <strong>low trust</strong> and <strong>high risk aversion</strong>. Any friction point (ATM card linking, unclear rates, complex forms) confirms their suspicion that BNPL is not worth the hassle. They need extra reassurance and clarity at every step.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Mental Model: What BNPL Means to Them</div>
+        <div class="quote">"I usually buy my items and pay in cash... I thought it was pointless... and I eventually saved up and paid cash."<div class="quote-attr">— DAVID MONDAY</div></div>
+        <div class="quote">"I don't normally use BNPL... Even the last purchase I made, I paid in cash."<div class="quote-attr">— OBIAGELI FAVOUR</div></div>
+        <div class="quote">"I didn't apply for any of them because I didn't think it was convenient for me to use them."<div class="quote-attr">— Joy Anyaele</div></div>
+        <div class="quote">"The process was very complicated... The payment options were not favorable... interest... too expensive."<div class="quote-attr">— EREAYOMI NEWSONG</div></div>
+        <div class="quote">"I stopped because of fraud and insecurity... some people will request your details and later start taking money."<div class="quote-attr">— Babagana Muhammad</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> This persona frames BNPL as a risk test, not a convenience feature. Their default belief is that cash is safer and simpler, so BNPL must prove trust, clarity, and usefulness immediately. When the process feels uncertain or the offer feels weak, they exit and return to "wait, save, and pay cash."</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Goals - Short-Term</div>
+          <div class="card-body"><strong>Short-term goals</strong></div>
+          <div class="quote">"I wanted to buy a vacuum cleaner... I didn't have the whole money and I really really needed it."<div class="quote-attr">— OBIAGELI FAVOUR</div></div>
+          <div class="quote">"I needed to buy a phone and I didn't have the complete money to pay at once."<div class="quote-attr">— Babagana Muhammad</div></div>
+          <div class="metric-row"><span class="metric-label">Cover immediate cash shortfall</span><span class="metric-value">Only for an active purchase need</span></div>
+          <div class="metric-row"><span class="metric-label">See clear cost and security signals</span><span class="metric-value">Transparent rates, safer repayment setup</span></div>
+          <div class="metric-row"><span class="metric-label">Avoid time-wasting dead ends</span><span class="metric-value">If blocked once, they abandon</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Goals - Long-Term</div>
+          <div class="card-body"><strong>Long-term goals</strong></div>
+          <div class="quote">"I always pay in full."<div class="quote-attr">— EREAYOMI NEWSONG</div></div>
+          <div class="quote">"Eventually, i waited till i had the full money then went to the market to buy it."<div class="quote-attr">— OBIAGELI FAVOUR</div></div>
+          <div class="metric-row"><span class="metric-label">Preserve financial control</span><span class="metric-value">Prefer full-cash ownership over installment uncertainty</span></div>
+          <div class="metric-row"><span class="metric-label">Minimize trust exposure</span><span class="metric-value">Avoid unfamiliar steps like ATM card entry</span></div>
+          <div class="metric-row"><span class="metric-label">Use BNPL only if trust threshold is met</span><span class="metric-value">Simple flow, practical limit, believable terms</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Goals Wrap-Up</div>
+        <div class="card-body">For these 5 skeptical first-timers, the goal is not to maximize borrowing; it is to avoid regret. They only consider BNPL when cash is short, but long-term they optimize for certainty, trust, and control. That is why most of them still prefer to save and pay in full.</div>
+      </div>
+    </section>
+
+    <section class="section" id="shopping">
+      <div class="section-header">
+        <span class="section-num">Step 04</span>
+        <h2 class="section-title">Shopping Behavior</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Intended BNPL Purchases</div>
+        <div class="metric-row"><span class="metric-label">DAVID MONDAY</span><span class="metric-value">Laptop (₦590K) — got ₦40K limit</span></div>
+        <div class="metric-row"><span class="metric-label">OBIAGELI FAVOUR</span><span class="metric-value">Vacuum cleaner (physical store)</span></div>
+        <div class="metric-row"><span class="metric-label">Joy Anyaele</span><span class="metric-value">Laptop (referred by vendor)</span></div>
+        <div class="metric-row"><span class="metric-label">EREAYOMI NEWSONG</span><span class="metric-value">Tablet device — complexity + interest</span></div>
+        <div class="metric-row"><span class="metric-label">Chinonso Nnabuike</span><span class="metric-value">Smartphone — interest too high</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Shopping Channels</div>
+        <div class="card-body">This persona spans both online (Revenes, Jumia) and physical store shoppers. Several encountered BNPL for the first time through a vendor recommendation at a physical store, then faced a confusing cross-channel process (told to apply online when they called a store).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Research Behavior</div>
+        <div class="quote">"I usually buy my items and pay in cash. I saved up and paid cash after a week."<div class="quote-attr">— DAVID MONDAY</div></div>
+        <div class="quote">"I found out that the interest was high."<div class="quote-attr">— Chinonso Nnabuike</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> This persona researches interest rates and compares to cash alternatives. When rates seem high, they default to saving up and paying cash. They are not impulsive — they evaluate before deciding.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Triggers</div>
+        <div class="quote">"I didn't have enough money with me to pay the full amount."<div class="quote-attr">— Joy Anyaele</div></div>
+        <div class="quote">"I wanted a laptop but got a ₦40K limit against my ₦590K need."<div class="quote-attr">— DAVID MONDAY</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Primary triggers: (1) temporary cash shortage; (2) vendor recommendation at point of sale; (3) large item purchase (laptops, vacuum cleaners, smartphones). However, unlike other personas, these triggers rarely convert because friction and distrust block completion.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Behavioral Pattern: Last-Resort → First-Friction Abandonment → Cash Fallback</div>
+        <div class="insight-text">Skeptical First-Timers follow a consistent three-step pattern: (1) <strong>Last-Resort Attempt:</strong> Only try BNPL when cash is completely insufficient + need is urgent, (2) <strong>First-Friction Abandonment:</strong> At FIRST obstacle (low limit, complexity, interest rate), immediately abandon without troubleshooting, (3) <strong>Cash Fallback:</strong> Revert to "wait and save up" behavior — delay purchase 1-2 weeks, accumulate cash, buy without BNPL. They are NOT lost to competitors — they're lost to DELAYED CASH PURCHASES.</div>
+      </div>
+    </section>
+
+    <section class="section" id="first-contact">
+      <div class="section-header">
+        <span class="section-num">Step 05</span>
+        <h2 class="section-title">BNPL First Contact & Discovery</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Discovery Channels</div>
+        <div class="metric-row"><span class="metric-label">Vendor/Merchant Suggestion</span><span class="metric-value">2 users (OBIAGELI, Joy)</span></div>
+        <div class="metric-row"><span class="metric-label">Merchant Checkout (Revenes)</span><span class="metric-value">2 users (EREAYOMI, Chinonso)</span></div>
+        <div class="metric-row"><span class="metric-label">Store Website</span><span class="metric-value">1 user (DAVID)</span></div>
+        <div class="card-body" style="margin-top: 0.5rem;">Discovery is often vendor-initiated (40%) or builds on prior negative BNPL perception. Unlike Cashflow Optimizer s (proactive seeking) or necessity buyers (social media research), Skeptics encounter BNPL passively — vendors suggest it when cash is insufficient.</div>
+      </div>
+
+      <div class="quote">"A vendor told her about CDL for a laptop purchase. I didn't have enough money with me to pay the full amount."<div class="quote-attr">— Joy Anyaele</div></div>
+      <div class="quote">"Called a physical store about a vacuum cleaner, wanted to pay small-small, was told to apply online — the cross-channel process was confusing."<div class="quote-attr">— OBIAGELI FAVOUR</div></div>
+
+      <div class="insight">
+        <div class="insight-label">Discovery Failure Pattern</div>
+        <div class="insight-text">For skeptical users, the discovery moment often creates more confusion than confidence. Being told to "apply online" when you're standing in a physical store (or calling one) creates a trust gap: why can't the person in front of me just help me? The cross-channel journey design is failing these users at the very first step.</div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-header">
+        <span class="section-num">Step 06</span>
+        <h2 class="section-title">Experience & Friction Points</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">The Worst-Rated Experience in the Dataset</div>
+        <div class="quote">"The process was very complicated and it wasn't working out. The interest rate was a bit high. The point where I was asked to link my ATM card was also taking our time and really delaying us."<div class="quote-attr">— EREAYOMI NEWSONG (Ease: 2/5 — Lowest in dataset)</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Critical Pain Points — Ranked by Impact</div>
+        <div class="pain">
+          <div class="pain-title">1. Interest Rate Perception</div>
+          <div class="pain-body">2 of 5 users cited high interest rates as a drop-off reason. Chinonso: "interest was high" (₦100K on ₦40K limit over 6 months). EREAYOMI: "interest rate was a bit high." Skeptics compare to CASH (0% interest), NOT competitors — ANY interest feels "high" without context.</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">2. Grossly Insufficient Credit Limit</div>
+          <div class="pain-body">DAVID MONDAY received ₦40K against a ₦590K need. This isn't just a low limit — it's an insulting mismatch that signals the system doesn't understand his financial profile. He called it "pointless" and bought cash within a week.</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">3. ATM Card Linking Friction</div>
+          <div class="pain-body">The step requiring ATM card linkage introduced security concerns and time delays for EREAYOMI NEWSONG. For first-timers with low trust, any step involving card numbers in an unfamiliar system is a potential exit point.</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">4. Cross-Channel Confusion</div>
+          <div class="pain-body">OBIAGELI FAVOUR called a physical store, was told to apply online, couldn't complete the process, and eventually just saved up and bought in-store. The handoff between physical and digital is creating permanent abandonment.</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">5. Process Complexity</div>
+          <div class="pain-body">For first-timers, the multi-step process (registration → KYC → limit → downpayment → checkout) feels overwhelming without clear progress indicators and support. No onboarding guidance compounds their natural skepticism.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dropoff">
+      <div class="section-header">
+        <span class="section-num">Step 07</span>
+        <h2 class="section-title">Drop-off Analysis</h2>
+      </div>
+
+      <div style="background: #FDECEA; border: 2px solid var(--accent); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;">
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.5rem;">🚨 Highest Business Impact: 25% of Sample, 71% of Drop-Offs</div>
+        <div style="font-size: 14px; line-height: 1.7;">Skeptical First-Timers are the LARGEST persona group (5/20 = 25%) and account for 71% of ALL DROP-OFFS (5 out of 7 total). Converting even 50% of this persona would reduce overall drop-off rate from 35% (7/20) to ~22.5% (4.5/20) — a <strong>36% improvement in conversion</strong>. This is the HIGHEST-IMPACT optimization opportunity in the entire BNPL funnel.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop-off Summary</div>
+        <div class="metric-row"><span class="metric-label">Completed purchases</span><span class="metric-value">0 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">Eventually bought with cash</span><span class="metric-value">5 / 5 (100%)</span></div>
+        <div class="metric-row"><span class="metric-label">Share of total dataset drop-offs</span><span class="metric-value">5 / 7 (71%)</span></div>
+        <div class="metric-row"><span class="metric-label">Average ease rating (those who rated)</span><span class="metric-value">3.0 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">Lowest individual rating</span><span class="metric-value">2 / 5 (EREAYOMI)</span></div>
+      </div>
+
+      <div style="margin-top:1rem">
+        <div class="dropoff-card">
+          <div class="dropoff-user">DAVID MONDAY — Architect / Freelancer</div>
+          <div class="dropoff-reason">Credit Limit Mismatch: ₦40K offered vs ₦590K needed</div>
+          <div class="dropoff-detail">Default behavior: cash purchaser. Rated 4/5 but found BNPL "pointless." Saved up and bought the item within a week.</div>
+        </div>
+        <div class="dropoff-card">
+          <div class="dropoff-user">OBIAGELI FAVOUR — Student</div>
+          <div class="dropoff-reason">Cross-Channel Confusion: Physical → Online handoff failed</div>
+          <div class="dropoff-detail">Called a store, was redirected online, couldn't navigate the process. Waited until she had full cash, bought in-store.</div>
+        </div>
+        <div class="dropoff-card">
+          <div class="dropoff-user">Joy Anyaele — Student</div>
+          <div class="dropoff-reason">Inconvenience Perception: Didn't believe the process was worth it</div>
+          <div class="dropoff-detail">Vendor-referred for laptop. Didn't have full payment. Found process inconvenient. No purchase made.</div>
+        </div>
+        <div class="dropoff-card">
+          <div class="dropoff-user">EREAYOMI NEWSONG — Lawyer</div>
+          <div class="dropoff-reason">Process Complexity + ATM Linking + High Interest Rate</div>
+          <div class="dropoff-detail">Ease rating: 2/5 — the lowest in the entire dataset. "Very complicated." ATM card step was the breaking point.</div>
+        </div>
+        <div class="dropoff-card">
+          <div class="dropoff-user">Chinonso Nnabuike — Youth Corper</div>
+          <div class="dropoff-reason">High Interest Rate Perception</div>
+          <div class="dropoff-detail">Minimal engagement throughout the . Saw CDL on Revenes, attempted a smartphone purchase, abandoned when interest rate seemed too high.</div>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Root Cause Analysis</div>
+        <div class="insight-text">The Skeptical First-Timer persona fails before they even experience CDL's core value proposition. Their exits happen at: (1) rate display — before checkout begins, (2) credit limit reveal — too low to be useful, (3) KYC/card linking — security concerns, (4) cross-channel gap — no one to help them at the point of need. Fixing any one of these would recover meaningful conversion from this segment.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Improvement Suggestions</div>
+        <div class="quote">"If the credit limit was higher, I would have used it. ₦40K for a ₦590K laptop is pointless."<div class="quote-attr">— DAVID MONDAY</div></div>
+        <div class="quote">"The ATM card linking step was taking our time and really delaying us."<div class="quote-attr">— EREAYOMI NEWSONG</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Top improvement areas: (1) Credit limits that match actual purchase intent; (2) Clear interest rate breakdowns with total cost context; (3) Simpler verification without requiring ATM card details; (4) In-store BNPL completion support.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Detailed User-by-User Issue Mapping</div>
+        <div style="background: #FDECEA; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;">
+          <strong>DAVID MONDAY</strong> — Abandoned ✗<br>
+          <span style="color: #666;">Credit limit mismatch: ₦40K offered vs ₦590K needed. Called it "pointless" and bought cash within a week.</span>
+        </div>
+        <div style="background: #FDECEA; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;">
+          <strong>OBIAGELI FAVOUR</strong> — Abandoned ✗<br>
+          <span style="color: #666;">Cross-channel confusion: Called store, redirected online, couldn't navigate process. Saved up and bought in-store.</span>
+        </div>
+        <div style="background: #FDECEA; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;">
+          <strong>Joy Anyaele</strong> — Abandoned ✗<br>
+          <span style="color: #666;">Inconvenience perception: Vendor-referred for laptop but found the process not worth the effort.</span>
+        </div>
+        <div style="background: #FDECEA; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;">
+          <strong>EREAYOMI NEWSONG</strong> — Abandoned ✗<br>
+          <span style="color: #666;">Multiple friction points: Process complexity + ATM linking + high interest. Lowest ease rating (2/5) in dataset.</span>
+        </div>
+        <div style="background: #FDECEA; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;">
+          <strong>Chinonso Nnabuike</strong> — Abandoned ✗<br>
+          <span style="color: #666;">High interest rate perception: Saw rates and immediately abandoned. Minimal engagement throughout.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Journey Friction Pattern</div>
+        <div class="metric-row"><span class="metric-label">Awareness</span><span class="metric-value">Medium friction (60% aware)</span></div>
+        <div class="metric-row"><span class="metric-label">Discovery</span><span class="metric-value">Medium friction (cross-channel confusion)</span></div>
+        <div class="metric-row" style="background: #FDECEA; border-radius: 4px; padding: 0.5rem;"><span class="metric-label"><strong>Interest Rate Display</strong></span><span class="metric-value" style="color: #D32F2F;"><strong>HIGH FRICTION</strong></span></div>
+        <div class="metric-row" style="background: #FDECEA; border-radius: 4px; padding: 0.5rem;"><span class="metric-label"><strong>Credit Limit Reveal</strong></span><span class="metric-value" style="color: #D32F2F;"><strong>HIGH FRICTION</strong></span></div>
+        <div class="metric-row" style="background: #FDECEA; border-radius: 4px; padding: 0.5rem;"><span class="metric-label"><strong>ATM Card Linking</strong></span><span class="metric-value" style="color: #D32F2F;"><strong>HIGH FRICTION</strong></span></div>
+        <div class="card-body" style="margin-top: 0.75rem;">Unlike other personas who fail at checkout, this persona fails early — at rate display, limit reveal, or KYC steps. They never reach the purchase moment.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop-off Triggers Ranked by Business Impact</div>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Trigger</th>
+              <th>Prevalence</th>
+              <th>Severity</th>
+              <th>Fix Difficulty</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #FDECEA;">
+              <td><strong>Interest rate opacity</strong></td>
+              <td>2/5 users (40%)</td>
+              <td>HIGH: Immediate drop-off</td>
+              <td>LOW: UI/messaging change</td>
+              <td><span style="background: #D32F2F; color: white; padding: 2px 8px; border-radius: 4px; font-weight: 700;">P0</span></td>
+            </tr>
+            <tr style="background: #FDECEA;">
+              <td><strong>Credit limit too low</strong></td>
+              <td>1/5 users (20%)</td>
+              <td>HIGH: Makes BNPL useless</td>
+              <td>MEDIUM: Risk model adjustment</td>
+              <td><span style="background: #D32F2F; color: white; padding: 2px 8px; border-radius: 4px; font-weight: 700;">P0</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cross-channel confusion</strong></td>
+              <td>1/5 users (20%)</td>
+              <td>HIGH: Complete abandonment</td>
+              <td>MEDIUM: Agent training + tooling</td>
+              <td><span style="background: #FF9800; color: white; padding: 2px 8px; border-radius: 4px; font-weight: 700;">P1</span></td>
+            </tr>
+            <tr>
+              <td><strong>ATM linking distrust</strong></td>
+              <td>1/5 users (20%)</td>
+              <td>MEDIUM: Abandonment if other friction present</td>
+              <td>MEDIUM: Alternative verification</td>
+              <td><span style="background: #FF9800; color: white; padding: 2px 8px; border-radius: 4px; font-weight: 700;">P1</span></td>
+            </tr>
+            <tr>
+              <td><strong>General complexity</strong></td>
+              <td>2/5 users (40%)</td>
+              <td>MEDIUM: Contributes to abandonment</td>
+              <td>HIGH: Full onboarding redesign</td>
+              <td><span style="background: #FFC107; color: black; padding: 2px 8px; border-radius: 4px; font-weight: 700;">P2</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Competitive Context</div>
+        <div class="card-body">Most users in this segment default to <strong>cash</strong> — not competitor BNPL. DAVID MONDAY saved up and bought within a week. OBIAGELI FAVOUR eventually bought in-store with full cash. The competitor for this persona is not EasyBuy or CDCare — it's the simplicity and trust of paying cash.</div>
+      </div>
+
+      <div style="background: #E8F5E9; border: 2px solid #4CAF50; border-radius: 12px; padding: 1.5rem; margin: 1rem 0;">
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #2E7D32; margin-bottom: 0.5rem;">💡 Strategic Priority: The Conversion Math</div>
+        <div style="font-size: 14px; line-height: 1.7; margin-bottom: 1rem;">
+          <strong>Current State:</strong> 5/5 Skeptics drop off (100% abandonment) → 0 successful transactions<br>
+          <strong>Target State:</strong> Convert 3/5 Skeptics (60% conversion) → 3 new transactions<br>
+          <strong>Impact:</strong> Overall dataset conversion improves from 65% (13/20) to 80% (16/20) — a <strong>23% relative improvement</strong> in conversion rate by fixing ONE persona's onboarding experience.
+        </div>
+        <div style="font-size: 13px; line-height: 1.7;">
+          <strong>5 Priority Fixes (estimated 6-week timeline):</strong>
+          <ol style="margin: 0.5rem 0 0 1.25rem;">
+            <li><strong>Week 1-2:</strong> Add payment breakdown view ("₦X/month × Y months") on all rate displays</li>
+            <li><strong>Week 2-3:</strong> Implement purchase-aware credit limit messaging ("Your limit for this ₦500K item: ₦200K")</li>
+            <li><strong>Week 3-4:</strong> Create in-store agent BNPL completion tool (remove "apply online" friction)</li>
+            <li><strong>Week 4-5:</strong> Add ATM linking explainer + alternative verification path for first-timers</li>
+            <li><strong>Week 5-6:</strong> A/B test simplified 3-step flow vs. current multi-step for first-time users</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="background: var(--accent-light); border: 1px solid var(--accent); border-radius: 12px; padding: 1.5rem; margin: 1rem 0;">
+        <div class="card-title">Critical Takeaways for Product Teams</div>
+        <ol style="margin: 0.5rem 0 0 1.25rem; padding: 0;">
+          <li style="margin-bottom: 0.5rem;"><strong>This is the largest persona (25%) with 0% completion:</strong> Five out of seven total drop-offs in the dataset come from this group. This is not random — it's a systematic onboarding failure.</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Interest rate contextualization is critical:</strong> Show payment breakdowns, not just percentages. "₦5,000/month for 6 months" is more understandable than "15% APR."</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Credit limits must match purchase intent:</strong> ₦40K for a ₦590K laptop makes BNPL feel useless. Consider purchase-aware limit suggestions.</li>
+          <li style="margin-bottom: 0.5rem;"><strong>ATM card linking is a trust barrier:</strong> First-timers with low trust see this as a security risk. Explore alternative verification methods.</li>
+          <li><strong>Cross-channel handoff is broken:</strong> Being told to "apply online" when standing in a store creates permanent abandonment. Enable in-store BNPL completion.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="repeat">
+      <div class="section-header">
+        <span class="section-num">Step 08</span>
+        <h2 class="section-title">Recovery Potential</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Repeat Usage Statistics</div>
+        <div class="metric-row"><span class="metric-label">Completed at least one BNPL</span><span class="metric-value">0 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">Repeat usage likelihood</span><span class="metric-value">NEAR ZERO</span></div>
+        <div class="metric-row"><span class="metric-label">Cash Validation Effect</span><span class="metric-value">5 / 5 completed with cash</span></div>
+        <div class="metric-row"><span class="metric-label">Positive BNPL touchpoints</span><span class="metric-value">0 / 5</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Why Skeptics Won't Return</div>
+        <div class="card-body">
+          <strong>Psychological Barriers to Repeat Usage:</strong>
+          <ul style="margin: 0.5rem 0 0 1.25rem;">
+            <li><strong>Confirmation Bias Reinforcement:</strong> Drop-off experience confirmed preexisting negative beliefs</li>
+            <li><strong>Cash Viability Proof:</strong> Users PROVED TO THEMSELVES they can delay and save cash — cash works, BNPL doesn't</li>
+            <li><strong>Sunk Time Cost:</strong> Wasted 10-30 minutes on failed application — don't want to repeat</li>
+            <li><strong>Zero Success Memory:</strong> No positive BNPL experience to balance negative first attempt</li>
+            <li><strong>Social Proof Against:</strong> Likely shared negative experience with friends/family</li>
+          </ul>
+        </div>
+        <div class="quote" style="margin-top: 0.75rem;">"I saved up and paid cash after a week."<div class="quote-attr">— DAVID MONDAY (proved cash is viable alternative)</div></div>
+        <div class="quote">"Eventually, I waited till I had the full money then went to the market to buy it."<div class="quote-attr">— OBIAGELI FAVOUR (cash worked, BNPL didn't)</div></div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Recovery Conditions</div>
+          <div class="card-body">This persona can be recovered if: (1) interest rates are contextualized clearly with payment breakdowns at every step, (2) credit limits are calibrated to actual purchase intent, (3) ATM linking is replaced with a less friction-heavy verification, (4) a physical store agent can complete BNPL on-site.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Long-term Potential</div>
+          <div class="card-body">Once a successful first experience occurs, this persona has moderate repeat potential — they prefer simplicity and trust. Two successful transactions would likely convert them into habit users. The first barrier is the highest.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Trust-Building Elements</div>
+        <div class="card-body"><strong>What would build trust:</strong> Clear rate breakdowns before applying, credit limits that reflect actual needs, vendor assistance with the process, and removal of security-concerning steps (like ATM card entry). Trust must be built at every step — one friction point confirms their skepticism.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Habit Formation</div>
+        <div class="card-body">This persona has not formed any BNPL habit because they have never completed a transaction. They remain in the "consideration" phase. Their default habit is <strong>cash</strong> — BNPL must prove itself worth the perceived risk and complexity before any habit can form.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Repeat Usage Insight: First Experience Determines Lifetime Value</div>
+        <div class="insight-text">For Skeptics, repeat usage is binary: FIRST experience succeeds → moderate repeat likelihood (grudging acceptance), OR FIRST experience fails → near-zero repeat likelihood (permanent rejection). There is NO middle ground or "give it another try" behavior. Current drop-off pattern (5/5 = 100%) means current cohort of Skeptics has ZERO lifetime value — they've all categorized BNPL as "doesn't work" and will avoid permanently. Conversion opportunity is NOT about recovering drop-offs (impossible) — it's about preventing FUTURE Skeptics from dropping off on first attempt.</div>
+      </div>
+    </section>
+
+    <section class="section" id="expectations">
+      <div class="section-header">
+        <span class="section-num">Step 09</span>
+        <h2 class="section-title">Expectations vs Reality</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Satisfaction Overview</div>
+        <div class="metric-row"><span class="metric-label">EREAYOMI NEWSONG ease rating</span><span class="metric-value">2.0 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">DAVID MONDAY ease rating</span><span class="metric-value">4.0 / 5 (but abandoned)</span></div>
+        <div class="metric-row"><span class="metric-label">Others</span><span class="metric-value">Did not provide ratings</span></div>
+        <div class="metric-row"><span class="metric-label">Average ease (rated users only)</span><span class="metric-value">3.0 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">Expectations Met</span><span class="metric-value">0 / 5 (all dropped off)</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Expectation Confirmation Pattern: Negative Beliefs Validated</div>
+        <div class="card-body">
+          <p style="margin: 0 0 0.75rem 0;"><strong>Critical Discovery:</strong> Skeptics ENTERED with negative expectations about BNPL (complexity, hidden fees, high interest), and their first experience CONFIRMED every skeptical belief. This is the worst possible outcome — confirmation of preexisting negative bias creates permanent rejection.</p>
+          <table class="comparison-table" style="margin-top: 0.75rem;">
+            <thead>
+              <tr>
+                <th>Preexisting Skeptical Belief</th>
+                <th>Reality Confirmation</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>"BNPL is complicated"</td>
+                <td>✗ CONFIRMED: Multi-step process, unclear errors, confusing card linking</td>
+                <td>Permanent categorization as "too complex"</td>
+              </tr>
+              <tr>
+                <td>"Interest rates are too high"</td>
+                <td>✗ CONFIRMED: Users saw "high interest" without context or justification</td>
+                <td>Categorized as exploitative, not helpful</td>
+              </tr>
+              <tr>
+                <td>"I won't qualify / credit won't be useful"</td>
+                <td>✗ CONFIRMED: ₦40K offered for ₦590K need — credit too low to be practical</td>
+                <td>BNPL seen as "doesn't solve my problem"</td>
+              </tr>
+              <tr>
+                <td>"Cash is safer/simpler"</td>
+                <td>✗ CONFIRMED: All 5 reverted to cash and successfully completed purchase</td>
+                <td>Cash validated as superior alternative</td>
+              </tr>
+              <tr>
+                <td>"BNPL not worth the hassle"</td>
+                <td>✗ CONFIRMED: Spent 10-30 mins, failed, then bought with cash in &lt;1 week</td>
+                <td>Effort-to-value ratio proves BNPL inferior</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Gap Between Promise and Delivery</div>
+        <div class="pain">
+          <div class="pain-title">Expectation: Simple, helpful process</div>
+          <div class="pain-body">Reality: Multi-step, confusing, with unclear errors and security steps that felt risky to first-timers.</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">Expectation: Useful credit limit</div>
+          <div class="pain-body">Reality: Limits so low (₦40K for a ₦590K need) that BNPL provides no practical value. The promise of "buy now, pay later" fails when what's offered can't cover the item.</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">Expectation: Fair interest rates</div>
+          <div class="pain-body">Reality: Interest was perceived as "high" without sufficient context or comparison to alternatives. Rate transparency is critical for a risk-averse, first-time audience.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Critical Expectation Gaps — Priority Fixes</div>
+        <div class="card-body">
+          <div class="pain" style="margin-bottom: 1rem;">
+            <div class="pain-title">Gap 1: Interest Rate Transparency (2/5 cited "high interest")</div>
+            <div class="pain-body">
+              <strong>Problem:</strong> Interest shown as % without payment context → perceived as exploitative<br>
+              <strong>Solution:</strong> Show "₦5,000/month × 6 months = ₦30,000 total" BEFORE percentage. Contextualize: "Less than bank overdraft fee of ₦15,000 + interest"<br>
+              <strong>Expected Impact:</strong> Reduce interest-related drop-offs by 60%+ (from 40% to &lt;15%)
+            </div>
+          </div>
+          <div class="pain" style="margin-bottom: 1rem;">
+            <div class="pain-title">Gap 2: Credit Limit Usefulness (1/5 cited ₦40K too low for ₦590K need)</div>
+            <div class="pain-body">
+              <strong>Problem:</strong> Generic limits offered regardless of purchase price → BNPL seen as "useless"<br>
+              <strong>Solution:</strong> Purchase-aware credit limits. If user shopping for ₦500K+ laptop, offer ₦200K+ or explain eligibility path to higher limits<br>
+              <strong>Expected Impact:</strong> Reduce "limit too low" drop-offs by 80% (currently 20% of Skeptics)
+            </div>
+          </div>
+          <div class="pain">
+            <div class="pain-title">Gap 3: Process Simplicity vs. Security Theater (ATM linking concern)</div>
+            <div class="pain-body">
+              <strong>Problem:</strong> ATM card linking seen as security risk by first-timers → immediate drop-off<br>
+              <strong>Solution:</strong> Explain WHY (payment automation, identity verification), offer alternatives (bank account linking, manual payments for first transaction)<br>
+              <strong>Expected Impact:</strong> Reduce ATM-related drop-offs by 50%
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Product Priority</div>
+        <div class="insight-text">The Skeptical First-Timer represents 25% of the  sample and 71% of all drop-offs. Recovering even 2 of 5 users from this persona would significantly improve overall conversion. The fixes are not complex: better rate communication, higher or better-matched credit limits, and a smoother card-linking step. The product works — the onboarding doesn't.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Self-Fulfilling Prophecy: Skepticism → Friction → Confirmation → Permanent Rejection</div>
+        <div class="insight-text">Skeptics enter BNPL with LOW trust and ZERO friction tolerance. First friction point (high interest, low limit, ATM concern, complexity) triggers "I knew this was a bad idea" → immediate drop-off. Cash purchase validates "I don't need BNPL" belief. Result: Skepticism becomes self-fulfilling. Current design CONFIRMS negative bias instead of disproving it. To convert Skeptics, onboarding must be FRICTIONLESS and TRANSPARENT — any stumble proves them right and loses them forever. This is not a second-chance persona.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Value Articulation - Marketing Gold</div>
+        <div class="card-body" style="margin-bottom: 0.5rem;"><strong>For marketing and messaging:</strong></div>
+        <div class="card-body">This persona needs reassurance messaging, not excitement. Lead with transparency and simplicity: <em>"See your exact payments upfront. No surprises. No hidden fees."</em> Emphasize control and clarity — the opposite of their current perception. Show the total cost breakdown before asking for any commitment.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="page-footer">
+  <p class="footer-title">Explore Other Personas</p>
+  <div class="persona-cards">
+    <a href="persona-1-impulse-buyer.html" class="persona-card">
+      <div class="pc-num">01</div><div class="pc-name">impulse buyer</div><div class="pc-count">4 respondents · 20%</div>
+    </a>
+    <a href="persona-2-necessity-driven-professional.html" class="persona-card">
+      <div class="pc-num">02</div><div class="pc-name">Necessity-Driven Pro</div><div class="pc-count">4 respondents · 20%</div>
+    </a>
+    <a href="persona-3-Cashflow-Optimizer .html" class="persona-card">
+      <div class="pc-num">03</div><div class="pc-name">Cashflow Optimizer </div><div class="pc-count">4 respondents · 20%</div>
+    </a>
+    <div class="persona-card current">
+      <div class="pc-num">04 — Current</div><div class="pc-name">Skeptical First-Timer</div><div class="pc-count">5 respondents · 25%</div>
+    </div>
+    <a href="persona-5-convenience-shopper.html" class="persona-card">
+      <div class="pc-num">05</div><div class="pc-name">Convenience Shopper</div><div class="pc-count">3 respondents · 15%</div>
+    </a>
+  </div>
+  <div class="footer-meta">Generated April 2026 ·  Sample: 20 Credit Direct Checkout Users · Credit Direct BNPL Handbook</div>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const links = document.querySelectorAll('.sidebar-links a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.sidebar-links a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

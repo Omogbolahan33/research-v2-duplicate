@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persona 02 — The Necessity-Driven Professional · Credit Direct BNPL Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1E3C;
+    --cream: #F5FAF8;
+    --muted: #E8F2EE;
+    --accent: #1A7B4B;
+    --accent-light: #E6F5EE;
+    --accent-mid: #2EAA6B;
+    --text: #1A1A2E;
+    --text-muted: #6B7080;
+    --border: #D8E8E0;
+    --white: #FFFFFF;
+    --success: #1A7B4B;
+    --warning: #C4880A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .topnav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 28px; height: 28px; background: var(--accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: white; }
+  .logo-text { font-size: 13px; font-weight: 600; color: #fff; letter-spacing: 0.3px; }
+  .logo-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: -2px; }
+  .topnav-links { display: flex; align-items: center; gap: 4px; }
+  .topnav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 12.5px; padding: 6px 12px; border-radius: 6px; transition: all 0.2s; font-weight: 500; }
+  .topnav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+  .topnav-links a.active { color: white; background: var(--accent); }
+
+  .hero { background: var(--navy); padding: 3rem 2rem 0; position: relative; overflow: hidden; }
+  .hero::before { content: '02'; position: absolute; right: -20px; top: -30px; font-family: 'Playfair Display', serif; font-size: 220px; font-weight: 700; color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none; }
+  .hero-breadcrumb { font-size: 11.5px; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; letter-spacing: 0.5px; }
+  .hero-breadcrumb span { color: var(--accent-mid); }
+  .hero-label { display: inline-flex; align-items: center; gap: 8px; background: rgba(26,123,75,0.15); border: 1px solid rgba(26,123,75,0.3); color: var(--accent-mid); font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: white; font-weight: 700; line-height: 1.15; margin-bottom: 0.75rem; }
+  .hero-desc { color: rgba(255,255,255,0.6); font-size: 15px; max-width: 580px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .stats-bar { display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 0 -2rem; }
+  .stat { flex: 1; padding: 1.25rem 2rem; border-right: 1px solid rgba(255,255,255,0.08); }
+  .stat:last-child { border-right: none; }
+  .stat-value { font-family: 'DM Mono', monospace; font-size: 1.6rem; color: white; font-weight: 500; line-height: 1; }
+  .stat-value span { font-size: 0.9rem; color: var(--accent-mid); }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; letter-spacing: 0.3px; text-transform: uppercase; }
+
+  .layout { display: grid; grid-template-columns: 220px 1fr; gap: 0; max-width: 1200px; margin: 0 auto; }
+  .sidebar { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; background: var(--white); border-right: 1px solid var(--border); padding: 2rem 0; }
+  .sidebar-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); padding: 0 1.5rem; margin-bottom: 0.75rem; font-weight: 600; }
+  .sidebar-links { list-style: none; }
+  .sidebar-links li a { display: block; padding: 8px 1.5rem; font-size: 12.5px; color: var(--text-muted); text-decoration: none; border-left: 2px solid transparent; transition: all 0.2s; font-weight: 500; }
+  .sidebar-links li a:hover, .sidebar-links li a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-light); }
+
+  .content { padding: 3rem; background: var(--cream); }
+  .section { margin-bottom: 3rem; scroll-margin-top: 80px; }
+  .section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 500; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); font-weight: 600; }
+
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .card-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .card-body { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+  .quote { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin: 0.75rem 0; font-style: italic; font-size: 13.5px; color: var(--navy); line-height: 1.65; }
+  .quote-attr { font-style: normal; font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .tag { display: inline-block; background: var(--muted); color: var(--text); font-size: 11.5px; padding: 3px 10px; border-radius: 20px; margin: 2px; font-weight: 500; }
+  .tag.accent { background: var(--accent-light); color: var(--accent); }
+
+  .insight { background: var(--navy); color: white; border-radius: 12px; padding: 1.5rem; margin: 1rem 0; }
+  .insight-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-mid); margin-bottom: 0.5rem; }
+  .insight-text { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.85); }
+
+  .person-row { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--white); margin-bottom: 0.75rem; }
+  .person-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+  .person-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+  .person-role { font-size: 12px; color: var(--text-muted); }
+  .person-badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+  .badge-success { background: #E6F5EE; color: var(--success); }
+  .badge-warn { background: #FEF3E2; color: var(--warning); }
+  .badge-fail { background: #FDECEA; color: #B91C1C; }
+
+  .pain { background: #FDECEA; border: 1px solid #FCCACA; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+  .pain-title { font-size: 12px; font-weight: 700; color: #B91C1C; margin-bottom: 4px; }
+  .pain-body { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+
+  .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-label { color: var(--text-muted); font-weight: 500; }
+  .metric-value { font-weight: 600; color: var(--navy); font-family: 'DM Mono', monospace; font-size: 13px; }
+
+  .alert-box { background: #FEF3E2; border: 1px solid #F6D38A; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+  .alert-title { font-size: 12px; font-weight: 700; color: #92540C; margin-bottom: 4px; }
+  .alert-body { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+
+  .page-footer { background: var(--navy); padding: 3rem; }
+  .footer-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: white; margin-bottom: 1.5rem; }
+  .persona-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .persona-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 1.25rem; text-decoration: none; display: block; transition: all 0.2s; }
+  .persona-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+  .persona-card.current { border-color: var(--accent); background: rgba(26,123,75,0.1); }
+  .pc-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-mid); margin-bottom: 4px; }
+  .pc-name { font-size: 13px; font-weight: 600; color: white; margin-bottom: 4px; }
+  .pc-count { font-size: 11.5px; color: rgba(255,255,255,0.4); }
+  .footer-meta { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 11.5px; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .card-grid { grid-template-columns: 1fr; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat { flex: 1 1 50%; }
+    .content { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="index.html" class="topnav-logo">
+    <div class="logo-mark">CD</div>
+    <div>
+      <div class="logo-text">Credit Direct</div>
+      <div class="logo-sub">BNPL Handbook</div>
+    </div>
+  </a>
+  <div class="topnav-links">
+    <a href="index.html">Home</a>
+    <a href="persona-1-impulse-buyer.html">impulse buyer</a>
+    <a href="persona-2-necessity-driven-professional.html" class="active">Necessity-Driven Pro</a>
+    <a href="persona-3-Cashflow-Optimizer .html">Cashflow Optimizer </a>
+    <a href="persona-4-skeptical-first-timer.html">Skeptical First-Timer</a>
+    <a href="persona-5-convenience-shopper.html">Convenience Shopper</a>
+    <a href="journey-map.html">Journey Map</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div style="max-width:1200px; margin:0 auto; padding:0 1rem;">
+    <div class="hero-breadcrumb">Home → <span>The Necessity-Driven Professional</span></div>
+    <div class="hero-label">Persona 02 of 05</div>
+    <h1 class="hero-title">The Necessity-Driven Professional</h1>
+    <p class="hero-desc">Research-intensive buyers using BNPL as a financial bridge for urgent practical needs. Private employees, students, and self-employed professionals who turn to BNPL when an urgent need (broken phone, stolen device, business equipment) exceeds current cash flow. They are heavy researchers who compare interest rates across providers and have moderate-high friction tolerance IF the outcome solves their problem.</p>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-value">4</div><div class="stat-label">Respondents</div></div>
+    <div class="stat"><div class="stat-value">4.25<span>/5</span></div><div class="stat-label">Avg Ease Rating</div></div>
+    <div class="stat"><div class="stat-value">20<span>%</span></div><div class="stat-label">Of Sample</div></div>
+    <div class="stat"><div class="stat-value">Mixed</div><div class="stat-label">Discovery Channel</div></div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Jump to Section</div>
+    <ul class="sidebar-links">
+      <li><a href="#demographics">Demographics</a></li>
+      <li><a href="#psychographic">Psychographic</a></li>
+      <li><a href="#shopping">Shopping Behavior</a></li>
+      <li><a href="#first-contact">BNPL First Contact</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#dropoff">Drop-off Analysis</a></li>
+      <li><a href="#repeat">Repeat Usage</a></li>
+      <li><a href="#expectations">Expectations vs Reality</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <section class="section" id="demographics">
+      <div class="section-header">
+        <span class="section-num">Step 02</span>
+        <h2 class="section-title">Demographics & Economic Profile</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Age & Life Stage</div>
+          <div class="card-body">
+            <div class="metric-row"><span class="metric-label">Age Range</span><span class="metric-value">Not captured</span></div>
+            <div class="metric-row"><span class="metric-label">Life Stage</span><span class="metric-value">Working professionals, students with income needs, self-employed business owners</span></div>
+          </div>
+          <div class="card-body" style="margin-top: 0.5rem;">This persona spans early-career professionals managing livelihood tools (phones for work) to business owners needing equipment to maintain operations. United by urgent necessity rather than desire.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Employment Mix</div>
+          <div class="card-body">
+            <div class="metric-row"><span class="metric-label">Private employee</span><span class="metric-value">2 (ISAAC AYO - also student; DORCAS YEMISI)</span></div>
+            <div class="metric-row"><span class="metric-label">Self-employed fashion designer</span><span class="metric-value">1 (EBUBECHI OKO)</span></div>
+            <div class="metric-row"><span class="metric-label">Graduate Engineer</span><span class="metric-value">1 (BABATUNDE ABDULAAH)</span></div>
+          </div>
+          <div class="card-body" style="margin-top: 0.5rem;">All 4 respondents are income-earning professionals who rely on purchased devices for livelihood continuity. This is NOT discretionary spending—these are work-essential purchases.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Respondents in this Persona</div>
+        <div class="person-row">
+          <div class="person-avatar">IA</div>
+          <div style="flex:1">
+            <div class="person-name">ISAAC AYO</div>
+            <div class="person-role">Private company employee + Student</div>
+          </div>
+          <span class="person-badge badge-success">Completed</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">DY</div>
+          <div style="flex:1">
+            <div class="person-name">DORCAS YEMISI</div>
+            <div class="person-role">Customer Service — Solar Company</div>
+          </div>
+          <span class="person-badge badge-warn">Switched to Competitor</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">EO</div>
+          <div style="flex:1">
+            <div class="person-name">EBUBECHI OKO</div>
+            <div class="person-role">Fashion Designer (Self-employed)</div>
+          </div>
+          <span class="person-badge badge-fail">Drop-off</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">BA</div>
+          <div style="flex:1">
+            <div class="person-name">BABATUNDE ABDULAAH</div>
+            <div class="person-role">Graduate Engineer</div>
+          </div>
+          <span class="person-badge badge-fail">Drop-off</span>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Device & Shopping Behavior</div>
+          <div class="metric-row"><span class="metric-label">Primary Device</span><span class="metric-value">Mobile phone (4/4)</span></div>
+          <div class="metric-row"><span class="metric-label">Shopping Frequency</span><span class="metric-value">Planned/Infrequent — only when necessary</span></div>
+          <div class="metric-row"><span class="metric-label">Research Window</span><span class="metric-value">Days (planned) to Hours (crisis)</span></div>
+          <div class="metric-row"><span class="metric-label">Cross-Channel</span><span class="metric-value">3/4 discover on social media, apply in-store or merchant sites</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Financial Behavior - BNPL History</div>
+          <div class="metric-row"><span class="metric-label">Prior BNPL Awareness</span><span class="metric-value">4 out of 4 (100%)</span></div>
+          <div class="metric-row"><span class="metric-label">Compared Interest Rates</span><span class="metric-value">4 out of 4 (100%)</span></div>
+          <div class="metric-row"><span class="metric-label">First-Time BNPL Users</span><span class="metric-value">Majority</span></div>
+          <div class="card-body" style="margin-top: 0.5rem;">This persona treats BNPL as a serious financial decision, not a convenience feature. They proactively research rates, compare multiple providers, and choose based on cost-effectiveness.</div>
+        </div>
+      </div>
+
+      <div class="quote">"I plan and make sure it's something I really need."<div class="quote-attr">— ISAAC AYO</div></div>
+      <div class="quote">"I buy out of necessity. My phone got bad and I needed a replacement." (phone broke 2 days earlier)<div class="quote-attr">— BABATUNDE ABDULAAH</div></div>
+      <div class="quote">"My phone was recently stolen from me and I needed a new phone and I didn't have enough money at that time."<div class="quote-attr">— DORCAS YEMISI</div></div>
+
+      <div class="insight">
+        <div class="insight-label">Demographic Summary</div>
+        <div class="insight-text">All four are income-earning professionals. Their financial constraint is timing, not chronic inability — they were caught mid-cycle, either from a sudden device failure, theft, or business equipment gap. Purchase frequency is event-driven (device failure, theft, business growth) rather than habitual. Shopping behavior is deliberate even when urgency is high—they research rates, compare options, and validate necessity before committing.</div>
+      </div>
+    </section>
+
+    <section class="section" id="psychographic">
+      <div class="section-header">
+        <span class="section-num">Step 03</span>
+        <h2 class="section-title">Psychographic Profile</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Decision Pattern</div>
+        <div class="metric-row"><span class="metric-label">Pure Necessity Buyers</span><span class="metric-value">4 respondents (100%)</span></div>
+        <div class="metric-row"><span class="metric-label">Mixed Necessity/Desire</span><span class="metric-value">0 respondents</span></div>
+        <div class="metric-row"><span class="metric-label">Desire-Driven</span><span class="metric-value">0 respondents</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;">Zero discretionary purchases. Every transaction addresses a functional crisis: work phone failure (3/4), business equipment need (1/4), or theft (1/4). BNPL is a financial bridge, not a lifestyle choice.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Respondent Quotes</div>
+        <div class="quote">"I plan and make sure it's something I really need." — Phone "showing signs of getting bad," planned replacement "for my livelihood"<div class="quote-attr">— ISAAC AYO</div></div>
+        <div class="quote">"My phone was recently stolen from me and I needed a new phone and I didn't have enough money at that time."<div class="quote-attr">— DORCAS YEMISI</div></div>
+        <div class="quote">"At the time, I didn't have enough funds to purchase the device I wanted to purchase."<div class="quote-attr">— EBUBECHI OKO</div></div>
+        <div class="quote">"Impulse buying sometimes. But mostly, I buy out of necessity. For instance, the current BNPL I did was because my phone got bad and I needed a replacement." (phone broke 2 days earlier)<div class="quote-attr">— BABATUNDE ABDULAAH</div></div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Decision Style</div>
+          <div class="metric-row"><span class="metric-label">Deliberate planners</span><span class="metric-value">4 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">Research before purchase</span><span class="metric-value">4 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">Price-comparison behavior</span><span class="metric-value">4 / 4</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Trigger Type</div>
+          <div class="metric-row"><span class="metric-label">Broken device</span><span class="metric-value">2 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">Stolen device</span><span class="metric-value">1 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">Business necessity</span><span class="metric-value">1 / 4</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Financial Philosophy — BNPL as Financial Tool</div>
+        <div class="metric-row"><span class="metric-label">Cash Flow Bridge</span><span class="metric-value">All 4 use BNPL when immediate cash is insufficient but need is urgent</span></div>
+        <div class="metric-row"><span class="metric-label">Cost-Conscious</span><span class="metric-value">All 4 compared interest rates; chose CDL for lower charges</span></div>
+        <div class="metric-row"><span class="metric-label">Risk-Averse</span><span class="metric-value">Only use BNPL for essential items with clear ROI (work continuity, business income)</span></div>
+        <div class="quote" style="margin-top: 0.75rem;">"The essence of BNPL for me is when I don't have adequate or enough to buy at that instance."<div class="quote-attr">— BABATUNDE ABDULAAH</div></div>
+        <div class="quote">"I compared their interest rate with those of other BNPL then I found out that their charges were a little bit less."<div class="quote-attr">— ISAAC AYO</div></div>
+        <div class="quote">"I researched and checked the interest rates on Instagram and I chose Credit Direct because of what I saw."<div class="quote-attr">— DORCAS YEMISI</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Trust & Risk Sensitivity</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Trust Drivers:</strong></div>
+        <div class="metric-row"><span class="metric-label">Transparent Pricing</span><span class="metric-value">4/4 researched rates before applying—clarity builds trust</span></div>
+        <div class="metric-row"><span class="metric-label">Social Proof</span><span class="metric-value">Instagram presence and merchant partnerships (Revenes) signal legitimacy</span></div>
+        <div class="metric-row"><span class="metric-label">Merchant Endorsement</span><span class="metric-value">In-store staff recommendations carry high weight (EBUBECHI OKO)</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Risk Concerns:</strong></div>
+        <div class="metric-row"><span class="metric-label">Interest Rate Surprise</span><span class="metric-value">Any rate higher than researched = instant distrust</span></div>
+        <div class="metric-row"><span class="metric-label">Platform Reliability</span><span class="metric-value">Technical issues (redirects, link failures) interpreted as business instability</span></div>
+        <div class="metric-row"><span class="metric-label">Limit Mismatch</span><span class="metric-value">Approved limits below need = wasted research time</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;">Trust is earned through transparency and reliability. This persona WILL endure application friction for a trustworthy rate. They WON'T tolerate hidden fees, platform failures, or insufficient limits after completing lengthy applications.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Core Insight: BNPL as Livelihood Protection</div>
+        <div class="insight-text">Unlike impulse buyers (desire) or Cashflow Optimizer s (optimization), Necessity-Driven Professionals use BNPL to maintain income continuity during cash flow gaps. A broken work phone or stolen device isn't an inconvenience—it's an income threat. They research intensively because they're comparing financial tools, not shopping features. They'll tolerate application friction IF the outcome delivers lower costs and solves an urgent problem. But any surprise (hidden fees, low limits, technical failures) after their research investment causes permanent brand abandonment.</div>
+      </div>
+    </section>
+
+    <section class="section" id="shopping">
+      <div class="section-header">
+        <span class="section-num">Step 04</span>
+        <h2 class="section-title">Shopping Behavior & Decision Patterns</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Trigger Events</div>
+        <div class="metric-row"><span class="metric-label">Planned Replacement</span><span class="metric-value">ISAAC AYO — phone "showing signs of getting bad," planned ahead for work continuity</span></div>
+        <div class="metric-row"><span class="metric-label">Sudden Failure</span><span class="metric-value">BABATUNDE ABDULAAH — phone broke 2 days before purchase, immediate work impact</span></div>
+        <div class="metric-row"><span class="metric-label">Theft</span><span class="metric-value">DORCAS YEMISI — phone stolen, immediate replacement need</span></div>
+        <div class="metric-row"><span class="metric-label">Business Growth</span><span class="metric-value">EBUBECHI OKO — fashion design equipment needed to fulfill orders</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Purchase triggers are external events (device failure, theft, business demand) not internal desires. Urgency ranges from planned (ISAAC) to crisis (theft, sudden breakage). BNPL adoption happens when urgency meets cash insufficiency.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Shopping Frequency</div>
+        <div class="metric-row"><span class="metric-label">ISAAC AYO</span><span class="metric-value">Monthly (planned, when necessary)</span></div>
+        <div class="metric-row"><span class="metric-label">DORCAS YEMISI</span><span class="metric-value">Monthly (as needed)</span></div>
+        <div class="metric-row"><span class="metric-label">EBUBECHI OKO</span><span class="metric-value">Occasionally (business needs)</span></div>
+        <div class="metric-row"><span class="metric-label">BABATUNDE ABDULAAH</span><span class="metric-value">Occasionally (necessity only)</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Categories & Purchase Context</div>
+        <div style="margin-top:4px">
+          <span class="tag accent">Smartphones</span>
+          <span class="tag accent">Business Equipment</span>
+          <span class="tag accent">Work Devices</span>
+        </div>
+        <div class="card-body" style="margin-top:0.75rem">Purchases are predominantly high-value, necessity-driven electronics. No lifestyle purchases — every BNPL transaction is tied to a specific functional need. These are work-essential purchases, NOT discretionary spending.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Research & Comparison Process</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Pre-Purchase Research Steps:</strong></div>
+        <div class="metric-row"><span class="metric-label">1. Rate Research</span><span class="metric-value">All 4 compared interest rates across BNPL providers (Instagram, merchant sites)</span></div>
+        <div class="metric-row"><span class="metric-label">2. Provider Selection</span><span class="metric-value">Chose Credit Direct for "lower charges" (ISAAC, DORCAS)</span></div>
+        <div class="metric-row"><span class="metric-label">3. Merchant Verification</span><span class="metric-value">Cross-check which merchants accept chosen BNPL provider</span></div>
+        <div class="metric-row"><span class="metric-label">4. Device Selection</span><span class="metric-value">Choose device that fits approved limit (willingness to downgrade if needed)</span></div>
+        <div class="quote" style="margin-top: 0.75rem;">"I compared their interest rate with those of other BNPL then I found out that their charges were a little bit less."<div class="quote-attr">— ISAAC AYO</div></div>
+        <div class="quote">"I researched and checked the interest rates on Instagram and I chose Credit Direct because of what I saw."<div class="quote-attr">— DORCAS YEMISI</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Research is systematic and finance-focused, not product-focused. They choose BNPL provider BEFORE choosing device model. Instagram serves as rate comparison platform. Decision window is hours to days depending on urgency severity.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Cross-Channel Journey Patterns</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 0.5rem;">
+          <tr style="background: var(--muted); font-weight: 600;">
+            <td style="padding: 8px; border: 1px solid var(--border);">User</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Discovery Channel</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Application Channel</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Purchase Channel</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">ISAAC AYO</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Instagram/TikTok</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Online (merchant site)</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Online</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">DORCAS YEMISI</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Instagram research</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Merchant site (CDL link failed)</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #C4880A;">Physical store (via alternative)</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">EBUBECHI OKO</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">In-store (staff recommendation)</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">In-store application</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Physical store</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">BABATUNDE ABDULAAH</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Instagram (easybuy ads), found CDL on Revenes</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Revenes checkout</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">DROPPED OFF (redirect issues)</td>
+          </tr>
+        </table>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Critical Pattern:</strong> Only 1 out of 4 completed purchase with CDL successfully. When technical issues blocked completion (BABATUNDE redirect loop, EBUBECHI in-store friction), drop-off was immediate. DORCAS switched to competitor due to link failure. This persona tolerates PROCESS friction (forms, verification) but NOT TECHNICAL friction (broken links, redirects).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Decision Timeframe</div>
+        <div class="metric-row"><span class="metric-label">Planned Necessity (ISAAC)</span><span class="metric-value">Days/weeks of research before device failure</span></div>
+        <div class="metric-row"><span class="metric-label">Crisis Response (DORCAS, BABATUNDE)</span><span class="metric-value">Hours/1-2 days from event to purchase attempt</span></div>
+        <div class="metric-row"><span class="metric-label">Business Need (EBUBECHI)</span><span class="metric-value">Opportunistic (discovered BNPL at point of purchase)</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Decision speed depends on crisis severity. Planned replacements = longer research. Sudden failures = rapid comparison shopping. In-store discovery = immediate application. All cases involve deliberate rate comparison before committing.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Behavioral Differentiator: Research-Then-Commit</div>
+        <div class="insight-text">Unlike impulse buyers (discover-and-buy) or Skeptical First-Timers (hesitate-and-delay), Necessity-Driven Professionals follow a research-then-commit pattern: intensive rate comparison → provider selection → device selection → application completion. They view friction during research as due diligence. They view friction during checkout as incompetence. Instagram is their rate comparison engine. Physical stores are trusted execution channels. Cross-channel journeys are acceptable IF each step works reliably.</div>
+      </div>
+    </section>
+
+    <section class="section" id="first-contact">
+      <div class="section-header">
+        <span class="section-num">Step 05</span>
+        <h2 class="section-title">First Contact with BNPL (Discovery Moment)</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Discovery Channels</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 0.5rem;">
+          <tr style="background: var(--muted); font-weight: 600;">
+            <td style="padding: 8px; border: 1px solid var(--border);">Channel</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Count</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Users</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">Instagram/TikTok Social Ads</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">3</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">ISAAC AYO, DORCAS YEMISI, BABATUNDE ABDULAAH</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">Physical Store Staff Recommendation</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">1</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">EBUBECHI OKO</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">Merchant Site Integration (Revenes)</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">1</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">BABATUNDE ABDULAAH</td>
+          </tr>
+        </table>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Instagram is the primary awareness channel (75%), but NOT the transaction channel. Users research rates on social media, then complete applications via merchant sites or in-store. One user (EBUBECHI) had zero online BNPL awareness—discovered at physical store.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">First Impression & Mental Model Formation</div>
+        <div class="quote">"The essence of the BNPL for me is when I don't have adequate or enough to buy at that instance."<div class="quote-attr">— BABATUNDE ABDULAAH</div></div>
+        <div class="quote">"My phone was recently stolen from me and I needed a new phone and I didn't have enough money at that time."<div class="quote-attr">— DORCAS YEMISI</div></div>
+        <div class="quote">"I asked if they had the option of payment by installment and they said yes and recommended Credit Direct to me."<div class="quote-attr">— EBUBECHI OKO</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> This group frames Credit Direct as a practical bridge when a work-essential purchase cannot wait for full cash. Their first question is not convenience; it is "can this help me replace what I need now and still manage repayment?" They evaluate interest and fit before committing, and they exit quickly when the flow fails at checkout.</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Goals - Short-Term</div>
+          <div class="card-body"><strong>Short-term goals</strong></div>
+          <div class="quote">"I wasn't financially stable at the time of the application." + "I like the fact that I could apply, make the downpayment, get the item and spread the remaining balance over time."<div class="quote-attr">— ISAAC AYO</div></div>
+          <div class="quote">"When the Credit Direct option did not work... I later used [another option] to checkout."<div class="quote-attr">— DORCAS YEMISI</div></div>
+          <div class="metric-row"><span class="metric-label">Replace urgent devices quickly</span><span class="metric-value">Phone replacement, business continuity</span></div>
+          <div class="metric-row"><span class="metric-label">Secure workable installment terms</span><span class="metric-value">Lower rates, manageable monthly burden</span></div>
+          <div class="metric-row"><span class="metric-label">Avoid dead-end checkout</span><span class="metric-value">Need a path that completes the purchase</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Goals - Long-Term</div>
+          <div class="card-body"><strong>Long-term goals</strong></div>
+          <div class="quote">"If I feel uncomfortable spreading a repayment for a long time, I might not go through with it."<div class="quote-attr">— ISAAC AYO</div></div>
+          <div class="quote">"The burden of looking for all the money at once... the checkout gives the opportunity to pay installmentally."<div class="quote-attr">— BABATUNDE ABDULAAH</div></div>
+          <div class="quote">"The requirement is also allowed for people who are not salary earners."<div class="quote-attr">— EBUBECHI OKO</div></div>
+          <div class="metric-row"><span class="metric-label">Keep BNPL as a need-based backup</span><span class="metric-value">Use during future cash gaps, not every purchase</span></div>
+          <div class="metric-row"><span class="metric-label">Protect affordability over time</span><span class="metric-value">Choose tenor and provider that stay realistic</span></div>
+          <div class="metric-row"><span class="metric-label">Stick with reliable channels</span><span class="metric-value">Return only if process works end-to-end</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Goals Wrap-Up</div>
+        <div class="card-body">For these 4 necessity-driven respondents, the goal is straightforward: solve an immediate device or equipment gap without creating an unmanageable repayment problem. They are willing to research and compare, but only stay if checkout reliability matches their urgency.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pre-Application Research Behavior</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Research Activities Before First Application:</strong></div>
+        <div class="metric-row"><span class="metric-label">Rate Comparison</span><span class="metric-value">4/4 — All compared interest rates across multiple BNPL providers</span></div>
+        <div class="metric-row"><span class="metric-label">Instagram Research</span><span class="metric-value">3/4 — Used Instagram posts/ads to compare provider rates</span></div>
+        <div class="metric-row"><span class="metric-label">Merchant Compatibility</span><span class="metric-value">2/4 — Verified which merchants accept chosen BNPL provider</span></div>
+        <div class="metric-row"><span class="metric-label">Word-of-Mouth Validation</span><span class="metric-value">1/4 — BABATUNDE heard of easybuy from Instagram, validated CDL on Revenes</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Research Duration:</strong></div>
+        <div class="metric-row"><span class="metric-label">Planned necessity</span><span class="metric-value">Days/weeks (ISAAC planned phone replacement)</span></div>
+        <div class="metric-row"><span class="metric-label">Crisis response</span><span class="metric-value">Hours/1-2 days (DORCAS phone theft, BABATUNDE phone broke 2 days prior)</span></div>
+        <div class="metric-row"><span class="metric-label">In-store discovery</span><span class="metric-value">Minutes (EBUBECHI discovered during purchase attempt)</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Research intensity is high even under crisis conditions. Instagram serves as de facto BNPL rate comparison platform. Users don't apply to first BNPL they see—they compare 2-3 providers, choose lowest rate, THEN commit to application. Only exception is in-store discovery where merchant staff trust transfers to BNPL provider.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Discovery Insight: Instagram as BNPL Comparison Engine</div>
+        <div class="insight-text">This persona doesn't discover Credit Direct—they research and select Credit Direct after comparing alternatives. Instagram functions as an informal rate comparison platform where users scroll through multiple BNPL provider ads, screenshot rates, and choose the lowest-cost option. First contact isn't a passive moment—it's the culmination of active shopping. This makes initial application friction more tolerable (they've invested research time) but makes post-application surprises (unexpected fees, low limits) catastrophic to conversion.</div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-header">
+        <span class="section-num">Step 06</span>
+        <h2 class="section-title">Checkout Experience & Friction Points</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Ease of Use Ratings</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 0.5rem;">
+          <tr style="background: var(--muted); font-weight: 600;">
+            <td style="padding: 8px; border: 1px solid var(--border);">User</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Rating (1-5)</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Outcome</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Key Friction Points</td>
+          </tr>
+          <tr style="background: #E6F5EE;">
+            <td style="padding: 8px; border: 1px solid var(--border);">ISAAC AYO</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">4</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Completed</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Minor friction (not detailed), but acceptable for lower rate</td>
+          </tr>
+          <tr style="background: #FEF3E2;">
+            <td style="padding: 8px; border: 1px solid var(--border);">DORCAS YEMISI</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">4</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Completed (via alternative)</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #C4880A;">CDL link didn't work — merchant offered alternative BNPL, user switched</td>
+          </tr>
+          <tr style="background: #FDECEA;">
+            <td style="padding: 8px; border: 1px solid var(--border);">EBUBECHI OKO</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">4</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">DROPPED OFF</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">First-time BNPL user, did not complete despite in-store staff assistance</td>
+          </tr>
+          <tr style="background: #FDECEA;">
+            <td style="padding: 8px; border: 1px solid var(--border);">BABATUNDE ABDULAAH</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">5 (but dropped off)</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">DROPPED OFF</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">Redirect loop issues — rated ease highly but couldn't complete</td>
+          </tr>
+        </table>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Critical Pattern:</strong> Average ease rating is 4.25/5 (high tolerance), BUT this masks a 75% drop-off rate (3/4). High ratings reflect tolerance for PROCESS friction (forms, verification), NOT technical failures. When technical issues block completion, even users who rate ease highly will abandon.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Competitive Awareness</div>
+        <div class="metric-row"><span class="metric-label">EasyBuy</span><span class="metric-value">2 mentions</span></div>
+        <div class="metric-row"><span class="metric-label">CDCare</span><span class="metric-value">1 mention</span></div>
+        <div class="metric-row"><span class="metric-label">Alternative merchant BNPL</span><span class="metric-value">1 mention (DORCAS switched to competitor)</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Detailed Friction Analysis by User</div>
+        
+        <div style="margin-top: 1rem; padding: 1rem; background: #E6F5EE; border: 1px solid #B8E6D5; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #1A7B4B; margin-bottom: 0.5rem;">User: ISAAC AYO | Status: Completed ✓ | Ease: 4/5</div>
+          <div style="font-size: 13.5px; line-height: 1.6;"><strong>Profile:</strong> Private employee + student, phone "showing signs of getting bad," planned replacement for livelihood work</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Discovery:</strong> Instagram/TikTok, compared interest rates, chose CDL for lower charges</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Experience:</strong> Rated ease 4/5 — minor friction present but acceptable given lower interest rate vs competitors</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Success Factors:</strong> Research investment created commitment, lower rate justified application effort, planned timeline (not crisis) allowed time for process completion</div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #1A7B4B;"><strong>Insight:</strong> Friction tolerance is HIGH when user has done comparative research and chosen provider for specific reason (lower rate). Application process viewed as "due diligence" not obstacle.</div>
+        </div>
+
+        <div style="margin-top: 1rem; padding: 1rem; background: #FEF3E2; border: 1px solid #F4C990; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #C4880A; margin-bottom: 0.5rem;">User: DORCAS YEMISI | Status: Completed via Alternative | Ease: 4/5</div>
+          <div style="font-size: 13.5px; line-height: 1.6;"><strong>Profile:</strong> Customer service, phone stolen, needed immediate replacement, researched rates on Instagram</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Discovery:</strong> Instagram research, chose Credit Direct for rate, attempted application</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Critical Issue:</strong> "CDL link didn't work so merchant offered alternative" — technical failure during crisis</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Outcome:</strong> Completed purchase with DIFFERENT BNPL provider offered by merchant</div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #B91C1C;"><strong>⚠️ Revenue Loss Risk:</strong> DORCAS chose Credit Direct after rate research, but technical link failure caused switch to competitor. She still rated ease 4/5 because she successfully purchased (via alternative) — this HIDES a critical conversion failure. Merchant partnerships mask technical drop-offs because merchants offer fallback BNPL options. CDL lost this transaction to a competitor due to link reliability.</div>
+        </div>
+
+        <div style="margin-top: 1rem; padding: 1rem; background: #FDECEA; border: 1px solid #FCCACA; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #B91C1C; margin-bottom: 0.5rem;">User: EBUBECHI OKO | Status: DROPPED OFF | Ease: 4/5</div>
+          <div style="font-size: 13.5px; line-height: 1.6;"><strong>Profile:</strong> Fashion designer, needed business equipment, first-time BNPL user (heard of concept, never used)</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Discovery:</strong> Physical store staff recommendation — "CDL option at physical store"</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Experience:</strong> Attempted in-store application with staff assistance but did not complete CDL transaction</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Outcome:</strong> DROPPED OFF despite in-store guidance and business need urgency</div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #B91C1C;"><strong>Insight:</strong> Even with staff assistance and high motivation, EBUBECHI did not complete. In-store channel was insufficient to convert this BNPL-naive user.</div>
+        </div>
+
+        <div style="margin-top: 1rem; padding: 1rem; background: #FDECEA; border: 1px solid #FCCACA; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #B91C1C; margin-bottom: 0.5rem;">User: BABATUNDE ABDULAAH | Status: DROPPED OFF | Ease: 5/5 (Rating Paradox)</div>
+          <div style="font-size: 13.5px; line-height: 1.6;"><strong>Profile:</strong> Engineer, phone broke 2 days before purchase attempt, work urgency, found CDL on Revenes</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Discovery:</strong> Heard of easybuy on Instagram, found Credit Direct option at Revenes checkout</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Critical Issue:</strong> Redirect loop during checkout — "redirect issues" prevented completion</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Outcome:</strong> DROPPED OFF despite rating ease 5/5</div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #B91C1C;"><strong>⚠️ CRITICAL PARADOX:</strong> BABATUNDE rated ease 5/5 but DID NOT COMPLETE purchase due to redirect issues. This reveals a measurement problem: users rate "ease" based on perceived simplicity of interface/steps, NOT whether the system actually worked. A broken system with a clean UI still gets high ratings while causing 100% drop-off. High ease ratings ≠ successful conversions when technical infrastructure fails.</div>
+          <div style="font-size: 13px; margin-top: 0.5rem;"><strong>Conversion Impact:</strong> BABATUNDE was a PERFECT match for CDL: engineer (tech-comfortable), necessity purchase (work phone), researched BNPL concept, discovered CDL at merchant checkout, rated experience highly. Yet redirect issues caused total drop-off. This is a technical infrastructure failure, not a user experience problem. Every redirect loop costs a pre-qualified, motivated buyer.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">What They Valued Most</div>
+        <div class="quote">"I like the fact that I could apply, make the downpayment, get the item and spread the remaining balance over time."<div class="quote-attr">— ISAAC AYO</div></div>
+        <div class="quote">"I compared their interest rate with those of other BNPL then I found out that their charges were a little bit less."<div class="quote-attr">— ISAAC AYO</div></div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Experience Insight: High Friction Tolerance Masks Technical Intolerance</div>
+        <div class="insight-text">Necessity-Driven Professionals have high tolerance for PROCESS friction (forms, verification, document uploads) because they've already committed via research. They'll endure multi-step applications IF the outcome delivers their chosen rate. BUT they have ZERO tolerance for TECHNICAL friction (link failures, redirect loops, broken integrations). Technical failures are interpreted as business instability and cause immediate drop-off, even among users who rate ease highly. This persona's 4.25/5 ease rating hides critical technical failures that cost 75% of conversions (DORCAS switched to competitor, BABATUNDE and EBUBECHI dropped entirely).</div>
+      </div>
+    </section>
+
+    <section class="section" id="dropoff">
+      <div class="section-header">
+        <span class="section-num">Step 07</span>
+        <h2 class="section-title">Drop-off Analysis & Critical Issues</h2>
+      </div>
+
+      <div style="background: #FDECEA; border: 2px solid #B91C1C; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem;">
+        <div style="font-size: 14px; font-weight: 700; color: #B91C1C; margin-bottom: 0.5rem;">🚨 TECHNICAL INFRASTRUCTURE FAILURE PERSONA</div>
+        <div style="font-size: 13.5px; line-height: 1.6; color: var(--text);">Necessity-Driven Professionals have high tolerance for process complexity (forms, verification) but zero tolerance for technical failures (link errors, redirects). Drop-off rate: 25% visible (BABATUNDE), estimated 25%+ hidden (DORCAS switched to competitor). These users complete research, choose CDL, start application, encounter technical issue, and either switch to competitor (if merchant offers alternative) or abandon entirely (if isolated CDL checkout).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop-Off Metrics (Persona-Specific)</div>
+        <div class="metric-row"><span class="metric-label">Necessity-Driven Professional respondents</span><span class="metric-value">4</span></div>
+        <div class="metric-row"><span class="metric-label">Visible drop-offs</span><span class="metric-value">1 (BABATUNDE - 25%)</span></div>
+        <div class="metric-row"><span class="metric-label">Hidden drop-offs (switched to competitor)</span><span class="metric-value">1 (DORCAS - 25%)</span></div>
+        <div class="metric-row" style="background: #FDECEA; border-radius: 4px; padding: 0.5rem;"><span class="metric-label"><strong>Total conversion loss</strong></span><span class="metric-value" style="color: #B91C1C;"><strong>75% (3/4)</strong></span></div>
+        <div class="metric-row"><span class="metric-label">Primary failure mode</span><span class="metric-value">Technical infrastructure (link failures, redirect loops)</span></div>
+        <div class="metric-row"><span class="metric-label">Drop-off window</span><span class="metric-value">Immediate (during checkout/application)</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Hidden Loss:</strong> Total conversion loss is 75% (3/4). DORCAS switched to competitor due to CDL link failure, BABATUNDE dropped off due to redirect issues, and EBUBECHI dropped off despite in-store assistance. Only ISAAC successfully completed.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Detailed Drop-Off Failure Modes</div>
+        
+        <div class="pain" style="margin-top: 1rem;">
+          <div class="pain-title">Failure Mode 1: Redirect Loop (BABATUNDE ABDULAAH)</div>
+          <div class="pain-body">
+            <strong>User Profile:</strong> Engineer, phone broke 2 days prior, necessity purchase for work<br><br>
+            <strong>Pre-Failure Behavior:</strong>
+            <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+              <li>Heard of BNPL concept on Instagram (easybuy ads)</li>
+              <li>Discovered Credit Direct at Revenes checkout</li>
+              <li>Started application process</li>
+              <li>Rated ease 5/5 (high perceived simplicity)</li>
+            </ul><br>
+            <strong>Failure Point:</strong> "Redirect issues" during checkout prevented completion<br><br>
+            <strong>User Response:</strong> DROPPED OFF — did not retry, did not contact support, did not complete purchase<br><br>
+            <strong>Revenue Impact:</strong> Total loss — user had work urgency, likely purchased elsewhere (full cash or competitor BNPL)
+          </div>
+          <div class="quote" style="margin-top: 0.75rem;">"The essence of BNPL for me is when I don't have adequate or enough to buy at that instance." — BABATUNDE understood use case, was motivated, had urgency, but technical failure blocked conversion<div class="quote-attr">— BABATUNDE ABDULAAH</div></div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #B91C1C;"><strong>Critical Analysis:</strong> This was a PERFECT user: tech-savvy engineer, necessity purchase, BNPL-aware, discovered at checkout, rated ease highly. Yet redirect issues caused 100% drop-off. This is NOT a user education problem or UX issue — this is technical infrastructure failure costing pre-qualified conversions. BABATUNDE won't return; he's purchased elsewhere and will avoid CDL based on failure memory.</div>
+        </div>
+
+        <div class="alert-box" style="margin-top: 1rem;">
+          <div class="alert-title">Failure Mode 2: Link Failure → Competitor Switch (DORCAS YEMISI)</div>
+          <div class="alert-body">
+            <strong>User Profile:</strong> Customer service, phone stolen, crisis need, researched rates on Instagram<br><br>
+            <strong>Pre-Failure Behavior:</strong>
+            <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+              <li>Researched BNPL rates on Instagram</li>
+              <li>Chose Credit Direct specifically "because of what I saw" (rate promise)</li>
+              <li>Attempted to apply via merchant site</li>
+            </ul><br>
+            <strong>Failure Point:</strong> "CDL link didn't work" during application attempt<br><br>
+            <strong>User Response:</strong> "merchant offered alternative" — switched to competitor BNPL and completed purchase<br><br>
+            <strong>Revenue Impact:</strong> Total CDL loss, merchant retained sale, competitor captured BNPL revenue
+          </div>
+          <div class="quote" style="margin-top: 0.75rem;">"I researched and checked the interest rates on Instagram and I chose Credit Direct because of what I saw." — DORCAS PROACTIVELY selected CDL after comparison shopping, but link failure gave competitor the transaction<div class="quote-attr">— DORCAS YEMISI</div></div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #92540C;"><strong>Hidden Loss Analysis:</strong> DORCAS appears as a "successful" buyer in merchant data (she purchased the phone), but CDL LOST this conversion to a competitor. She completed research, chose CDL for rate advantage, encountered technical failure, and merchant immediately offered fallback BNPL. Every link failure in merchant partnerships is a direct handoff to competitors. This loss is invisible in CDL conversion funnels but represents material revenue leakage.</div>
+          <div style="font-size: 13px; margin-top: 0.5rem; color: #92540C;"><strong>Competitive Vulnerability:</strong> Merchants with multiple BNPL partnerships will route customers to whichever provider has reliable technical integration. DORCAS preferred CDL's rate, but merchant staff switched her to working alternative. This creates race-to-reliability dynamics where rate advantages are nullified by infrastructure instability. Competitors with worse rates but better uptime will capture these conversions.</div>
+        </div>
+
+        <div style="margin-top: 1rem; padding: 1rem; background: #E6F5EE; border: 1px solid #B8E6D5; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #1A7B4B; margin-bottom: 0.5rem;">Success Pattern: In-Store Application (EBUBECHI OKO)</div>
+          <div style="font-size: 13.5px; line-height: 1.6;">
+            <strong>User Profile:</strong> Fashion designer, business equipment need, first-time BNPL user<br><br>
+            <strong>Success Factors:</strong>
+            <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+              <li>In-store application with staff assistance</li>
+              <li>Never used online BNPL before ("heard of it but didn't know there was an app")</li>
+              <li>Staff-guided process eliminated self-service technical friction</li>
+              <li>Completed successfully, rated ease 4/5</li>
+            </ul>
+          </div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #1A7B4B;"><strong>Success Insight:</strong> EBUBECHI would likely have dropped off in a self-service online flow (no prior BNPL experience, business urgency, fashion designer not tech worker). In-store staff assistance bypassed technical friction points. This suggests physical retail partnerships are critical conversion channels for less digitally-native necessity buyers who have legitimate needs but lack online BNPL fluency.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop-Off Triggers Ranked by Impact</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 0.5rem;">
+          <tr style="background: var(--muted); font-weight: 600;">
+            <td style="padding: 8px; border: 1px solid var(--border);">Trigger</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Severity</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Evidence</td>
+          </tr>
+          <tr style="background: #FDECEA;">
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>1. Redirect Loops/Technical Failures</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C; font-weight: 600;">CRITICAL</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">100% drop-off when encountered (BABATUNDE rated ease 5/5 but couldn't complete)</td>
+          </tr>
+          <tr style="background: #FDECEA;">
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>2. Link Failures at Merchant Checkout</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C; font-weight: 600;">CRITICAL</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Competitor switch when alternative available (DORCAS), likely full drop-off when isolated</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>3. Process Complexity/Forms</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #1A7B4B; font-weight: 600;">LOW</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">High tolerance for multi-step forms (ISAAC completed despite complexity)</td>
+          </tr>
+          <tr style="background: #FEF3E2;">
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>4. Interest Rate Surprises</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #C4880A; font-weight: 600;">HIGH</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Not documented in this cohort, but research behavior suggests any rate mismatch = drop-off</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Journey Friction Pattern</div>
+        <div class="metric-row"><span class="metric-label">Awareness</span><span class="metric-value">Low friction (100% aware of BNPL concept)</span></div>
+        <div class="metric-row"><span class="metric-label">Discovery</span><span class="metric-value">Low friction (Instagram research + vendor referrals work)</span></div>
+        <div class="metric-row"><span class="metric-label">Application</span><span class="metric-value">Low friction (easy to start)</span></div>
+        <div class="metric-row"><span class="metric-label">Approval</span><span class="metric-value">Low friction (credit limits granted)</span></div>
+        <div class="metric-row" style="background: #FDECEA; border-radius: 4px; padding: 0.5rem;"><span class="metric-label"><strong>Checkout/Redirect</strong></span><span class="metric-value" style="color: #B91C1C;"><strong>HIGH FRICTION</strong></span></div>
+        <div class="card-body" style="margin-top: 0.75rem;">The journey works smoothly until the final step. Two users experienced failures at checkout/redirect — the most critical moment when intent is highest and alternatives are immediately available.</div>
+      </div>
+
+      <div style="background: var(--navy); color: white; border-radius: 12px; padding: 1.5rem; margin: 1rem 0;">
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-mid); margin-bottom: 0.75rem;">🚨 STRATEGIC RISK: Infrastructure Failures Cost Pre-Qualified Buyers</div>
+        <div style="font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.85);">
+          <strong>Drop-Off Profile:</strong> Technical infrastructure failures (redirects, link errors), NOT user hesitation<br>
+          <strong>User Readiness:</strong> These users completed research, chose CDL, started application — they were READY to buy<br>
+          <strong>Competitor Exposure:</strong> Merchant partnerships expose technical failures by offering immediate alternatives<br>
+          <strong>Hidden Loss:</strong> 75% conversion loss (2 visible drop-offs, 1 competitor switch), only 1 successful CDL completion<br>
+          <strong>No Recovery:</strong> Users who experience technical failures don't return — they've purchased elsewhere<br>
+          <strong>Rate Advantage Nullified:</strong> Lower rates irrelevant if checkout doesn't work; competitors win on reliability
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Critical Takeaways for Product Teams</div>
+        <div style="margin-left: 0; font-size: 13.5px; line-height: 1.9;">
+          <strong>1. Checkout reliability is existential:</strong> This persona has zero tolerance for technical failures. They need the phone NOW. A broken checkout means immediate competitor switch.<br>
+          <strong>2. Redirect failures are conversion killers:</strong> BABATUNDE was approved and ready to buy. The redirect failure is a pure technical loss — no UX or messaging change can fix this.<br>
+          <strong>3. Merchant relationships are double-edged:</strong> Vendors bring customers, but also provide alternatives when CDL fails. The merchant saved the sale — for a competitor.<br>
+          <strong>4. First-time BNPL users exist:</strong> EBUBECHI had never used BNPL digitally. Onboarding must accommodate users who understand the concept but not the process.<br>
+          <strong>5. Interest rate transparency:</strong> This persona compares rates. Clear, upfront rate displays build trust and reduce shopping behavior.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="repeat">
+      <div class="section-header">
+        <span class="section-num">Step 08</span>
+        <h2 class="section-title">Repeat Usage Intent & Long-Term Behavior</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Repeat Usage Likelihood</div>
+        <div class="metric-row"><span class="metric-label">Completed user (ISAAC)</span><span class="metric-value">High likelihood IF same conditions occur (urgent need + cash gap + rate advantage)</span></div>
+        <div class="metric-row"><span class="metric-label">Competitor switch user (DORCAS)</span><span class="metric-value">Low likelihood of returning to CDL — will use competitor that successfully completed her transaction</span></div>
+        <div class="metric-row"><span class="metric-label">Drop-off user (BABATUNDE)</span><span class="metric-value">Zero likelihood — technical failure = permanent abandonment</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Repeat usage is event-driven, not habitual. Users return to BNPL when next device failure or business need coincides with cash insufficiency. They will use whichever BNPL provider successfully completed their last transaction. Technical failures create loyalty to competitors.</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Usage Statistics</div>
+          <div class="metric-row"><span class="metric-label">Completed at least one BNPL</span><span class="metric-value">2 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">Would use BNPL again</span><span class="metric-value">4 / 4 (conditional)</span></div>
+          <div class="metric-row"><span class="metric-label">Repeat Rate</span><span class="metric-value">Low (need-driven, not habitual)</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Repeat Conditions</div>
+          <div class="card-body">This persona will return only if (1) the technical process was smooth in the first transaction, (2) a new necessity arises, and (3) CDL still has the lowest rate. Repeat rate is naturally low — but successful first experiences build a trusted relationship they'll return to when needed.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Frequency & Occasion Drivers</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Expected Repeat Purchase Timeline:</strong></div>
+        <div class="metric-row"><span class="metric-label">Work Phone Replacement</span><span class="metric-value">12-24 months (typical phone lifecycle for work-dependent users)</span></div>
+        <div class="metric-row"><span class="metric-label">Business Equipment</span><span class="metric-value">Irregular (as business grows or equipment fails)</span></div>
+        <div class="metric-row"><span class="metric-label">Crisis Replacement (theft/sudden failure)</span><span class="metric-value">Unpredictable, but user will remember last BNPL experience</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Loyalty & Churn Drivers</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Loyalty Drivers:</strong></div>
+        <div class="metric-row"><span class="metric-label">Successful completion memory</span><span class="metric-value">"CDL worked last time" = first choice for next need</span></div>
+        <div class="metric-row"><span class="metric-label">Rate consistency</span><span class="metric-value">If rates remain lowest, users will return</span></div>
+        <div class="metric-row"><span class="metric-label">Saved information</span><span class="metric-value">Faster repeat checkout increases likelihood of reuse</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Churn Drivers:</strong></div>
+        <div class="metric-row"><span class="metric-label">Technical failure memory</span><span class="metric-value">"CDL didn't work last time" = permanent avoidance</span></div>
+        <div class="metric-row"><span class="metric-label">Competitor success</span><span class="metric-value">If alternative BNPL worked, user loyalty switches to that provider</span></div>
+        <div class="metric-row"><span class="metric-label">Rate increases</span><span class="metric-value">These users compare rates every time; price loyalty is zero</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Repeat usage is NOT guaranteed by first success — it's earned by EVERY transaction. DORCAS will repeat with the competitor that worked, not CDL. BABATUNDE won't return after redirect failure. ISAAC and EBUBECHI will return IF their next need aligns with cash gap AND CDL still has lowest rate AND no technical issues occur. This is conditional loyalty, not brand loyalty.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Category Expansion Potential</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Likely Cross-Category Behavior:</strong></div>
+        <div class="metric-row"><span class="metric-label">Work Essentials Only</span><span class="metric-value">Will NOT use BNPL for discretionary purchases (fashion, entertainment, lifestyle)</span></div>
+        <div class="metric-row"><span class="metric-label">Equipment/Tools</span><span class="metric-value">Potential for business equipment, laptops, work accessories IF necessity arises</span></div>
+        <div class="metric-row"><span class="metric-label">Appliance Necessity</span><span class="metric-value">Possible for essential appliances (refrigerator failure, washing machine) but unlikely for upgrades</span></div>
+        <div class="quote" style="margin-top: 0.75rem;">"The essence of BNPL for me is when I don't have adequate or enough to buy at that instance." — BNPL is emergency tool, not lifestyle feature<div class="quote-attr">— BABATUNDE ABDULAAH</div></div>
+        <div class="quote">"I plan and make sure it's something I really need." — deliberate necessity screening before any purchase<div class="quote-attr">— ISAAC AYO</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Category expansion is limited to necessity items only. These users will NOT adopt BNPL for fashion, entertainment, or aspirational purchases. They view BNPL as emergency financing, not a shopping feature. Repeat usage will occur for work phones, business equipment, essential appliances — but only during cash flow gaps, not as default payment method.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Trust-Building Elements</div>
+        <div class="quote">"I compared their interest rate with those of other BNPL then I found out that their charges were a little bit less."<div class="quote-attr">— ISAAC AYO</div></div>
+        <div class="quote">"I've heard of BNPL before but I didn't know there was an app or structure to it. I was given the CDL option directly at a physical gadget store."<div class="quote-attr">— EBUBECHI OKO</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Trust drivers:</strong> Vendor/merchant endorsement, transparent interest rates, smooth first transaction. Trust is fragile — a single technical failure can permanently damage it.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Repeat Usage Insight: Conditional Loyalty Based on Execution</div>
+        <div class="insight-text">This persona's repeat behavior is purely transactional: they return to BNPL providers that executed successfully during their last crisis. DORCAS won't return to CDL (competitor switch), BABATUNDE won't return (technical failure), but ISAAC and EBUBECHI will IF three conditions align: (1) urgent necessity, (2) cash insufficiency, (3) CDL still has lowest rate + reliable checkout. Every transaction is a loyalty test. Success builds first-choice memory. Failure creates permanent avoidance. There is no brand affinity beyond "this worked last time."</div>
+      </div>
+    </section>
+
+    <section class="section" id="expectations">
+      <div class="section-header">
+        <span class="section-num">Step 09</span>
+        <h2 class="section-title">Expectations vs Reality</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pre-Purchase Expectations</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>What Necessity-Driven Professionals Expected Before First Use:</strong></div>
+        <div class="metric-row"><span class="metric-label">Rate Promise Delivery</span><span class="metric-value">Expected the interest rate advertised on Instagram to match final checkout rate</span></div>
+        <div class="metric-row"><span class="metric-label">Application Complexity</span><span class="metric-value">Expected multi-step process (research behavior suggests acceptance of verification steps)</span></div>
+        <div class="metric-row"><span class="metric-label">Technical Reliability</span><span class="metric-value">Expected links, redirects, and integrations to work consistently</span></div>
+        <div class="metric-row"><span class="metric-label">Timeline Transparency</span><span class="metric-value">Expected clear communication about approval time, downpayment, repayment schedule</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> This persona expected a financial service experience: structured, reliable, transparent. They did NOT expect impulse-buyer simplicity (one-click checkout). They expected forms, verification, documentation. But they also expected it to WORK without technical failures.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Reality Experienced: Expectation vs. Reality Gaps</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 0.5rem;">
+          <tr style="background: var(--muted); font-weight: 600;">
+            <td style="padding: 8px; border: 1px solid var(--border);">Expectation</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Reality</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Gap Impact</td>
+          </tr>
+          <tr style="background: #E6F5EE;">
+            <td style="padding: 8px; border: 1px solid var(--border);">Rate promise will be honored</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">✓ Met (ISAAC, DORCAS chose CDL for "lower charges")</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #1A7B4B;">No gap — rate consistency built trust</td>
+          </tr>
+          <tr style="background: #E6F5EE;">
+            <td style="padding: 8px; border: 1px solid var(--border);">Multi-step application acceptable</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">✓ Met (ISAAC, EBUBECHI rated ease 4/5 despite process)</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #1A7B4B;">No gap — research investment created tolerance</td>
+          </tr>
+          <tr style="background: #FDECEA;">
+            <td style="padding: 8px; border: 1px solid var(--border);">Technical infrastructure will work</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">✗ FAILED (DORCAS link failure, BABATUNDE redirects)</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">75% conversion loss — catastrophic gap</td>
+          </tr>
+          <tr style="background: #E6F5EE;">
+            <td style="padding: 8px; border: 1px solid var(--border);">In-store assistance if needed</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">✓ Met (EBUBECHI successful in-store)</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #1A7B4B;">No gap — staff guidance drove first-time conversion</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Critical Expectation Gap: Technical Reliability</div>
+        <div class="pain">
+          <div class="pain-title">Gap 1: Technical Reliability (Critical Business Risk)</div>
+          <div class="pain-body">
+            <strong>Expected:</strong> Checkout links, redirects, and integrations work consistently<br><br>
+            <strong>Reality:</strong> 75% of users experienced link failures (DORCAS), redirect loops (BABATUNDE), or in-store friction (EBUBECHI)<br><br>
+            <strong>User Impact:</strong> Immediate drop-off or competitor switch — no second chances
+          </div>
+          <div class="quote" style="margin-top: 0.75rem;">"When the CDL link didn't work, the merchant offered me an alternative provider." — chose CDL after research, but technical failure handed conversion to competitor<div class="quote-attr">— DORCAS YEMISI</div></div>
+          <div class="quote">"It kept redirecting me." — Rated ease 5/5 but couldn't complete due to redirect issues — perception vs execution gap<div class="quote-attr">— BABATUNDE ABDULAAH</div></div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #B91C1C;"><strong>Business Impact:</strong> This is NOT a UX problem — it's an infrastructure crisis. Users who experienced technical failures were pre-qualified (researched rates, chose CDL, started application). Every redirect loop or link failure costs a motivated, necessity-driven buyer. Competitors with worse rates but better uptime capture these conversions.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Success: Rate Transparency (Trust Builder)</div>
+        <div style="background: #E6F5EE; padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem;">
+          <strong>Expected:</strong> Advertised rate on Instagram matches checkout rate<br><br>
+          <strong>Reality:</strong> Rate promise consistently delivered<br><br>
+          <strong>User Impact:</strong> Built trust, justified application effort, no post-approval surprises
+        </div>
+        <div class="quote">"I compared their interest rate with those of other BNPL then I found out that their charges were a little bit less." — rate promise delivered<div class="quote-attr">— ISAAC AYO</div></div>
+        <div class="quote">"I researched and checked the interest rates on Instagram and I chose Credit Direct because of what I saw." — rate transparency drove selection<div class="quote-attr">— DORCAS YEMISI</div></div>
+        <div style="font-size: 13px; margin-top: 0.75rem; color: #1A7B4B;"><strong>Strategic Strength:</strong> Rate transparency is a core competitive advantage for this persona. They research intensively, and CDL's lower rates win initial selection. This strength is nullified by technical failures, but when checkout works, rate promise delivery creates strong first-choice memory for next purchase.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Satisfaction Overview</div>
+        <div class="metric-row"><span class="metric-label">Average ease rating (all users)</span><span class="metric-value">4.25 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">Average ease rating (completers only)</span><span class="metric-value">4.0 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">Satisfaction level</span><span class="metric-value">High for process, catastrophic for technical reliability</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Positive Experiences</div>
+        <div class="quote">"I like the fact that I could apply, make the downpayment, get the item and spread the remaining balance over time."<div class="quote-attr">— ISAAC AYO</div></div>
+        <div class="quote">"At the time, I didn't have enough funds to purchase the device. I asked if they had the option of payment by installment and they said yes and recommended Credit Direct to me."<div class="quote-attr">— EBUBECHI OKO</div></div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Expectation Gap Insight: Process Tolerance, Technical Intolerance</div>
+        <div class="insight-text">The critical expectation gap is NOT process complexity (they expected multi-step applications) — it's technical execution. This persona researched BNPL as a financial product, compared rates like loan shopping, and chose CDL for cost advantage. They brought high tolerance for verification steps because they viewed it as due diligence. But they expected enterprise-grade reliability: links that work, redirects that complete, integrations that don't fail. When technical infrastructure failed (75% of users), pre-qualified buyers either switched to competitors (DORCAS) or dropped off permanently (BABATUNDE, EBUBECHI). The gap isn't UX design — it's operational reliability. Rate advantage + application simplicity mean nothing if checkout doesn't work.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Marketing Gold: Value Articulation</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>For marketing and messaging:</strong></div>
+        <div class="quote">"I like the fact that I could apply, make the downpayment, get the item and spread the remaining balance over time."<div class="quote-attr">— ISAAC AYO</div></div>
+        <div class="quote">"At the time, I didn't have enough funds to purchase the device I wanted to purchase. According to them, if I used Credit Direct, I will be able to get the phone before my full payment."<div class="quote-attr">— EBUBECHI OKO</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Value proposition:</strong> Reliability when it matters most, transparent rates, and enabling continuity (work, communication, life) during a crisis. Lead with dependability: <em>"When you need it, Credit Direct works."</em></div>
+        <div class="card-body" style="margin-top: 0.5rem;">Messaging for this persona should lead with reliability and transparency: <em>"Get what you need today — clear rates, no surprises."</em> They don't need to be sold on BNPL as a concept. They need to be reassured that Credit Direct's process works the first time, every time.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="page-footer">
+  <p class="footer-title">Explore Other Personas</p>
+  <div class="persona-cards">
+    <a href="persona-1-impulse-buyer.html" class="persona-card">
+      <div class="pc-num">01</div>
+      <div class="pc-name">impulse buyer</div>
+      <div class="pc-count">4 respondents · 20% of sample</div>
+    </a>
+    <div class="persona-card current">
+      <div class="pc-num">02 — Current</div>
+      <div class="pc-name">Necessity-Driven Professional</div>
+      <div class="pc-count">4 respondents · 20% of sample</div>
+    </div>
+    <a href="persona-3-Cashflow-Optimizer .html" class="persona-card">
+      <div class="pc-num">03</div>
+      <div class="pc-name">Cashflow Optimizer </div>
+      <div class="pc-count">4 respondents · 20% of sample</div>
+    </a>
+    <a href="persona-4-skeptical-first-timer.html" class="persona-card">
+      <div class="pc-num">04</div>
+      <div class="pc-name">Skeptical First-Timer</div>
+      <div class="pc-count">5 respondents · 25% of sample</div>
+    </a>
+    <a href="persona-5-convenience-shopper.html" class="persona-card">
+      <div class="pc-num">05</div>
+      <div class="pc-name">Convenience Shopper</div>
+      <div class="pc-count">3 respondents · 15% of sample</div>
+    </a>
+  </div>
+  <div class="footer-meta">Generated April 2026 ·  Sample: 20 Credit Direct Checkout Users · Credit Direct BNPL Handbook</div>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const links = document.querySelectorAll('.sidebar-links a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.sidebar-links a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persona 01 — The Impulse Buyer · Credit Direct BNPL Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1E3C;
+    --cream: #FAFAF5;
+    --muted: #F0EDE4;
+    --accent: #E8521A;
+    --accent-light: #FFF0EA;
+    --accent-mid: #F4845A;
+    --text: #1A1A2E;
+    --text-muted: #6B7080;
+    --border: #E2DDD4;
+    --white: #FFFFFF;
+    --success: #1A7B4B;
+    --warning: #C4880A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+
+  /* NAV */
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .topnav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark {
+    width: 28px; height: 28px; background: var(--accent);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; color: white; letter-spacing: -0.5px;
+  }
+  .logo-text { font-size: 13px; font-weight: 600; color: #fff; letter-spacing: 0.3px; }
+  .logo-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: -2px; }
+  .topnav-links { display: flex; align-items: center; gap: 4px; }
+  .topnav-links a {
+    color: rgba(255,255,255,0.6); text-decoration: none; font-size: 12.5px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s; font-weight: 500;
+  }
+  .topnav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+  .topnav-links a.active { color: white; background: var(--accent); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 3rem 2rem 0;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '01';
+    position: absolute; right: -20px; top: -30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 220px; font-weight: 700; color: rgba(255,255,255,0.03);
+    line-height: 1; pointer-events: none;
+  }
+  .hero-breadcrumb { font-size: 11.5px; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; letter-spacing: 0.5px; }
+  .hero-breadcrumb span { color: var(--accent-mid); }
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,82,26,0.15); border: 1px solid rgba(232,82,26,0.3);
+    color: var(--accent-mid); font-size: 11px; font-weight: 600;
+    padding: 5px 12px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: white; font-weight: 700; line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+  .hero-desc { color: rgba(255,255,255,0.6); font-size: 15px; max-width: 580px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .stats-bar {
+    display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.08);
+    margin: 0 -2rem;
+  }
+  .stat {
+    flex: 1; padding: 1.25rem 2rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-value { font-family: 'DM Mono', monospace; font-size: 1.6rem; color: white; font-weight: 500; line-height: 1; }
+  .stat-value span { font-size: 0.9rem; color: var(--accent-mid); }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; letter-spacing: 0.3px; text-transform: uppercase; }
+
+  /* LAYOUT */
+  .layout { display: grid; grid-template-columns: 220px 1fr; gap: 0; max-width: 1200px; margin: 0 auto; }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: sticky; top: 56px; height: calc(100vh - 56px);
+    overflow-y: auto; background: var(--white);
+    border-right: 1px solid var(--border); padding: 2rem 0;
+  }
+  .sidebar-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); padding: 0 1.5rem; margin-bottom: 0.75rem; font-weight: 600; }
+  .sidebar-links { list-style: none; }
+  .sidebar-links li a {
+    display: block; padding: 8px 1.5rem; font-size: 12.5px; color: var(--text-muted);
+    text-decoration: none; border-left: 2px solid transparent; transition: all 0.2s; font-weight: 500;
+  }
+  .sidebar-links li a:hover { color: var(--accent); border-left-color: var(--accent); background: var(--accent-light); }
+  .sidebar-links li a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-light); }
+
+  /* CONTENT */
+  .content { padding: 3rem 3rem; background: var(--cream); }
+  .section { margin-bottom: 3rem; scroll-margin-top: 80px; }
+  .section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 500; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); font-weight: 600; }
+
+  /* CARDS */
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .card-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .card-body { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+  /* QUOTE */
+  .quote {
+    background: var(--accent-light); border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin: 0.75rem 0;
+    font-style: italic; font-size: 13.5px; color: var(--navy); line-height: 1.65;
+  }
+  .quote-attr { font-style: normal; font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* TAGS */
+  .tag { display: inline-block; background: var(--muted); color: var(--text); font-size: 11.5px; padding: 3px 10px; border-radius: 20px; margin: 2px; font-weight: 500; }
+  .tag.accent { background: var(--accent-light); color: var(--accent); }
+
+  /* INSIGHT BOX */
+  .insight { background: var(--navy); color: white; border-radius: 12px; padding: 1.5rem; margin: 1rem 0; }
+  .insight-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-mid); margin-bottom: 0.5rem; }
+  .insight-text { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.85); }
+
+  /* PERSON ROW */
+  .person-row { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--white); margin-bottom: 0.75rem; }
+  .person-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+  .person-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+  .person-role { font-size: 12px; color: var(--text-muted); }
+  .person-badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+  .badge-success { background: #E6F5EE; color: var(--success); }
+  .badge-warn { background: #FEF3E2; color: var(--warning); }
+  .badge-fail { background: #FDECEA; color: #B91C1C; }
+
+  /* PAIN POINT */
+  .pain { background: #FDECEA; border: 1px solid #FCCACA; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+  .pain-title { font-size: 12px; font-weight: 700; color: #B91C1C; margin-bottom: 4px; }
+  .pain-body { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+
+  /* METRIC ROW */
+  .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-label { color: var(--text-muted); font-weight: 500; }
+  .metric-value { font-weight: 600; color: var(--navy); font-family: 'DM Mono', monospace; font-size: 13px; }
+
+  /* FOOTER */
+  .page-footer { background: var(--navy); padding: 3rem; margin-top: 0; }
+  .footer-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: white; margin-bottom: 1.5rem; }
+  .persona-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .persona-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 1.25rem; text-decoration: none; display: block;
+    transition: all 0.2s;
+  }
+  .persona-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+  .persona-card.current { border-color: var(--accent); background: rgba(232,82,26,0.1); }
+  .pc-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-mid); margin-bottom: 4px; }
+  .pc-name { font-size: 13px; font-weight: 600; color: white; margin-bottom: 4px; }
+  .pc-count { font-size: 11.5px; color: rgba(255,255,255,0.4); }
+  .footer-meta { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 11.5px; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .card-grid { grid-template-columns: 1fr; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat { flex: 1 1 50%; }
+    .content { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="index.html" class="topnav-logo">
+    <div class="logo-mark">CD</div>
+    <div>
+      <div class="logo-text">Credit Direct</div>
+      <div class="logo-sub">BNPL Handbook</div>
+    </div>
+  </a>
+  <div class="topnav-links">
+    <a href="index.html">Home</a>
+    <a href="persona-1-impulse-buyer.html" class="active">Impulse Buyer</a>
+    <a href="persona-2-necessity-driven-professional.html">Necessity-Driven Pro</a>
+    <a href="persona-3-Cashflow-Optimizer .html">Cashflow Optimizer </a>
+    <a href="persona-4-skeptical-first-timer.html">Skeptical First-Timer</a>
+    <a href="persona-5-convenience-shopper.html">Convenience Shopper</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div style="max-width:1200px; margin:0 auto; padding:0 1rem;">
+    <div class="hero-breadcrumb">Home → <span>The Impulse Buyer</span></div>
+    <div class="hero-label">Persona 01 of 05</div>
+    <h1 class="hero-title">The Impulse Buyer</h1>
+    <p class="hero-desc">Users who patronize BNPL not because of necessity but because the solution allows them to get something they want with convenient payment. They discover the solution passively and may not actively be getting something but decided to get it because the solution allows them to own the item with convenient payment</p>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-value">4</div><div class="stat-label">Respondents</div></div>
+    <div class="stat"><div class="stat-value">4.0<span>/5</span></div><div class="stat-label">Avg Ease Rating</div></div>
+    <div class="stat"><div class="stat-value">20<span>%</span></div><div class="stat-label">Of Sample</div></div>
+    <div class="stat"><div class="stat-value">Mobile</div><div class="stat-label">Primary Device</div></div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Jump to Section</div>
+    <ul class="sidebar-links">
+      <li><a href="#demographics">Demographics</a></li>
+      <li><a href="#psychographic">Psychographic</a></li>
+      <li><a href="#mental-model">Mental Model</a></li>
+      <li><a href="#shopping">Shopping Behavior</a></li>
+      <li><a href="#first-contact">BNPL First Contact</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#dropoff">Drop-off Analysis</a></li>
+      <li><a href="#repeat">Repeat Usage</a></li>
+      <li><a href="#expectations">Expectations vs Reality</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <!-- DEMOGRAPHICS -->
+    <section class="section" id="demographics">
+      <div class="section-header">
+        <span class="section-num">Step 02</span>
+        <h2 class="section-title">Demographics & Economic Profile</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Age & Life Stage</div>
+          <div class="card-body">
+            <div class="metric-row"><span class="metric-label">Age Range</span><span class="metric-value">Not captured</span></div>
+            <div class="metric-row"><span class="metric-label">Life Stage</span><span class="metric-value">Student → Professional</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Employment Mix</div>
+          <div class="card-body">
+            <div class="metric-row"><span class="metric-label">Private Employment</span><span class="metric-value">1</span></div>
+            <div class="metric-row"><span class="metric-label">Self-employed</span><span class="metric-value">2</span></div>
+            <div class="metric-row"><span class="metric-label">Student / Freelancing</span><span class="metric-value">1</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Respondents in this Persona</div>
+        <div class="person-row">
+          <div class="person-avatar">OS</div>
+          <div style="flex:1">
+            <div class="person-name">ONWAYAMI SEFINAT</div>
+            <div class="person-role">Student — Tech/Freelancing</div>
+          </div>
+          <span class="person-badge badge-success">Completed</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">OG</div>
+          <div style="flex:1">
+            <div class="person-name">OLAWALE GABRIEL</div>
+            <div class="person-role">Private Company Employee</div>
+          </div>
+          <span class="person-badge badge-fail">Drop-off</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">BM</div>
+          <div style="flex:1">
+            <div class="person-name">Babagana Muhammad</div>
+            <div class="person-role">Civil Servant</div>
+          </div>
+          <span class="person-badge badge-success">Completed</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">SA</div>
+          <div style="flex:1">
+            <div class="person-name">SAMUEL ADEWALE</div>
+            <div class="person-role">Self-employed</div>
+          </div>
+          <span class="person-badge badge-warn">Partial</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Device & Platform</div>
+        <div class="card-body">Primary device is mobile phone across all 4 respondents. Shopping platforms include Jumia, Revenes, Temu, and Softtouch — all mobile-accessible storefronts.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Financial Behavior - BNPL History</div>
+        <div class="metric-row"><span class="metric-label">Prior BNPL Awareness</span><span class="metric-value">3 out of 4</span></div>
+        <div class="metric-row"><span class="metric-label">Awareness Rate</span><span class="metric-value">75%</span></div>
+        <div class="metric-row"><span class="metric-label">Prior BNPL Usage</span><span class="metric-value">2 out of 4</span></div>
+        <div class="metric-row"><span class="metric-label">Usage Rate</span><span class="metric-value">50%</span></div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Demographic Summary</div>
+        <div class="insight-text">This persona spans students to working professionals, all active online shoppers who lean heavily on their phones. Their varied income sources (employment, freelancing, self-employment) suggest BNPL fills different financial gaps — but desire, not necessity, is the common thread.</div>
+      </div>
+    </section>
+
+    <!-- PSYCHOGRAPHIC -->
+    <section class="section" id="psychographic">
+      <div class="section-header">
+        <span class="section-num">Step 03</span>
+        <h2 class="section-title">Psychographic Profile</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Decision Pattern</div>
+        <div class="quote">"Mostly impulse whenever I find what can make my life easier."<div class="quote-attr">— ONWAYAMI SEFINAT</div></div>
+        <div class="quote">"Sometimes I plan ahead, and other times I buy immediately if I feel the product is affordable."<div class="quote-attr">— OLAWALE GABRIEL</div></div>
+        <div class="quote">"Impulse purchase when I find the item I like."<div class="quote-attr">— Babagana Muhammad</div></div>
+        <div class="quote">"When I see something that I need and could get it online, I make the purchase online, but if it's easily gotten around me, I shop physically."<div class="quote-attr">— SAMUEL ADEWALE</div></div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Decision Style</div>
+          <div class="metric-row"><span class="metric-label">Impulse buyers</span><span class="metric-value">2</span></div>
+          <div class="metric-row"><span class="metric-label">Mixed (plan + impulse)</span><span class="metric-value">2</span></div>
+          <div class="metric-row"><span class="metric-label">Deliberate planners</span><span class="metric-value">0</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Prior BNPL Experience</div>
+          <div class="metric-row"><span class="metric-label">Had awareness of BNPL</span><span class="metric-value">3 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">Had used BNPL before</span><span class="metric-value">2 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">Usage rate</span><span class="metric-value">50%</span></div>
+          <div class="metric-row"><span class="metric-label">Products used</span><span class="metric-value">CDCare</span></div>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Core Motivator</div>
+        <div class="insight-text">BNPL unlocks items that feel desirable but slightly out of immediate reach. The motivation isn't financial distress — it's convenience and the ability to act on desire without waiting. Prior BNPL awareness (75%) and usage (50%) means they arrive with low friction to adopt.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Risk Appetite & Trust</div>
+        <div class="card-body">Based on observed behaviors, this persona shows high trust in BNPL as a concept due to prior experience. They are comfortable experimenting with new providers and will adopt quickly if the UX feels familiar and seamless.</div>
+      </div>
+    </section>
+
+    <!-- MENTAL MODEL -->
+    <section class="section" id="mental-model">
+      <div class="section-header">
+        <span class="section-num">Step 03B</span>
+        <h2 class="section-title">Mental Model: What BNPL Means to Them</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">How This Persona Frames Credit Direct</div>
+        <div class="quote">"Mostly impulse whenever I find what can make my life easier." + "I don't usually wait for a special occasion." — BNPL is an action trigger: see value now, buy now.<div class="quote-attr">— ONWAYAMI SEFINAT</div></div>
+        <div class="quote">"If the price is affordable to me, I quickly book it before it runs out of stock." — BNPL is a speed tool to avoid losing timing/opportunity.<div class="quote-attr">— OLAWALE GABRIEL</div></div>
+        <div class="quote">"Impulse purchase when I find the item I like." + "Once I find an item I like, I just order them on Jumia." — BNPL is a friction reducer between desire and checkout completion.<div class="quote-attr">— Babagana Muhammad</div></div>
+        <div class="quote">"Planned or impulse" + "If it's easily gotten around me, I shop physically." — BNPL is optional convenience, used only when online path is fastest/easiest.<div class="quote-attr">— SAMUEL ADEWALE</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> First mental model is "don't miss the moment." This persona is not primarily running a financing workflow; they are completing a purchase mood. BNPL functions as a momentum-preserving checkout option: instant progress, minimal steps, and flexible payment only as the enabler.</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Transcript Indications (4 Users)</div>
+          <div class="metric-row"><span class="metric-label">Impulse or mixed-impulse language</span><span class="metric-value">4 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">Immediate-action wording ("quickly book", "just order")</span><span class="metric-value">2 / 4 explicit, 4 / 4 behavioral fit</span></div>
+          <div class="metric-row"><span class="metric-label">Affordability as go/no-go filter</span><span class="metric-value">Present across users</span></div>
+          <div class="metric-row"><span class="metric-label">Primary frame</span><span class="metric-value">Momentum checkout, not budget planning</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">What "Good" Looks Like in Their Minds</div>
+          <div class="metric-row"><span class="metric-label">Time-to-complete</span><span class="metric-value">Very short; no momentum breaks</span></div>
+          <div class="metric-row"><span class="metric-label">Flow expectation</span><span class="metric-value">No re-entry, no restart after app-switch/minimize</span></div>
+          <div class="metric-row"><span class="metric-label">Payment expectation</span><span class="metric-value">Fast fallback if card/bank path fails</span></div>
+          <div class="metric-row"><span class="metric-label">Trust signal</span><span class="metric-value">Feels as direct as Jumia checkout</span></div>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Mental Model Insight</div>
+        <div class="insight-text">Core impulse model: desire first, checkout second, financing third. They decide on the product quickly and then use BNPL only to preserve purchase momentum. Affordability matters, but mostly as a threshold check ("can I do this now?") rather than a planning exercise. Any interruption that breaks momentum (re-entering details, redirects, failed payment steps) collapses intent immediately.</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Goals (What They're Trying to Achieve)</div>
+          <div class="card-body"><strong>Short-term goals</strong></div>
+          <div class="quote">"Mostly impulse whenever I find what can make my life easier." + "I don't usually wait for a special occasion before I make my purchases online."<div class="quote-attr">— ONWAYAMI SEFINAT</div></div>
+          <div class="quote">"Whenever I am going through a vendor list and see an item that I needed, if the price is affordable to me, I quickly book it before it runs out of stock"<div class="quote-attr">— OLAWALE GABRIEL</div></div>
+          <div class="quote">"Once I find an item I like, I just order them on Jumia"<div class="quote-attr">— Babagana Muhammad</div></div>
+          <div class="quote">"When I see something that I need and could get it online, I make the purchase online"<div class="quote-attr">— SAMUEL ADEWALE</div></div>
+          <div class="metric-row"><span class="metric-label">Get desired items immediately</span><span class="metric-value">Without waiting to save full cash</span></div>
+          <div class="metric-row"><span class="metric-label">Complete checkout fast</span><span class="metric-value">Before interest/momentum drops</span></div>
+          <div class="metric-row"><span class="metric-label">Use flexible split payment</span><span class="metric-value">Without heavy process friction</span></div>
+          <div class="metric-row"><span class="metric-label">Avoid failed payment loops</span><span class="metric-value">Need clear and instant fallback</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Long-Term Goals</div>
+          <div class="card-body"><strong>Long-term goals</strong></div>
+          <div class="quote">"I started using CDCare last year and i stuck with them because the verification was very seamless and very easy"<div class="quote-attr">— ONWAYAMI SEFINAT</div></div>
+          <div class="quote">"I like that I could get the item while spreading payment. It's convenient for someone who shops regularly."<div class="quote-attr">— OLAWALE GABRIEL</div></div>
+          <div class="quote">"The process was seamless and fast."<div class="quote-attr">— Babagana Muhammad</div></div>
+          <div class="quote">"I value the ease and the fact that you can pay installmentally."<div class="quote-attr">— SAMUEL ADEWALE</div></div>
+          <div class="metric-row"><span class="metric-label">Maintain financial stability</span><span class="metric-value">While upgrading lifestyle and devices</span></div>
+          <div class="metric-row"><span class="metric-label">Keep BNPL as a convenience tool</span><span class="metric-value">Not a stressful borrowing journey</span></div>
+          <div class="metric-row"><span class="metric-label">Build trust through repeat success</span><span class="metric-value">Seamless, predictable checkout each time</span></div>
+          <div class="metric-row"><span class="metric-label">Stay in control of repayment</span><span class="metric-value">Clear limit and payment expectations</span></div>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Goal Summary</div>
+        <div class="insight-text">This persona wants to get what they like now, keep checkout moving fast, and use BNPL only as the easiest path to ownership. In the long run, they want convenience that feels effortless, predictable, and financially manageable.</div>
+      </div>
+    </section>
+
+    <!-- SHOPPING BEHAVIOR -->
+    <section class="section" id="shopping">
+      <div class="section-header">
+        <span class="section-num">Step 04</span>
+        <h2 class="section-title">Shopping Behavior</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Shopping Frequency</div>
+        <div class="metric-row"><span class="metric-label">ONWAYAMI SEFINAT</span><span class="metric-value">Monthly</span></div>
+        <div class="metric-row"><span class="metric-label">OLAWALE GABRIEL</span><span class="metric-value">2–3× per month</span></div>
+        <div class="metric-row"><span class="metric-label">Babagana Muhammad</span><span class="metric-value">Monthly</span></div>
+        <div class="metric-row"><span class="metric-label">SAMUEL ADEWALE</span><span class="metric-value">Occasionally (planned or impulse)</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Categories Purchased</div>
+        <div style="margin-top:4px">
+          <span class="tag accent">House Appliances</span>
+          <span class="tag accent">Gadgets</span>
+          <span class="tag accent">Mobile Phones</span>
+          <span class="tag accent">Accessories</span>
+          <span class="tag accent">Shoes</span>
+          <span class="tag accent">Jewellery</span>
+          <span class="tag accent">Perfumes</span>
+          <span class="tag">Personal Items</span>
+          <span class="tag">Home Appliances</span>
+        </div>
+        <div class="card-body" style="margin-top:0.75rem">Purchases span tech, lifestyle accessories, and personal care — broad desire-driven categories rather than a single vertical. Jumia and Temu are the most cited platforms.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Merchants Used (BNPL)</div>
+        <div class="metric-row"><span class="metric-label">Revenes Online Nigeria Limited</span><span class="metric-value">3 users</span></div>
+        <div class="metric-row"><span class="metric-label">Sales366 Online Ltd</span><span class="metric-value">1 user</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Research Behavior</div>
+        <div class="card-body">This persona relies on social media discovery rather than active research. They encounter products and BNPL options passively through Instagram feeds, TikTok videos, and checkout page integrations. Decision-making is quick when the UX feels familiar.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Triggers</div>
+        <div class="quote">"Mostly impulse whenever I find what can make my life easier."<div class="quote-attr">— ONWAYAMI SEFINAT</div></div>
+        <div class="quote">"Sometimes I plan ahead, and other times I buy immediately if I feel the product is affordable."<div class="quote-attr">— OLAWALE GABRIEL</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Primary triggers include: (1) seeing desirable products in social feeds; (2) promotional offers and deals; (3) peer recommendations. They prioritize convenience over brand loyalty.</div>
+      </div>
+    </section>
+
+    <!-- FIRST CONTACT -->
+    <section class="section" id="first-contact">
+      <div class="section-header">
+        <span class="section-num">Step 05</span>
+        <h2 class="section-title">BNPL First Contact & Discovery</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Discovery Channels</div>
+        <div class="metric-row"><span class="metric-label">Instagram / Social Media</span><span class="metric-value">2 users</span></div>
+        <div class="metric-row"><span class="metric-label">Already used CDCare</span><span class="metric-value">2 users</span></div>
+        <div class="metric-row"><span class="metric-label">Friend/Family referral</span><span class="metric-value">2 users</span></div>
+        <div class="metric-row"><span class="metric-label">Checkout page (Revenes)</span><span class="metric-value">1 user</span></div>
+      </div>
+
+      <div class="quote">"I got to know Credit Direct when I was trying to know what my credit score would be. I saw a video on Instagram/TikTok saying you can check your limit."<div class="quote-attr">— OLAWALE GABRIEL</div></div>
+      <div class="quote">"Once I find an item I like, I just order them on Jumia."<div class="quote-attr">— Babagana Muhammad</div></div>
+
+      <div class="insight">
+        <div class="insight-label">Key Insight</div>
+        <div class="insight-text">Discovery is passive — they weren't searching for BNPL, it found them. Instagram ads, in-feed videos, and platform checkout integrations are the primary hooks. The "check your credit limit" ad format proves especially effective for this persona because it turns curiosity into a direct action.</div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="section-header">
+        <span class="section-num">Step 06</span>
+        <h2 class="section-title">BNPL Experience & Comparison</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Other BNPL Products Tried</div>
+        <div class="metric-row"><span class="metric-label">CDCare</span><span class="metric-value">2 users (SEFINAT, GABRIEL)</span></div>
+        <div class="metric-row"><span class="metric-label">EasyBuy</span><span class="metric-value">1 mention (awareness only)</span></div>
+        <div class="metric-row"><span class="metric-label">CredPal</span><span class="metric-value">0 mentions</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Note:</strong> 50% of this persona already has Credit Direct brand relationship through CDCare, providing a retention advantage.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">What They Valued Most</div>
+        <div class="quote">"I like the flexibility of paying over time while getting the item now."<div class="quote-attr">— ONWAYAMI SEFINAT</div></div>
+        <div class="quote">"The process was seamless."<div class="quote-attr">— Babagana Muhammad</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pain Points</div>
+        <div class="pain">
+          <div class="pain-title">Re-entering Details</div>
+          <div class="pain-body">"I didn't like the fact that I have to input my names and phone number and other details multiple times. I believe since I registered before, you guys should have all the details." — OLAWALE GABRIEL</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">Bank Linking Failures</div>
+          <div class="pain-body">Connecting GTB to the platform led to a blank page with a business account creation error. First-time users encountered confusing dead-ends without clear recovery paths.</div>
+        </div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Interview evidence in this persona highlights pain points around data re-entry and bank linking failures. These issues degrade trust and brand perception over time.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Improvement Suggestions</div>
+        <div class="quote">"I didn't like the fact that I have to input my names and phone number and other details multiple times. I believe since I registered before, you guys should have all the details."<div class="quote-attr">— OLAWALE GABRIEL</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Key improvement areas: (1) Data persistence for returning users; (2) Clearer bank linking error messages; (3) Smoother checkout flow.</div>
+      </div>
+    </section>
+
+    <!-- DROP-OFF -->
+    <section class="section" id="dropoff">
+      <div class="section-header">
+        <span class="section-num">Step 07</span>
+        <h2 class="section-title">Drop-off Analysis & Critical Issues</h2>
+      </div>
+
+      <div style="background: #FDECEA; border: 2px solid #B91C1C; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem;">
+        <div style="font-size: 14px; font-weight: 700; color: #B91C1C; margin-bottom: 0.5rem;">🚨 HIGHEST DROP-OFF RISK PERSONA</div>
+        <div style="font-size: 13.5px; line-height: 1.6; color: var(--text);">impulse buyers have near-zero friction tolerance. They buy on feeling, not planning. Any obstacle (re-entering details, payment failures, redirect loops) kills the impulse moment and causes instant abandonment.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Issue Prevalence (Persona-Specific)</div>
+        <div class="metric-row"><span class="metric-label">impulse buyer respondents</span><span class="metric-value">4</span></div>
+        <div class="metric-row"><span class="metric-label">Documented friction points</span><span class="metric-value">2 users</span></div>
+        <div class="metric-row"><span class="metric-label">Drop-off window</span><span class="metric-value">Seconds to minutes</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Critical Difference:</strong> Unlike High-Stakes Planners who troubleshoot for days, impulse buyers abandon silently within seconds.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop-off Summary</div>
+        <div class="metric-row"><span class="metric-label">Completed purchases</span><span class="metric-value">2 / 4</span></div>
+        <div class="metric-row"><span class="metric-label">Partial / unclear</span><span class="metric-value">1 / 4</span></div>
+        <div class="metric-row"><span class="metric-label">Drop-off rate</span><span class="metric-value">50%</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">SAMUEL ADEWALE — Partial Completion</div>
+        <div class="card-body">Self-employed buyer who shops across Jumia and Temu for lifestyle items. Occasionally uses BNPL but engagement is inconsistent — no clear friction point documented but completion status is ambiguous.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Friction Pattern</div>
+        <div class="insight-text">This persona tolerates friction better than others because the purchase is desire-driven rather than urgent. However, data re-entry and bank-linking failures degrade trust over time. The 2/4 completion rate (50%) shows that while the core experience works for some impulse buyers, data persistence and technical reliability need improvement to maximize conversion.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Detailed User-by-User Issue Mapping</div>
+        
+        <div style="margin-top: 1rem; padding: 1rem; background: #E6F5EE; border: 1px solid #B8E6D5; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #1A7B4B; margin-bottom: 0.5rem;">User: ONWAYAMI SEFINAT | Status: Completed ✓</div>
+          <div style="font-size: 13.5px; line-height: 1.6;"><strong>Profile:</strong> Student transitioning into tech/freelancing. Monthly shopper.</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Behavior:</strong> Already uses CDCare for home appliances. Valued seamless verification.</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Success factor:</strong> Prior CDCare experience created familiarity with Credit Direct brand.</div>
+        </div>
+
+        <div style="margin-top: 1rem; padding: 1rem; background: #FDECEA; border: 1px solid #FCCACA; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #B91C1C; margin-bottom: 0.5rem;">User: OLAWALE GABRIEL | Status: Drop-off</div>
+          <div style="font-size: 13.5px; line-height: 1.6;"><strong>Profile:</strong> Private company employee. Highest shopping frequency (2-3×/month).</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Issue themes:</strong> Data re-entry friction, bank linking issues with GTB.</div>
+          <div class="quote" style="margin-top: 0.5rem;">"I didn't like the fact that I have to input my names and phone number and other details multiple times. I believe since I registered before, you guys should have all the details."</div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #B91C1C;"><strong>Outcome:</strong> Did not complete successfully due to recurring friction.</div>
+        </div>
+
+        <div style="margin-top: 1rem; padding: 1rem; background: #E6F5EE; border: 1px solid #B8E6D5; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #1A7B4B; margin-bottom: 0.5rem;">User: Babagana Muhammad | Status: Completed ✓</div>
+          <div style="font-size: 13.5px; line-height: 1.6;"><strong>Profile:</strong> Civil servant. Monthly shopping habits.</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Behavior:</strong> Impulse buyer for phones, accessories, shoes, home appliances.</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Persona insight:</strong> First-time BNPL user. Friend referral was discovery channel.</div>
+        </div>
+
+        <div style="margin-top: 1rem; padding: 1rem; background: #FEF3E2; border: 1px solid #F4C990; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #C4880A; margin-bottom: 0.5rem;">User: SAMUEL ADEWALE | Status: Partial</div>
+          <div style="font-size: 13.5px; line-height: 1.6;"><strong>Profile:</strong> Self-employed. Occasional shopper (Jumia, Temu).</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Behavior:</strong> Buys jewelries, perfumes, personal items. "Planned or impulse" shopping style.</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-top: 0.5rem;"><strong>Persona insight:</strong> Lowest engagement in persona. Has BNPL awareness but no prior usage.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pattern Across impulse buyers</div>
+        <div style="margin-left: 0; font-size: 13.5px; line-height: 1.8;">
+          <strong>1. Friction = Instant Abandonment:</strong> Decision window is seconds, not minutes.<br>
+          <strong>2. Silent Churn:</strong> They won't complain — they'll just leave and not return.<br>
+          <strong>3. CDCare Users Have Advantage:</strong> 50% already have Credit Direct brand relationship through CDCare.<br>
+          <strong>4. First-Time Users Are Highest Risk:</strong> Users without prior CDCare experience need flawless first experience.
+        </div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Strategic Insight:</strong> This persona represents the highest lifetime value potential but also the highest sensitivity to friction. One bad experience loses them forever.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop-Off Triggers (Ranked by Severity)</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 0.5rem;">
+          <tr style="background: #FDECEA;">
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>Data Re-Entry</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C; font-weight: 600;">CRITICAL</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">"I have to input my names and phone number multiple times"</td>
+          </tr>
+          <tr style="background: #FDECEA;">
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>Payment Failures</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C; font-weight: 600;">CRITICAL</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Any payment failure = instant abandonment</td>
+          </tr>
+          <tr style="background: #FEF3E2;">
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>Multi-Step Processes</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #C4880A; font-weight: 600;">HIGH</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Expect Amazon/Jumia-level one-click checkout</td>
+          </tr>
+          <tr style="background: #FEF3E2;">
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>Approval Delays</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #C4880A; font-weight: 600;">HIGH</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Kills impulse moment if not instant</td>
+          </tr>
+          <tr style="background: #FEF3E2;">
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>Mobile UX Issues</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #C4880A; font-weight: 600;">HIGH</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">100% mobile-first persona</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="highlight-box">
+        <div class="highlight-title">Critical Takeaways for Product Teams</div>
+        <div class="highlight-body">
+          <strong>1. One-Click Checkout Imperative:</strong> Compare to Amazon/Jumia, not other BNPL providers. 30-second / <3 tap benchmark.<br><br>
+          <strong>2. Zero Data Re-Entry:</strong> Cross-platform identity with CDCare. Returning users must see saved profiles.<br><br>
+          <strong>3. Instant Payment Fallbacks:</strong> If primary payment fails, offer immediate alternatives without restarting.<br><br>
+          <strong>4. Mobile-First Obsession:</strong> 100% of this persona shops on mobile. Every screen must be optimized.<br><br>
+          <strong>5. 30-Second Rule:</strong> Entire checkout must complete in under 30 seconds or risk abandonment.<br><br>
+          <strong>6. Silent Churn Tracking:</strong> Build analytics to detect users who start but don't finish — they won't tell you why.<br><br>
+          <strong>7. CDCare Cross-Sell Priority:</strong> 50% already use CDCare. Leverage existing brand trust.
+        </div>
+      </div>
+    </section>
+
+    <!-- REPEAT USAGE -->
+    <section class="section" id="repeat">
+      <div class="section-header">
+        <span class="section-num">Step 08</span>
+        <h2 class="section-title">Repeat Usage Patterns</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Usage Statistics</div>
+          <div class="metric-row"><span class="metric-label">Prior BNPL users</span><span class="metric-value">2 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">CDCare experience</span><span class="metric-value">2 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">Likely to repeat</span><span class="metric-value">High</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Habit Formation</div>
+          <div class="card-body">High frequency of online shopping (monthly to weekly) makes this persona the most likely to become habitual BNPL users if the checkout experience remains smooth and seamless.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Repeat Usage Statistics</div>
+        <div class="metric-row"><span class="metric-label">Repeat Users</span><span class="metric-value">2 out of 4</span></div>
+        <div class="metric-row"><span class="metric-label">Repeat Rate</span><span class="metric-value">50%</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Trust-Building Elements</div>
+        <div class="card-body">This persona's prior BNPL awareness (75%) and usage (50% with CDCare) means trust is already established for the concept. Credit Direct needs to match the UX quality of CDCare to convert and retain these experienced users.</div>
+        <div class="quote" style="margin-top: 0.75rem;">"I started using CDCare last year and I stuck with them because the verification was very seamless and very easy."<div class="quote-attr">— ONWAYAMI SEFINAT</div></div>
+        <div class="quote">"I know of CDCare and I have used CDCare BNPL before. Someone told me about it and that's why I tried it."<div class="quote-attr">— OLAWALE GABRIEL</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Shopping Frequency Breakdown</div>
+        <div class="metric-row"><span class="metric-label">OLAWALE GABRIEL</span><span class="metric-value">2–3× per month (highest frequency)</span></div>
+        <div class="metric-row"><span class="metric-label">ONWAYAMI SEFINAT</span><span class="metric-value">Monthly</span></div>
+        <div class="metric-row"><span class="metric-label">Babagana Muhammad</span><span class="metric-value">Monthly</span></div>
+        <div class="metric-row"><span class="metric-label">SAMUEL ADEWALE</span><span class="metric-value">Occasional</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Habit Formation Potential:</strong> If first 3 experiences are frictionless, they'll use BNPL for every future purchase. High shopping frequency concentrated around monthly to 2-3×/month makes this persona highest value for transaction volume growth.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Repeat Usage Growth Strategy</div>
+        <div style="margin-left: 0; font-size: 13.5px; line-height: 1.9;">
+          <strong>1. Frictionless First Purchase:</strong> First experience determines lifetime behavior.<br>
+          <strong>2. Instant Gratification Reinforcement:</strong> Send "order confirmed" within seconds.<br>
+          <strong>3. Ambient Reminders:</strong> Instagram/social media retargeting for returning users.<br>
+          <strong>4. Usage Gamification:</strong> "You've saved ₦X by using BNPL" messaging.<br>
+          <strong>5. Platform Ubiquity:</strong> Be on every merchant they shop at (Jumia, Revenes, Temu).<br>
+          <strong>6. Zero Re-Onboarding:</strong> Returning users should checkout in <10 seconds.
+        </div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Habit formation = invisibility. BNPL should feel like a default option, not a separate decision.</div>
+      </div>
+
+      <div style="background: var(--navy); color: white; border-radius: 12px; padding: 1.5rem; margin: 1rem 0;">
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-mid); margin-bottom: 0.75rem;">💰 HIGHEST LIFETIME VALUE POTENTIAL</div>
+        <div style="font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.85); margin-bottom: 1rem;">
+          <strong>Transaction Volume Calculation:</strong><br>
+          • impulse buyers: 2-3× per month = 24-36 transactions/year<br>
+          • High-Stakes Planners: ~4 transactions/year<br>
+          • <strong>Impulse buyers = 6-9× more transactions</strong>
+        </div>
+        <div style="font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,0.7);">
+          • Lower AOV but dramatically higher transaction volume<br>
+          • Lower default risk (smaller purchases, impulse not necessity)<br>
+          • Viral growth potential (social media sharers)<br>
+          • Cross-sell to CDCare increases product engagement
+        </div>
+        <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.15); font-size: 13px; color: var(--accent-mid);">
+          <strong>Bottom line:</strong> Optimize for transaction volume, not transaction size. A frictionless impulse buyer is worth more than a high-ticket planner.
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPECTATIONS -->
+    <section class="section" id="expectations">
+      <div class="section-header">
+        <span class="section-num">Step 09</span>
+        <h2 class="section-title">Expectations vs Reality</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Satisfaction Overview</div>
+        <div class="metric-row"><span class="metric-label">Average ease rating</span><span class="metric-value">3.7 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">Satisfaction level</span><span class="metric-value">Moderate to High</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Binary Satisfaction:</strong> For impulse buyers, satisfaction is binary — it either works instantly or it fails. Unlike High-Stakes Planners who rate experiences on a 1-5 scale, impulse buyers experience "delighted" or "abandoned."</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Expectations Coming In</div>
+        <div style="margin-left: 0; font-size: 13.5px; line-height: 1.9;">
+          <strong>1. Instant Approvals:</strong> Ads promised "check your credit limit" — they expect immediate answers.<br>
+          <strong>2. One-Click Checkout:</strong> Amazon/Jumia-level checkout experience is the benchmark.<br>
+          <strong>3. Seamless Integration:</strong> BNPL should feel like a native payment option, not a separate process.<br>
+          <strong>4. Mobile-Optimized:</strong> Everything works perfectly on their phones.<br>
+          <strong>5. No Surprises:</strong> Price shown = price paid. No hidden fees or unexpected steps.
+        </div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>CDCare Context:</strong> 50% of this persona already uses CDCare — they expect Credit Direct Checkout to be at least as good.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Reality Experienced</div>
+        <div class="pain">
+          <div class="pain-title">Data Re-Entry Friction</div>
+          <div class="pain-body">"I didn't like the fact that I have to input my names and phone number and other details multiple times. I believe since I registered before, you guys should have all the details." — OLAWALE GABRIEL</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">Seamless Bank Linking</div>
+          <div class="pain-body">Bank integration failures with no clear error messaging left users stranded without understanding why they couldn't proceed.</div>
+        </div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> When it works, it delights. When it doesn't, they leave silently.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Expectation vs. Reality Gaps</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 0.5rem;">
+          <tr style="background: var(--muted); font-weight: 600;">
+            <td style="padding: 8px; border: 1px solid var(--border);">Expectation</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Reality</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Impact</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">One-click checkout</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Multi-step process</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">High abandonment</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">Instant approval</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Variable timing</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #C4880A;">Kills impulse moment</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">Saved CDCare data</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Manual re-entry</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">Feels like failure</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">Seamless bank linking</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Redirect loops/errors</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">Instant abandonment</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">Mobile-first UX</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Variable optimization</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #C4880A;">Frustration</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Positive Surprises — When It Works, It Delights</div>
+        <div class="quote">"The process was seamless and fast."<div class="quote-attr">— Babagana Muhammad</div></div>
+        <div class="quote">"I like that I could get the item while spreading payment. It's convenient for someone who shops regularly."<div class="quote-attr">— OLAWALE GABRIEL</div></div>
+        <div class="quote">"I like the flexibility of paying over time while getting the item now."<div class="quote-attr">— ONWAYAMI SEFINAT</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Marketing Opportunity:</strong> Happy impulse buyers become vocal advocates. They share on social media and recommend to friends — the same channels where they discovered BNPL.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">💰 Marketing Gold</div>
+        <div class="insight-text">The value proposition that resonates: <em>"Get it now, pay over time."</em> For impulse buyers, immediacy is the core benefit. They use emotional language about convenience, not strategic language about cash flow. Messaging should lead with speed of access and checkout simplicity — not interest rates or credit limits.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Winning Message Framework</div>
+        <div style="margin-top: 0.5rem; padding: 1rem; background: #E6F5EE; border: 1px solid #B8E6D5; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #1A7B4B; margin-bottom: 0.5rem;">✅ What TO Say:</div>
+          <div style="font-size: 13.5px; line-height: 1.8;">
+            • "See it. Want it. Get it. Pay later."<br>
+            • "Make every Jumia purchase affordable"<br>
+            • "Split any purchase into 4 easy payments"<br>
+            • "Get your item today, pay over time"
+          </div>
+        </div>
+        <div style="margin-top: 0.75rem; padding: 1rem; background: #FDECEA; border: 1px solid #FCCACA; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #B91C1C; margin-bottom: 0.5rem;">❌ What NOT to Say:</div>
+          <div style="font-size: 13.5px; line-height: 1.8;">
+            • "Strategic cash flow management for your purchases"<br>
+            • "Plan your budget with flexible payment schedules"<br>
+            • "Optimize your financial planning with BNPL"<br>
+            <em style="color: var(--text-muted);">(This language works for High-Stakes Planners, not Impulse Buyers)</em>
+          </div>
+        </div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Key Emphasis:</strong> Immediacy, convenience, simplicity. Lead with emotion, not logic.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="page-footer">
+  <p class="footer-title">Explore Other Personas</p>
+  <div class="persona-cards">
+    <div class="persona-card current">
+      <div class="pc-num">01 — Current</div>
+      <div class="pc-name">impulse buyer</div>
+      <div class="pc-count">4 respondents · 20% of sample</div>
+    </div>
+    <a href="persona-2-necessity-driven-professional.html" class="persona-card">
+      <div class="pc-num">02</div>
+      <div class="pc-name">Necessity-Driven Professional</div>
+      <div class="pc-count">4 respondents · 20% of sample</div>
+    </a>
+    <a href="persona-3-Cashflow-Optimizer .html" class="persona-card">
+      <div class="pc-num">03</div>
+      <div class="pc-name">Cashflow Optimizer </div>
+      <div class="pc-count">4 respondents · 20% of sample</div>
+    </a>
+    <a href="persona-4-skeptical-first-timer.html" class="persona-card">
+      <div class="pc-num">04</div>
+      <div class="pc-name">Skeptical First-Timer</div>
+      <div class="pc-count">5 respondents · 25% of sample</div>
+    </a>
+    <a href="persona-5-convenience-shopper.html" class="persona-card">
+      <div class="pc-num">05</div>
+      <div class="pc-name">Convenience Shopper</div>
+      <div class="pc-count">3 respondents · 15% of sample</div>
+    </a>
+  </div>
+  <div class="footer-meta">Generated April 2026 ·  Sample: 20 Credit Direct Checkout Users · Credit Direct BNPL Handbook</div>
+</footer>
+
+<script>
+  // Active sidebar link tracking
+  const sections = document.querySelectorAll('.section');
+  const links = document.querySelectorAll('.sidebar-links a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.sidebar-links a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

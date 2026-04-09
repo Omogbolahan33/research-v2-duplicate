@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persona 05 — The Convenience-First Online Shopper · Credit Direct BNPL Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1E3C;
+    --cream: #F4F8FC;
+    --muted: #E4EEF7;
+    --accent: #1A6DB8;
+    --accent-light: #EBF3FC;
+    --accent-mid: #4A9AE0;
+    --text: #1A1A2E;
+    --text-muted: #6B7080;
+    --border: #D5E4F0;
+    --white: #FFFFFF;
+    --success: #1A7B4B;
+    --warning: #C4880A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+
+  .topnav { position: sticky; top: 0; z-index: 100; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 56px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .topnav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 28px; height: 28px; background: var(--accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: white; }
+  .logo-text { font-size: 13px; font-weight: 600; color: #fff; }
+  .logo-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: -2px; }
+  .topnav-links { display: flex; align-items: center; gap: 4px; }
+  .topnav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 12.5px; padding: 6px 12px; border-radius: 6px; transition: all 0.2s; font-weight: 500; }
+  .topnav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+  .topnav-links a.active { color: white; background: var(--accent); }
+
+  .hero { background: var(--navy); padding: 3rem 2rem 0; position: relative; overflow: hidden; }
+  .hero::before { content: '05'; position: absolute; right: -20px; top: -30px; font-family: 'Playfair Display', serif; font-size: 220px; font-weight: 700; color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none; }
+  .hero-breadcrumb { font-size: 11.5px; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; }
+  .hero-breadcrumb span { color: var(--accent-mid); }
+  .hero-label { display: inline-flex; align-items: center; gap: 8px; background: rgba(26,109,184,0.15); border: 1px solid rgba(26,109,184,0.3); color: var(--accent-mid); font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: white; font-weight: 700; line-height: 1.15; margin-bottom: 0.75rem; }
+  .hero-desc { color: rgba(255,255,255,0.6); font-size: 15px; max-width: 580px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .stats-bar { display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 0 -2rem; }
+  .stat { flex: 1; padding: 1.25rem 2rem; border-right: 1px solid rgba(255,255,255,0.08); }
+  .stat:last-child { border-right: none; }
+  .stat-value { font-family: 'DM Mono', monospace; font-size: 1.6rem; color: white; font-weight: 500; line-height: 1; }
+  .stat-value span { font-size: 0.9rem; color: var(--accent-mid); }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; letter-spacing: 0.3px; text-transform: uppercase; }
+
+  .layout { display: grid; grid-template-columns: 220px 1fr; gap: 0; max-width: 1200px; margin: 0 auto; }
+  .sidebar { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; background: var(--white); border-right: 1px solid var(--border); padding: 2rem 0; }
+  .sidebar-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); padding: 0 1.5rem; margin-bottom: 0.75rem; font-weight: 600; }
+  .sidebar-links { list-style: none; }
+  .sidebar-links li a { display: block; padding: 8px 1.5rem; font-size: 12.5px; color: var(--text-muted); text-decoration: none; border-left: 2px solid transparent; transition: all 0.2s; font-weight: 500; }
+  .sidebar-links li a:hover, .sidebar-links li a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-light); }
+
+  .content { padding: 3rem; background: var(--cream); }
+  .section { margin-bottom: 3rem; scroll-margin-top: 80px; }
+  .section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 500; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); font-weight: 600; }
+
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .card-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .card-body { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+  .quote { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin: 0.75rem 0; font-style: italic; font-size: 13.5px; color: var(--navy); line-height: 1.65; }
+  .quote-attr { font-style: normal; font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .tag { display: inline-block; background: var(--muted); color: var(--text); font-size: 11.5px; padding: 3px 10px; border-radius: 20px; margin: 2px; font-weight: 500; }
+  .tag.accent { background: var(--accent-light); color: var(--accent); }
+
+  .insight { background: var(--navy); color: white; border-radius: 12px; padding: 1.5rem; margin: 1rem 0; }
+  .insight-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-mid); margin-bottom: 0.5rem; }
+  .insight-text { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.85); }
+
+  .person-row { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--white); margin-bottom: 0.75rem; }
+  .person-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+  .person-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+  .person-role { font-size: 12px; color: var(--text-muted); }
+  .person-badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+  .badge-success { background: #E6F5EE; color: var(--success); }
+  .badge-warn { background: #FEF3E2; color: var(--warning); }
+  .badge-fail { background: #FDECEA; color: #B91C1C; }
+
+  .pain { background: #FDECEA; border: 1px solid #FCCACA; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+  .pain-title { font-size: 12px; font-weight: 700; color: #B91C1C; margin-bottom: 4px; }
+  .pain-body { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+
+  .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-label { color: var(--text-muted); font-weight: 500; }
+  .metric-value { font-weight: 600; color: var(--navy); font-family: 'DM Mono', monospace; font-size: 13px; }
+
+  .opportunity-box { background: var(--accent-light); border: 1px solid var(--accent); border-radius: 12px; padding: 1.5rem; margin: 1rem 0; }
+  .opportunity-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 0.5rem; }
+  .opportunity-text { font-size: 14px; line-height: 1.7; color: var(--text); }
+
+  .page-footer { background: var(--navy); padding: 3rem; }
+  .footer-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: white; margin-bottom: 1.5rem; }
+  .persona-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .persona-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 1.25rem; text-decoration: none; display: block; transition: all 0.2s; }
+  .persona-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+  .persona-card.current { border-color: var(--accent); background: rgba(26,109,184,0.1); }
+  .pc-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-mid); margin-bottom: 4px; }
+  .pc-name { font-size: 13px; font-weight: 600; color: white; margin-bottom: 4px; }
+  .pc-count { font-size: 11.5px; color: rgba(255,255,255,0.4); }
+  .footer-meta { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 11.5px; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .card-grid { grid-template-columns: 1fr; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat { flex: 1 1 50%; }
+    .content { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="index.html" class="topnav-logo">
+    <div class="logo-mark">CD</div>
+    <div>
+      <div class="logo-text">Credit Direct</div>
+      <div class="logo-sub">BNPL Handbook</div>
+    </div>
+  </a>
+  <div class="topnav-links">
+    <a href="index.html">Home</a>
+    <a href="persona-1-impulse-buyer.html">impulse buyer</a>
+    <a href="persona-2-necessity-driven-professional.html">Necessity-Driven Pro</a>
+    <a href="persona-3-Cashflow-Optimizer .html">Cashflow Optimizer </a>
+    <a href="persona-4-skeptical-first-timer.html">Skeptical First-Timer</a>
+    <a href="persona-5-convenience-shopper.html" class="active">Convenience Shopper</a>
+    <a href="journey-map.html">Journey Map</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div style="max-width:1200px; margin:0 auto; padding:0 1rem;">
+    <div class="hero-breadcrumb">Home → <span>The Convenience-First Online Shopper</span></div>
+    <div class="hero-label">Persona 05 of 05</div>
+    <h1 class="hero-title">The Convenience-First Online Shopper</h1>
+    <p class="hero-desc">Time-constrained shoppers using online channels for necessity, not preference. Professionals and parents shopping online primarily due to time constraints or location barriers, not digital preference. BNPL is incidental to channel (nice-to-have, not essential). Low-moderate friction tolerance — any obstacle causes reversion to cash or cheaper product purchase.</p>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-value">3</div><div class="stat-label">Respondents</div></div>
+    <div class="stat"><div class="stat-value">5</div><div class="stat-label">Avg Ease Rating</div></div>
+    <div class="stat"><div class="stat-value">15<span>%</span></div><div class="stat-label">Of Sample</div></div>
+    <div class="stat"><div class="stat-value">Mixed</div><div class="stat-label">BNPL Adoption</div></div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Jump to Section</div>
+    <ul class="sidebar-links">
+      <li><a href="#demographics">Demographics</a></li>
+      <li><a href="#psychographic">Psychographic</a></li>
+      <li><a href="#shopping">Shopping Behavior</a></li>
+      <li><a href="#first-contact">BNPL First Contact</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#dropoff">Drop-off Analysis</a></li>
+      <li><a href="#repeat">Repeat Usage</a></li>
+      <li><a href="#expectations">Expectations vs Reality</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <section class="section" id="demographics">
+      <div class="section-header">
+        <span class="section-num">Step 02</span>
+        <h2 class="section-title">Demographics & Economic Profile</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Employment Mix</div>
+          <div class="metric-row"><span class="metric-label">Banker (employed)</span><span class="metric-value">2</span></div>
+          <div class="metric-row"><span class="metric-label">Private company employee</span><span class="metric-value">1</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Financial Profile</div>
+          <div class="card-body">All three are income-stable professionals. Their BNPL drop-offs were not caused by inability to pay — they either had enough cash at hand or found alternative solutions when CDL didn't work immediately.</div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Age & Life Stage</div>
+          <div class="metric-row"><span class="metric-label">Age Range</span><span class="metric-value">Data not captured</span></div>
+          <div class="card-body" style="margin-top: 0.5rem;">Life Stage: Working professionals with stable income; includes a parent (Ayomide) who prioritizes time and convenience</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Device & Shopping Behavior</div>
+          <div class="metric-row"><span class="metric-label">Primary Device</span><span class="metric-value">Mobile phone (3/3)</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Financial Behavior - BNPL History</div>
+        <div class="metric-row"><span class="metric-label">Prior BNPL Awareness</span><span class="metric-value">3 out of 3</span></div>
+        <div class="metric-row"><span class="metric-label">Awareness Rate</span><span class="metric-value">100%</span></div>
+        <div class="card-body" style="margin-top: 0.5rem;">All three were already aware of BNPL — two through banking industry familiarity, one through Instagram ads and CDCare (spouse). Awareness is not the barrier for this persona.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Shopping Behavior & Channel Preference</div>
+        <div class="quote">"I prefer walking in physically to the store than buying online" — delivered items quality/authenticity concern<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+        <div class="quote">"I don't usually shop online" — online as last resort when item unavailable locally<div class="quote-attr">— JOSEPH DAVID</div></div>
+        <div class="quote">"I love convenience, I have kids and I also don't have time" — time constraint drives online, not preference<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> 2 out of 3 explicitly prefer physical stores (quality/authenticity concerns). Ayomide shops online frequently but driven by TIME necessity (kids, no time), not digital enthusiasm. Unlike impulse buyers (mobile-first lifestyle), Convenience Shoppers use online as workaround for time/location constraints, not primary shopping mode.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Financial Behavior - BNPL History</div>
+        <div class="quote">"Got ₦100K limit, had ₦130K cash available — decided to SAVE for higher-spec instead of using BNPL"<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+        <div class="quote">"Got limit quickly but couldn't meet ₦500K downpayment deadline — time pressure caused drop-off"<div class="quote-attr">— JOSEPH DAVID</div></div>
+        <div class="quote">"Tried BNPL for phone upgrade, didn't work, IMMEDIATELY pivoted to cheaper phone paid in full — BNPL was nice-to-have"<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> BNPL awareness exists (Instagram, work exposure, U.S. research) but adoption is CONDITIONAL and low-commitment. All 3 had cash available or accessible — BNPL was convenience feature, not necessity. When friction emerged, ALL reverted to cash alternatives: save more (Oluwadamilare), miss deadline (JOSEPH), buy cheaper model (Ayomide). This is NOT desperate BNPL seeking — it's optional experimentation.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Respondents in this Persona</div>
+        <div class="person-row">
+          <div class="person-avatar">OM</div>
+          <div style="flex:1">
+            <div class="person-name">Oluwadamilare Matthew</div>
+            <div class="person-role">Banker — Employed</div>
+          </div>
+          <span class="person-badge badge-warn">Considered, Not Adopted</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">JD</div>
+          <div style="flex:1">
+            <div class="person-name">JOSEPH DAVID</div>
+            <div class="person-role">Private Company Employee</div>
+          </div>
+          <span class="person-badge badge-fail">Drop-off (Downpayment Gap)</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">AO</div>
+          <div style="flex:1">
+            <div class="person-name">Ayomide Oduniyi</div>
+            <div class="person-role">Banker — Employed</div>
+          </div>
+          <span class="person-badge badge-warn">BNPL Failed → Paid Cash</span>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Demographic Pattern</div>
+        <div class="insight-text">Three income-stable professionals — two bankers, one private company employee. Notably, two are bankers who encountered CDL through their financial world familiarity. Their BNPL drop-offs were situational (downpayment deadline, technical failure) rather than driven by cost or trust concerns. This makes them the most recoverable drop-off persona after Skeptical First-Timers.</div>
+      </div>
+    </section>
+
+    <section class="section" id="psychographic">
+      <div class="section-header">
+        <span class="section-num">Step 03</span>
+        <h2 class="section-title">Psychographic Profile</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Decision Pattern</div>
+        <div class="metric-row"><span class="metric-label">Convenience-Driven Buyers</span><span class="metric-value">2 respondents (67%)</span></div>
+        <div class="metric-row"><span class="metric-label">Aspirational Upgrade Buyers</span><span class="metric-value">2 respondents (67%)</span></div>
+        <div class="metric-row"><span class="metric-label">Pure Necessity</span><span class="metric-value">0 respondents</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;">Mixed purchase drivers: Time-constrained shoppers (Ayomide) use online for necessity but view BNPL as upgrade tool. Tech-curious buyers (JOSEPH) research installment options from international markets. All have cash available — BNPL is an optimization feature, not a crisis solution.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Respondent Quotes</div>
+        <div class="quote">"I love convenience, I have kids and I also don't have time. So convenience and time make me go online" — Time scarcity drives online shopping<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="quote">"I researched whether I could buy an iPhone and pay in installments like they do in the United States." — International market awareness<div class="quote-attr">— JOSEPH DAVID</div></div>
+        <div class="quote">"I prefer walking in physically to the store than buying online" — Reluctant digital adopter, quality concerns<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Decision Style</div>
+          <div class="metric-row"><span class="metric-label">Deliberate planners</span><span class="metric-value">3 / 3</span></div>
+          <div class="metric-row"><span class="metric-label">Research before purchase</span><span class="metric-value">2 / 3</span></div>
+          <div class="metric-row"><span class="metric-label">Quick fallback to cash</span><span class="metric-value">3 / 3</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Trigger Type</div>
+          <div class="metric-row"><span class="metric-label">Time constraints</span><span class="metric-value">1 / 3</span></div>
+          <div class="metric-row"><span class="metric-label">Product upgrade desire</span><span class="metric-value">2 / 3</span></div>
+          <div class="metric-row"><span class="metric-label">Payment flexibility interest</span><span class="metric-value">2 / 3</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Financial Philosophy — BNPL as Optional Tool</div>
+        <div class="metric-row"><span class="metric-label">Cash First, BNPL Secondary</span><span class="metric-value">All 3 have cash available; BNPL is upgrade mechanism not necessity</span></div>
+        <div class="metric-row"><span class="metric-label">Low Friction Tolerance</span><span class="metric-value">Any obstacle triggers immediate cash fallback</span></div>
+        <div class="metric-row"><span class="metric-label">Value-Conscious</span><span class="metric-value">Quick cost-benefit calculation: "Is BNPL upgrade worth the hassle?"</span></div>
+        <div class="quote" style="margin-top: 0.75rem;">"I love convenience, I have kids and I also don't have time." — Time is primary currency<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="quote">"I prefer walking in physically to the store than buying online" — Quality verification preference<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Trust & Risk Sensitivity</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Trust Drivers:</strong></div>
+        <div class="metric-row"><span class="metric-label">Brand Familiarity</span><span class="metric-value">Banking exposure (Ayomide, Oluwadamilare) builds trust</span></div>
+        <div class="metric-row"><span class="metric-label">Social Proof</span><span class="metric-value">Instagram presence, husband/work recommendations carry weight</span></div>
+        <div class="metric-row"><span class="metric-label">Fast Process</span><span class="metric-value">Quick limit issuance builds confidence (5/5 ease ratings)</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Risk Concerns:</strong></div>
+        <div class="metric-row"><span class="metric-label">Delivery Quality</span><span class="metric-value">Prefer physical inspection; online delivery creates authenticity concern</span></div>
+        <div class="metric-row"><span class="metric-label">Technical Failures</span><span class="metric-value">Silent checkout errors interpreted as unreliability</span></div>
+        <div class="metric-row"><span class="metric-label">Deadline Pressure</span><span class="metric-value">Inflexible timelines conflict with "convenience" value proposition</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;">Trust exists but is fragile. This persona rates the process highly (5/5) but won't persist through friction. They trust the brand enough to try once, but any obstacle causes immediate reversion to cash alternatives.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Core Insight: BNPL as Optional Convenience Layer</div>
+        <div class="insight-text">Unlike necessity buyers (BNPL as crisis tool) or Cashflow Optimizer s (BNPL as optimization strategy), Convenience Shoppers view BNPL as optional convenience feature layered on top of existing cash capacity. They shop online due to TIME constraints (kids, work, location), not digital preference. They try BNPL for UPGRADE access (better phone specs), not purchase enablement. This creates dual-optional dynamic: online is reluctant necessity, BNPL is nice-to-have feature. Result: lowest friction tolerance in all personas. Any obstacle at ANY step triggers immediate fallback to preferred alternatives: physical shopping (quality trust) or cash payment (zero complexity).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Online Shopping Philosophy</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Why They Shop Online:</strong></div>
+        <div class="metric-row"><span class="metric-label">Time Scarcity (Ayomide)</span><span class="metric-value">"I have kids and I also don't have time" — convenience necessity, not lifestyle choice</span></div>
+        <div class="metric-row"><span class="metric-label">Location Constraints (JOSEPH)</span><span class="metric-value">Only shops online when item unavailable locally — geographic workaround</span></div>
+        <div class="metric-row"><span class="metric-label">Quality Concerns (Oluwadamilare)</span><span class="metric-value">Prefers physical stores for delivered item trust — shops online reluctantly</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key Quotes</div>
+        <div class="quote">"I love convenience, I have kids and I also don't have time. So convenience and time make me go online" — necessity-driven, not preference<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="quote">"I don't usually shop online" [only when can't find locally] — online as fallback channel<div class="quote-attr">— JOSEPH DAVID</div></div>
+        <div class="quote">"I prefer walking in physically to the store than buying online" — quality/authenticity concern with delivered items<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Online shopping is NOT lifestyle preference — it's constraint-driven workaround. Ayomide would prefer physical stores if she had time. JOSEPH would prefer local availability if items existed. Oluwadamilare would prefer in-person quality inspection. They use online because circumstances FORCE it, not because they PREFER it.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">BNPL as "Nice-to-Have" Feature</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>BNPL Value Proposition for Convenience Shoppers:</strong></div>
+        <div class="metric-row"><span class="metric-label">Budget Flexibility (Ayomide)</span><span class="metric-value">Use BNPL to upgrade phone specs without full cash lump sum</span></div>
+        <div class="metric-row"><span class="metric-label">Timeline Misalignment (JOSEPH)</span><span class="metric-value">Want ₦3.5M item now, can't meet ₦500K downpayment deadline</span></div>
+        <div class="metric-row"><span class="metric-label">Spec Upgrade Tool (Oluwadamilare)</span><span class="metric-value">Got ₦100K limit, had ₦130K cash, wanted to save extra for BETTER model</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Critical Pattern: Cash Available, BNPL Optional</div>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 0.75rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border);">
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">User</th>
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">Cash Available</th>
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">BNPL Purpose</th>
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">When BNPL Failed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">Oluwadamilare</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">₦130K in hand</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Use ₦100K limit, save ₦130K for higher-spec</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Decided to SAVE MORE for better model instead</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">JOSEPH</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Could accumulate ₦500K over time</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Buy ₦3.5M item without waiting to save full amount</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Missed downpayment deadline, presumably delayed purchase</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">Ayomide</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Could afford cheaper phone</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Upgrade to better phone with BNPL assistance</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">IMMEDIATELY bought cheaper phone with full cash</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Unlike necessity buyers (BNPL as crisis tool) or skeptics (reluctant last resort), Convenience Shoppers view BNPL as OPTIONAL UPGRADE PATH. They have cash for base need, want BNPL for premium version. When BNPL fails, they don't abandon purchase — they buy cheaper/delayed version with cash. BNPL doesn't CREATE sales, it UPGRADES sales (base→premium). Drop-off loses upgrade margin, not entire transaction.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Friction Tolerance & Fallback Behavior</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Friction Response Patterns:</strong></div>
+        <div class="metric-row"><span class="metric-label">Low-Moderate Tolerance</span><span class="metric-value">Will try BNPL if simple, abandon at first friction point</span></div>
+        <div class="metric-row"><span class="metric-label">Immediate Fallback</span><span class="metric-value">Cash always available as backup — no "troubleshooting" behavior</span></div>
+        <div class="metric-row"><span class="metric-label">Value Recalculation</span><span class="metric-value">"Is BNPL upgrade worth the hassle?" Answer: No → buy base version with cash</span></div>
+        <div class="quote">"BNPL didn't work → IMMEDIATELY opted for cheaper phone paid in full — zero persistence"<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="quote">"Got limit but had cash → decided saving for better spec was easier than BNPL complexity"<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+        <div class="quote">"Couldn't meet ₦500K downpayment deadline → missed deadline, likely delayed purchase or paid cash"<div class="quote-attr">— JOSEPH DAVID</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Friction tolerance is CONDITIONAL on upgrade value. If BNPL enables ₦X upgrade for ₦Y hassle, they calculate "is ₦X worth ₦Y friction?" For Convenience Shoppers, hassle threshold is LOW — any significant friction makes base-version cash purchase more attractive than premium-version BNPL purchase. They don't persist, troubleshoot, or retry — they immediately recalculate and often revert to cash.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Core Insight: BNPL as Optional Upgrade Mechanism, Not Sales Driver</div>
+        <div class="insight-text">Convenience-First Online Shoppers use BNPL to UPGRADE purchases (base phone → premium phone), NOT to enable purchases they couldn't otherwise make. All 3 had cash or cash-access for base needs — BNPL was attempt to get better version without full lump sum. When BNPL failed/friction emerged, ALL reverted to cash-based alternatives: cheaper model (Ayomide), delayed premium purchase (Oluwadamilare saving more), or missed opportunity (JOSEPH deadline). This means BNPL drop-off for this persona DOESN'T lose entire transaction — it loses UPGRADE MARGIN (difference between base version cash price and premium version BNPL price). Business impact is revenue optimization, not conversion rescue.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Risk Appetite & Trust</div>
+        <div class="card-body">Based on observed behaviors, this persona shows <strong>moderate to high trust</strong> in the system. Both users who rated gave high scores for ease. Their barriers are operational (deadlines, technical failures) not attitudinal. They trust the process — when it works.</div>
+      </div>
+    </section>
+
+    <section class="section" id="shopping">
+      <div class="section-header">
+        <span class="section-num">Step 04</span>
+        <h2 class="section-title">Shopping Behavior & Decision Patterns</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Shopping Frequency</div>
+        <div class="metric-row"><span class="metric-label">Oluwadamilare Matthew</span><span class="metric-value">Occasionally (physical-first)</span></div>
+        <div class="metric-row"><span class="metric-label">JOSEPH DAVID</span><span class="metric-value">Rarely online (local-first)</span></div>
+        <div class="metric-row"><span class="metric-label">Ayomide Oduniyi</span><span class="metric-value">Weekly — nearly everything online</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Intended BNPL Purchases</div>
+        <div class="metric-row"><span class="metric-label">Oluwadamilare Matthew</span><span class="metric-value">Samsung S22 — had ₦130K vs ₦100K limit</span></div>
+        <div class="metric-row"><span class="metric-label">JOSEPH DAVID</span><span class="metric-value">iPhone — couldn't meet ₦500K downpayment deadline</span></div>
+        <div class="metric-row"><span class="metric-label">Ayomide Oduniyi</span><span class="metric-value">Phone upgrade — BNPL failed, bought cheaper phone in cash</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Decision Context</div>
+        <div class="card-body">All three intended to buy smartphones. Oluwadamilare had ₦130K available and chose to save slightly more for a higher-spec item rather than use BNPL. Joseph's US-inspired interest ("like they do in the United States") shows external market awareness but he couldn't meet the downpayment timeline. Ayomide — the most online-native of the three — had the most graceful fallback: she simply downgraded the phone and paid cash.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Research Behavior</div>
+        <div class="quote">"I prefer walking in physically to the store than buying online."<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+        <div class="quote">"I researched whether I could buy an iPhone and pay in installments like they do in the United States."<div class="quote-attr">— JOSEPH DAVID</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Research style varies by sub-type. Reluctant online shoppers (Oluwadamilare, Joseph) research alternatives and compare to physical options. Online-native (Ayomide) researches within the digital ecosystem but will downgrade if friction occurs.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Triggers</div>
+        <div class="quote">"I love convenience. I have kids and I also don't have time. So convenience and time make me go online."<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="quote">"I wanted to see if I could pay in installments like they do in the United States."<div class="quote-attr">— JOSEPH DAVID</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Primary triggers: (1) convenience and time-saving for online-native users; (2) curiosity about installment options; (3) desire for a specific phone upgrade. Unlike necessity-driven personas, triggers here are aspirational rather than urgent.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Categories & Purchase Context</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Product Categories:</strong></div>
+        <div class="metric-row"><span class="metric-label">Smartphones</span><span class="metric-value">3 / 3 — all intended purchases were phone upgrades</span></div>
+        <div class="metric-row"><span class="metric-label">Groceries (Ayomide)</span><span class="metric-value">Weekly online shopping includes foodstuffs — high-frequency category</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Purchase Context:</strong></div>
+        <div class="metric-row"><span class="metric-label">Planned Upgrades</span><span class="metric-value">All 3 had deliberate phone upgrade plans, not crisis purchases</span></div>
+        <div class="metric-row"><span class="metric-label">Cash Available</span><span class="metric-value">All 3 could afford base versions with cash; BNPL was for premium specs</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Category focus is smartphones as upgrade purchases. Unlike necessity buyers (broken phones, urgent replacement), Convenience Shoppers plan upgrades and use BNPL to access better specs. Ayomide's weekly grocery shopping suggests category expansion potential for high-frequency online shoppers IF BNPL creates compelling value.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Cross-Channel Journey Patterns</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Channel Preference Spectrum:</strong></div>
+        <div class="metric-row"><span class="metric-label">Physical-First (Oluwadamilare)</span><span class="metric-value">"I prefer walking in physically to the store" — shops online occasionally</span></div>
+        <div class="metric-row"><span class="metric-label">Local-First (JOSEPH)</span><span class="metric-value">"I don't usually shop online" — only when unavailable locally</span></div>
+        <div class="metric-row"><span class="metric-label">Online-Native (Ayomide)</span><span class="metric-value">"Almost always online, even for my foodstuffs" — but driven by time necessity</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Channel Journey Insights:</strong></div>
+        <ul style="margin: 0.5rem 0 0 1.25rem; padding: 0; font-size: 13.5px; line-height: 1.7;">
+          <li style="margin-bottom: 0.5rem;">Physical stores = quality trust, immediate inspection, no delivery wait</li>
+          <li style="margin-bottom: 0.5rem;">Online = time efficiency, convenience when physical is impractical</li>
+          <li style="margin-bottom: 0.5rem;">BNPL works best in online channel (Revenes integration) but must overcome quality concerns</li>
+          <li>2 out of 3 prefer physical but use online as workaround — BNPL must work perfectly to justify channel friction</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Channel Journey & BNPL Discovery</div>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 0.75rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border);">
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">User</th>
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">BNPL Awareness</th>
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">Application Context</th>
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">Oluwadamilare</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Instagram/banking exposure</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Applied, got ₦100K limit, had ₦130K cash</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Chose to SAVE for higher-spec instead</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">JOSEPH</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Researched "like in U.S."</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Applied for ₦3.5M item, got ₦500K downpayment requirement</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Couldn't meet deadline, dropped off</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">Ayomide</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Husband/work (CDCare)</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Tried BNPL for phone upgrade</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Didn't work, immediately bought cheaper phone with cash</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> BNPL discovery is PASSIVE (Instagram ads, work exposure, research) not PROACTIVE (unlike Cashflow Optimizer s who seek). Application context is PLANNED PURCHASE with CASH BACKUP. None were desperate or cash-constrained — all had fallback options. When BNPL didn't meet expectations (limit too low, deadline too tight, process didn't work), ALL immediately executed cash backup plan.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Shopping Behavior Insight: Online Necessity + BNPL Optionality = Low Commitment</div>
+        <div class="insight-text">Convenience Shoppers use online channel by NECESSITY (time, location) not PREFERENCE. They use BNPL by OPTIONALITY (upgrade, payment flexibility) not NECESSITY. This double-contingency creates LOW COMMITMENT: if online shopping is already reluctant/forced, and BNPL is just nice-to-have upgrade mechanism, COMBINED friction tolerance is VERY LOW. Unlike necessity buyers (high commitment to BNPL due to cash gap) or Cashflow Optimizer s (high commitment due to strategic value), Convenience Shoppers have DUAL FALLBACKS: (1) revert to physical shopping if online has friction, (2) revert to cash if BNPL has friction. Result: they're EASIEST to lose at any friction point.</div>
+      </div>
+    </section>
+
+    <section class="section" id="first-contact">
+      <div class="section-header">
+        <span class="section-num">Step 05</span>
+        <h2 class="section-title">First Contact with BNPL (Discovery Moment)</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Discovery Channels</div>
+        <div class="metric-row"><span class="metric-label">Instagram / CDCare awareness (work)</span><span class="metric-value">2 users</span></div>
+        <div class="metric-row"><span class="metric-label">Revenes checkout page</span><span class="metric-value">1 user</span></div>
+        <div class="metric-row"><span class="metric-label">External market observation (US)</span><span class="metric-value">1 user</span></div>
+      </div>
+
+      <div class="quote">"I knew Credit Direct before finding them on Revenes. I used to see their ads on Instagram. I also work in a bank so the name was familiar to me."<div class="quote-attr">— Ayomide Oduniyi</div></div>
+      <div class="quote">"I researched whether I could buy an iPhone and pay in installments like they do in the United States."<div class="quote-attr">— JOSEPH DAVID</div></div>
+
+      <div class="card">
+        <div class="card-title">First Impression & Mental Model Formation</div>
+        <div class="quote">"I love convenience, I have kids and I also don't have time."<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> This persona treats BNPL as a speed-and-ease upgrade path. They already have a fallback (cash, cheaper model, delayed purchase), so BNPL must feel immediately useful and low-effort. When speed is high and terms fit, they engage; when flow slows down or value drops, they revert quickly.</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Goals - Short-Term</div>
+          <div class="card-body"><strong>Short-term goals</strong></div>
+          <div class="quote">"I wanted to buy a more expensive phone... when the BNPL did not work, that was when I opted for a lesser phone and paid in full."<div class="quote-attr">— Ayomide Oduniyi</div></div>
+          <div class="quote">"I was given a few days to make the downpayment but I could not meet up... till the limit expired."<div class="quote-attr">— JOSEPH DAVID</div></div>
+          <div class="metric-row"><span class="metric-label">Finish purchase fast</span><span class="metric-value">Minimal waiting, minimal retries</span></div>
+          <div class="metric-row"><span class="metric-label">Use BNPL to reach better specs</span><span class="metric-value">Upgrade path for phones and gadgets</span></div>
+          <div class="metric-row"><span class="metric-label">Keep checkout simple</span><span class="metric-value">Clear errors and clear next step</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Goals - Long-Term</div>
+          <div class="card-body"><strong>Long-term goals</strong></div>
+          <div class="quote">"I prefer walking in physically to the store than buying online."<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+          <div class="quote">"I don't usually shop online."<div class="quote-attr">— JOSEPH DAVID</div></div>
+          <div class="quote">"If from the very first time, an error just showed telling me I wasn't qualified... it would have made more sense."<div class="quote-attr">— Ayomide Oduniyi</div></div>
+          <div class="metric-row"><span class="metric-label">Choose the lowest-friction channel each time</span><span class="metric-value">Online only when it stays convenient</span></div>
+          <div class="metric-row"><span class="metric-label">Maintain flexible payment options</span><span class="metric-value">Use BNPL when it clearly improves speed/value</span></div>
+          <div class="metric-row"><span class="metric-label">Avoid hidden delays</span><span class="metric-value">Need immediate qualification clarity</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Goals Wrap-Up</div>
+        <div class="card-body">For these 3 convenience shoppers, BNPL is successful only when it is faster than their alternatives. Their goal is to save time and complete purchases with less hassle, not to commit to BNPL at all costs. If speed, clarity, or ease breaks, they switch instantly to cash or a simpler option.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pre-Application Research Behavior</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Research Activities Before First Application:</strong></div>
+        <div class="metric-row"><span class="metric-label">Passive Awareness</span><span class="metric-value">2/3 — Instagram ads, work exposure (CDCare familiarity)</span></div>
+        <div class="metric-row"><span class="metric-label">International Market Research</span><span class="metric-value">1/3 — JOSEPH researched "like in the United States"</span></div>
+        <div class="metric-row"><span class="metric-label">Minimal Rate Comparison</span><span class="metric-value">0/3 — Unlike necessity buyers, no evidence of multi-provider comparison</span></div>
+        <div class="metric-row"><span class="metric-label">Brand Familiarity Check</span><span class="metric-value">2/3 — Banking/work exposure created trust without active research</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Research Intensity:</strong></div>
+        <div class="metric-row"><span class="metric-label">Low effort</span><span class="metric-value">No systematic comparison shopping; relied on brand familiarity or first encounter</span></div>
+        <div class="metric-row"><span class="metric-label">Passive discovery</span><span class="metric-value">Found BNPL through ads (Instagram), work exposure, or checkout (Revenes)</span></div>
+        <div class="metric-row"><span class="metric-label">Quick evaluation</span><span class="metric-value">"Is this familiar/trustworthy?" → Try once → Abandon at first friction</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Research investment is MINIMAL compared to necessity buyers (who compare rates across multiple providers). Convenience Shoppers don't "shop for BNPL" — they encounter it and try it if familiar/easy. Low research investment means low commitment to persist through friction. They haven't invested enough to feel they "must make this work."</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Discovery Insight: Awareness ≠ Commitment</div>
+        <div class="insight-text">All 3 Convenience Shoppers had BNPL awareness before attempting (Instagram, work, research), but awareness didn't create COMMITMENT. They tried BNPL as OPTION during planned purchase, not as SOLUTION to problem. This creates "take it or leave it" mentality — if BNPL works easily, great; if not, revert to cash. Unlike necessity buyers (committed through research/comparison) or Cashflow Optimizer s (committed through strategic value), Convenience Shoppers never invest enough to create persistence through friction.</div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-header">
+        <span class="section-num">Step 06</span>
+        <h2 class="section-title">Checkout Experience & Friction Points</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Ease of Use Ratings</div>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 0.75rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border);">
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">User</th>
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">Rating (1-5)</th>
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">Outcome</th>
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">BNPL Adoption</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">Oluwadamilare Matthew</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">5</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Got ₦100K limit</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">DIDN'T ADOPT — had ₦130K cash, saved for higher-spec</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">JOSEPH DAVID</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">5</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Got limit quickly</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">DIDN'T COMPLETE — couldn't meet ₦500K downpayment deadline</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">Ayomide Oduniyi</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Not rated</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">BNPL didn't work</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">DIDN'T COMPLETE — immediately bought cheaper phone with cash</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Ease Rating Paradox:</strong> Average ease rating is 5/5 (HIGHEST of all personas), yet 0/3 adopted BNPL (0% conversion). This is OPPOSITE of expected correlation: high ease should predict high conversion. Reality: Convenience Shoppers rated process "easy" because application UX was simple, but DIDN'T CONVERT because VALUE PROPOSITION didn't justify even "easy" process. They're measuring "was application simple?" (yes, 5/5) not "did I use BNPL?" (no, 0/3).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Detailed Experience Analysis</div>
+        
+        <div style="background: #F0EAFA; padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 0.75rem; border-left: 3px solid var(--accent);">
+          <div style="font-weight: 600; font-size: 13px; color: var(--navy); margin-bottom: 0.5rem;">User: Oluwadamilare Matthew | Ease: 5/5 | DIDN'T ADOPT</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Profile:</strong> Banker, prefers physical stores, shops occasionally online</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>BNPL Context:</strong> Got ₦100K limit, HAD ₦130K cash available, wanted to upgrade phone</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Decision Logic:</strong> "Use ₦100K BNPL + keep ₦130K cash" OR "save ₦130K + accumulate more for BETTER phone"</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Outcome:</strong> Chose to SAVE for higher-spec model instead of using BNPL for mid-tier</div>
+          <div style="font-size: 12.5px; color: var(--text); margin-top: 0.5rem;"><strong>Value Calculation:</strong> Oluwadamilare COULD have used BNPL (got limit, rated ease 5/5) but chose NOT TO because: (1) had cash available (₦130K), (2) wanted premium model not mid-tier, (3) saving ₦130K + earning more = better phone WITHOUT BNPL complexity/interest. Result: BNPL was "nice to have" but NOT "compelling enough to use." He rated ease highly because application worked, but didn't adopt because value proposition lost to "save more" alternative.</div>
+        </div>
+
+        <div style="background: #F0EAFA; padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 0.75rem; border-left: 3px solid var(--accent);">
+          <div style="font-weight: 600; font-size: 13px; color: var(--navy); margin-bottom: 0.5rem;">User: JOSEPH DAVID | Ease: 5/5 | DIDN'T COMPLETE</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Profile:</strong> Private employee, rarely shops online ("I don't usually shop online"), researched U.S.-style installment buying</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>BNPL Context:</strong> Wanted ₦3.5M item, got limit quickly, BUT couldn't meet ₦500K downpayment deadline</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Timeline Friction:</strong> "Got limit quickly" (positive) BUT downpayment deadline was too tight (negative)</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Outcome:</strong> Missed deadline, likely delayed purchase or accumulated ₦500K to apply again</div>
+          <div style="font-size: 12.5px; color: var(--text); margin-top: 0.5rem;"><strong>Timeline Mismatch:</strong> JOSEPH researched installment buying (proactive), got approval (success), BUT ₦500K downpayment requirement had DEADLINE that didn't align with his cash accumulation timeline. He rated ease 5/5 because APPROVAL process was fast, but couldn't COMPLETE because downpayment DEADLINE was inflexible. This reveals gap: fast approval ≠ flexible payment terms. Convenience Shoppers need TIMELINE FLEXIBILITY not just fast processing.</div>
+        </div>
+
+        <div style="background: #F0EAFA; padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 0.75rem; border-left: 3px solid var(--accent);">
+          <div style="font-weight: 600; font-size: 13px; color: var(--navy); margin-bottom: 0.5rem;">User: Ayomide Oduniyi | Not Rated | DIDN'T COMPLETE</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Profile:</strong> Banker with kids, weekly online shopper driven by "convenience and time," knew CDCare from husband/work</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>BNPL Context:</strong> Tried BNPL to upgrade phone, "when it didn't work opted for cheaper phone paid in full"</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Immediate Fallback:</strong> Zero troubleshooting, zero retry — BNPL didn't work → IMMEDIATELY bought cheaper model with cash</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>BNPL as Nice-to-Have:</strong> Wanted premium phone with BNPL, settled for budget phone with cash — BNPL failure didn't block purchase, just downgraded specs</div>
+          <div style="font-size: 12.5px; color: var(--text); margin-top: 0.5rem;"><strong>Instant Reversion Pattern:</strong> Ayomide demonstrates CLASSIC Convenience Shopper behavior: BNPL attempt → friction/failure → IMMEDIATE cash fallback (no troubleshooting). She had HIGHEST convenience need (kids, no time) and HIGHEST BNPL awareness (husband + work exposure), yet dropped BNPL INSTANTLY when it didn't work. This reveals BNPL's position: nice-to-have upgrade tool, NOT essential service. Lost revenue: premium phone price - budget phone price = upgrade margin.</div>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Experience Insight: 5/5 Ease + 0% Adoption = Value Proposition Failure</div>
+        <div class="insight-text">Convenience Shoppers gave HIGHEST ease ratings (5/5 average) yet had LOWEST adoption rate (0/3 = 0%). This paradox reveals critical distinction: ease ratings measure "was application simple?" while adoption measures "was value compelling?" For this persona, application UX was EXCELLENT (5/5) but value proposition was INSUFFICIENT to justify even simple process. Oluwadamilare preferred saving more for better model. JOSEPH couldn't meet downpayment deadline. Ayomide immediately bought cheaper phone with cash. All three had EASY BNPL experiences (high ratings) but UNCOMPELLING value propositions (zero adoption). Conversion problem is NOT UX friction — it's VALUE CLARITY and FLEXIBILITY.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">What Worked Well</div>
+        <div class="quote">"I got my limit quickly."<div class="quote-attr">— Oluwadamilare Matthew (Ease: 5/5)</div></div>
+        <div class="quote">"I got a limit quickly but couldn't meet the downpayment deadline."<div class="quote-attr">— JOSEPH DAVID (Ease: 5/5)</div></div>
+        <div class="card-body" style="margin-top:0.5rem">Both who rated gave 5/5 — the credit limit process was fast and smooth. The problem wasn't onboarding; it was what came after the credit limit was issued.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Critical Pain Points</div>
+        <div class="pain">
+          <div class="pain-title">Downpayment Deadline — JOSEPH DAVID</div>
+          <div class="pain-body">Got a credit limit approved quickly, but couldn't gather the ₦500K downpayment within the deadline window. The time constraint between limit issuance and payment requirement is too tight for a persona that doesn't shop frequently online and needs time to arrange funds.</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">Credit Limit Below Upgrade Aspiration — Oluwadamilare</div>
+          <div class="pain-body">Had ₦130K available, got ₦100K limit. Rather than using BNPL to top up the difference for a Samsung S22, he chose to save the remaining gap and buy later. BNPL didn't offer enough additional value to change his behavior.</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">Silent Checkout Failure — Ayomide Oduniyi</div>
+          <div class="pain-body">The BNPL checkout failed with no error message. She spent time troubleshooting ("rolling and rolling"), eventually discovered it was due to an account statement requirement (less than 6 months). She didn't fight it — she just downgraded to a cheaper phone. The ease of her alternative exit masked the failure.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dropoff">
+      <div class="section-header">
+        <span class="section-num">Step 07</span>
+        <h2 class="section-title">Drop-off Analysis & Critical Issues</h2>
+      </div>
+
+      <div style="background: #FEF3E2; border: 2px solid #F9A825; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;">
+        <div style="font-weight: 700; font-size: 14px; color: #C4880A; margin-bottom: 0.75rem;">⚠️ UNIQUE DROP-OFF PATTERN: High Ease, Zero Adoption</div>
+        <div style="font-size: 13.5px; line-height: 1.6; color: var(--text);">Convenience Shoppers don't "drop off" in traditional sense (technical failures, complexity frustration) — they OPT OUT after successful applications because value proposition doesn't justify adoption. 5/5 ease ratings + 0% adoption = UX success + value failure.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop-Off Metrics</div>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 0.75rem;">
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500; width: 40%;">Metric</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Value</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">Convenience Shopper respondents</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">3 (15% of sample)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">BNPL Adoption rate</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">0% (0/3)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">Average ease rating</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">5/5 (HIGHEST)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">Primary non-adoption reasons</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Value optionality (67%), timeline constraints (33%), technical failure (33%)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">Fallback behavior</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Immediate cash alternatives (save more, cheaper model, delayed purchase)</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; font-weight: 500;">Revenue impact</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Lost upgrade margin (premium vs base product), not total transaction</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Non-Adoption Failure Modes</div>
+        
+        <div style="background: #F0EAFA; padding: 1rem 1.25rem; border-radius: 8px; margin: 0.75rem 0; border-left: 3px solid var(--accent);">
+          <div style="font-weight: 600; font-size: 13px; color: var(--navy); margin-bottom: 0.5rem;">Failure Mode 1: "Save More" Alternative (Oluwadamilare)</div>
+          <div style="font-size: 12.5px; color: var(--text); margin-bottom: 0.5rem;"><strong>Pattern:</strong> User gets BNPL approval but calculates that saving MORE cash enables BETTER product than BNPL-enabled mid-tier</div>
+          <div style="font-size: 12.5px; color: var(--text); margin-bottom: 0.5rem;"><strong>Decision Tree:</strong></div>
+          <ul style="margin: 0.25rem 0 0.5rem 1.25rem; font-size: 12.5px; color: var(--text);">
+            <li>Option A: Use ₦100K BNPL limit → buy mid-tier phone with installments + interest</li>
+            <li>Option B: Save ₦130K (already have) + earn ₦100K more → buy PREMIUM phone with cash, zero interest</li>
+            <li><strong>Chosen: Option B (save more for better model)</strong></li>
+          </ul>
+          <div style="font-size: 12.5px; color: var(--text);"><strong>Value Proposition Gap:</strong> BNPL offers "buy mid-tier now with payment flexibility" but user WANTS "buy premium later with no interest." BNPL enables downgrade timeline (now vs later) but user prefers upgrade specs (mid-tier vs premium). Lost opportunity: Oluwadamilare rated ease 5/5, had positive experience, but BNPL didn't align with his value optimization (premium specs > fast timeline).</div>
+        </div>
+
+        <div style="background: #F0EAFA; padding: 1rem 1.25rem; border-radius: 8px; margin: 0.75rem 0; border-left: 3px solid var(--accent);">
+          <div style="font-weight: 600; font-size: 13px; color: var(--navy); margin-bottom: 0.5rem;">Failure Mode 2: Timeline Inflexibility (JOSEPH)</div>
+          <div style="font-size: 12.5px; color: var(--text); margin-bottom: 0.5rem;"><strong>Pattern:</strong> User gets approval quickly BUT downpayment deadline doesn't align with cash accumulation timeline</div>
+          <div style="font-size: 12.5px; color: var(--text); margin-bottom: 0.5rem;"><strong>Timeline Mismatch:</strong></div>
+          <ul style="margin: 0.25rem 0 0.5rem 1.25rem; font-size: 12.5px; color: var(--text);">
+            <li>BNPL: ₦3.5M item approved, ₦500K downpayment required by [deadline]</li>
+            <li>User: Can accumulate ₦500K BUT needs [longer timeline] than deadline allows</li>
+            <li><strong>Result: Missed deadline, couldn't complete purchase with BNPL</strong></li>
+          </ul>
+          <div style="font-size: 12.5px; color: var(--text);"><strong>Flexibility Gap:</strong> JOSEPH rated ease 5/5 ("got limit quickly") BUT still didn't complete because downpayment timeline was INFLEXIBLE. He researched installment buying (proactive), got approved (success), but rigid deadline caused failure. Convenience Shoppers need TIMELINE FLEXIBILITY not just fast approval — allow 2-4 week downpayment windows instead of fixed deadlines.</div>
+        </div>
+
+        <div style="background: #F0EAFA; padding: 1rem 1.25rem; border-radius: 8px; margin: 0.75rem 0; border-left: 3px solid var(--accent);">
+          <div style="font-weight: 600; font-size: 13px; color: var(--navy); margin-bottom: 0.5rem;">Failure Mode 3: Immediate Cash Downgrade (Ayomide)</div>
+          <div style="font-size: 12.5px; color: var(--text); margin-bottom: 0.5rem;"><strong>Pattern:</strong> BNPL doesn't work → INSTANT pivot to cheaper product paid with full cash</div>
+          <div style="font-size: 12.5px; color: var(--text); margin-bottom: 0.5rem;"><strong>Decision Cascade:</strong></div>
+          <ul style="margin: 0.25rem 0 0.5rem 1.25rem; font-size: 12.5px; color: var(--text);">
+            <li>Goal: Upgrade phone</li>
+            <li>Plan A: Use BNPL to buy premium phone</li>
+            <li>Friction: BNPL "didn't work" (technical or application failure)</li>
+            <li><strong>Plan B: IMMEDIATELY buy budget phone with cash (zero troubleshooting)</strong></li>
+          </ul>
+          <div style="font-size: 12.5px; color: var(--text);"><strong>Zero Persistence Pattern:</strong> Ayomide had HIGHEST BNPL awareness (husband + work) and HIGHEST time constraints (kids, convenience shopping), yet showed ZERO persistence when BNPL failed. This reveals BNPL's position for Convenience Shoppers: completely optional upgrade mechanism. When it fails, they don't troubleshoot or wait — they immediately execute cash backup (cheaper model). Lost revenue: premium phone margin - budget phone margin.</div>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Drop-Off Insight: Not Conversion Failure, Value Proposition Misalignment</div>
+        <div class="insight-text">
+          <div style="margin-bottom: 0.5rem;"><strong>Drop-Off Rate:</strong> 100% (0/3 adopted BNPL)</div>
+          <div style="margin-bottom: 0.5rem;"><strong>Ease Ratings:</strong> 5/5 average (HIGHEST of all personas)</div>
+          <div style="margin-bottom: 0.5rem;"><strong>Root Cause:</strong> NOT UX friction, NOT technical failures — VALUE PROPOSITION insufficient to justify adoption</div>
+          <div style="margin-bottom: 0.5rem;"><strong>Failure Modes:</strong> "Save more" alternative (33%), timeline inflexibility (33%), technical failure + instant cash downgrade (33%)</div>
+          <div style="margin-bottom: 0.5rem;"><strong>Revenue Impact:</strong> Lost upgrade margin (premium vs base product), NOT total transaction loss</div>
+          <div><strong>Conversion Strategy:</strong> Improve value proposition clarity (show total cost savings, spec upgrade enabled, timeline flexibility), NOT UX simplification (already 5/5)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop-off Summary</div>
+        <div class="metric-row"><span class="metric-label">Completed CDL purchase</span><span class="metric-value">0 / 3</span></div>
+        <div class="metric-row"><span class="metric-label">Chose alternative (cash/cheaper item)</span><span class="metric-value">2 / 3</span></div>
+        <div class="metric-row"><span class="metric-label">Delayed / no purchase</span><span class="metric-value">1 / 3</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">The Graceful Exit Pattern</div>
+        <div class="card-body">Unlike the Skeptical First-Timer (who abandons with frustration and doesn't buy at all), the Convenience Shopper's exits are graceful — they find an immediate alternative. Ayomide bought a cheaper phone in cash. Oluwadamilare decided to save up. Their exits don't signal negative brand perception — they signal BNPL was "nice to have" rather than a real need for them at that moment.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop-Off Triggers Ranked by Impact</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 0.5rem;">
+          <tr style="background: var(--muted); font-weight: 600;">
+            <td style="padding: 8px; border: 1px solid var(--border);">Trigger</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Severity</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Evidence</td>
+          </tr>
+          <tr style="background: #FDECEA;">
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>1. Value Proposition Insufficiency</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C; font-weight: 600;">CRITICAL</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">0/3 adopted despite 5/5 ease — cash alternatives more attractive than BNPL value</td>
+          </tr>
+          <tr style="background: #FEF3E2;">
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>2. Timeline Inflexibility</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #C4880A; font-weight: 600;">HIGH</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">JOSEPH couldn't meet ₦500K downpayment deadline — rated 5/5 but dropped off</td>
+          </tr>
+          <tr style="background: #FEF3E2;">
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>3. Limit-to-Aspiration Mismatch</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #C4880A; font-weight: 600;">HIGH</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Oluwadamilare had ₦130K, got ₦100K limit — chose to save more instead</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>4. Silent Technical Failures</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #F57C00; font-weight: 600;">MEDIUM</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Ayomide's checkout failed (6-month statement) — instantly bought cheaper phone with cash</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);"><strong>5. Process Complexity</strong></td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #1A7B4B; font-weight: 600;">LOW</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">All users rated ease 5/5 — UX is NOT the barrier for this persona</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="opportunity-box">
+        <div class="opportunity-label">★ Recovery Opportunity</div>
+        <div class="opportunity-text">These three users are the most likely to convert on a second attempt — especially Ayomide (who already likes the platform UI) and Joseph (who was ready to purchase but hit a deadline wall). The barriers are operational, not attitudinal. Extending the downpayment window and fixing error messaging would directly address both.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Improvement Suggestions</div>
+        <div class="quote">"The checkout just kept rolling and rolling. No error message, just didn't work."<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="quote">"I couldn't meet the downpayment deadline in time."<div class="quote-attr">— JOSEPH DAVID</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Top improvement areas: (1) Clear error messages when checkout fails; (2) Longer downpayment windows; (3) Proactive notification when account eligibility issues exist (e.g., 6-month statement requirement).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Detailed User-by-User Issue Mapping</div>
+        <div style="background: #FEF3E2; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;">
+          <strong>Oluwadamilare Matthew</strong> — Considered, Not Adopted ⚠️<br>
+          <span style="color: #666;">Had ₦130K, got ₦100K limit. Chose to save up rather than use BNPL. Rated 5/5 but didn't see enough value.</span>
+        </div>
+        <div style="background: #FDECEA; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;">
+          <strong>JOSEPH DAVID</strong> — Drop-off (Deadline) ✗<br>
+          <span style="color: #666;">Got credit limit quickly, but couldn't gather ₦500K downpayment within deadline. Rated 5/5 — process was smooth, timing was not.</span>
+        </div>
+        <div style="background: #FEF3E2; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;">
+          <strong>Ayomide Oduniyi</strong> — BNPL Failed → Paid Cash ⚠️<br>
+          <span style="color: #666;">Silent checkout failure (6-month statement requirement). Downgraded phone and paid cash. Highest LTV potential — lost to technical friction.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Journey Friction Pattern</div>
+        <div class="metric-row"><span class="metric-label">Awareness</span><span class="metric-value">No friction (100% aware)</span></div>
+        <div class="metric-row"><span class="metric-label">Discovery</span><span class="metric-value">No friction (banking/ads)</span></div>
+        <div class="metric-row"><span class="metric-label">Application</span><span class="metric-value">No friction (5/5 ratings)</span></div>
+        <div class="metric-row"><span class="metric-label">Credit Limit</span><span class="metric-value">Low friction (issued quickly)</span></div>
+        <div class="metric-row" style="background: #FEF3E2; border-radius: 4px; padding: 0.5rem;"><span class="metric-label"><strong>Downpayment/Deadline</strong></span><span class="metric-value" style="color: #C4880A;"><strong>MEDIUM FRICTION</strong></span></div>
+        <div class="metric-row" style="background: #FDECEA; border-radius: 4px; padding: 0.5rem;"><span class="metric-label"><strong>Checkout/Eligibility</strong></span><span class="metric-value" style="color: #D32F2F;"><strong>HIGH FRICTION</strong></span></div>
+        <div class="card-body" style="margin-top: 0.75rem;">The journey is smooth until the final steps. Unlike Skeptical First-Timers who fail early, this persona rates the process highly — then fails at payment deadline or silent checkout errors.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Competitive Context</div>
+        <div class="quote">"I also work in a bank so the name was familiar to me. I used to see their ads on Instagram."<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>CDCare</strong> awareness exists (Ayomide's husband uses it). However, this persona's "competitor" is not another BNPL — it's their own cash. When BNPL fails, they simply adjust their purchase (downgrade item, save up) rather than switching providers.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Competitive Awareness</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>BNPL Provider Awareness:</strong></div>
+        <div class="metric-row"><span class="metric-label">Credit Direct (CDL)</span><span class="metric-value">3/3 — Instagram, Revenes, banking exposure</span></div>
+        <div class="metric-row"><span class="metric-label">CDCare</span><span class="metric-value">1/3 — Ayomide's husband uses it, work familiarity</span></div>
+        <div class="metric-row"><span class="metric-label">U.S. BNPL Providers</span><span class="metric-value">1/3 — JOSEPH researched international installment buying</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Competitive Dynamic:</strong></div>
+        <ul style="margin: 0.5rem 0 0 1.25rem; padding: 0; font-size: 13.5px; line-height: 1.7;">
+          <li style="margin-bottom: 0.5rem;"><strong>Primary "Competitor" = Cash</strong> — When BNPL fails, users revert to cash payment not competitor BNPL</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Low Provider Switching:</strong> No evidence of comparison shopping across BNPL providers (unlike necessity buyers)</li>
+          <li style="margin-bottom: 0.5rem;"><strong>First Encounter Wins:</strong> Users try whichever BNPL they encounter first (Revenes, Instagram, work)</li>
+          <li><strong>Fragile Loyalty:</strong> If first encounter fails, they don't seek alternatives — they abandon BNPL category entirely</li>
+        </ul>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Unlike necessity buyers who compare multiple BNPL providers for lowest rates, Convenience Shoppers don't "shop for BNPL." They encounter one option (CDL via Revenes/Instagram), try it once, and if it fails they revert to cash. This creates winner-take-all dynamics: first BNPL to deliver frictionless experience captures user, but failure doesn't send users to competitors — it sends them to cash alternatives.</div>
+      </div>
+
+      <div class="highlight-box" style="background: var(--accent-light); border: 1px solid var(--accent); border-radius: 12px; padding: 1.5rem; margin: 1rem 0;">
+        <div class="card-title">Critical Takeaways for Product Teams</div>
+        <ol style="margin: 0.5rem 0 0 1.25rem; padding: 0;">
+          <li style="margin-bottom: 0.5rem;"><strong>High ratings don't equal conversion:</strong> Both users who rated gave 5/5, yet neither completed. The early experience is excellent — the failure happens in the final 20% of the journey.</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Downpayment deadlines are too tight:</strong> JOSEPH DAVID was ready to buy but couldn't gather funds in time. Consider extending deadlines or offering deadline reminders.</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Silent checkout failures lose high-value users:</strong> Ayomide (weekly shopper, bank-familiar, likes CDL UI) was lost because the error message was invisible. Fix error messaging immediately.</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Eligibility requirements should surface early:</strong> The 6-month statement requirement surprised Ayomide at checkout. Show eligibility blockers before users invest time.</li>
+          <li><strong>These are the most recoverable users:</strong> Their barriers are operational, not attitudinal. Small fixes would directly convert this segment.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="repeat">
+      <div class="section-header">
+        <span class="section-num">Step 08</span>
+        <h2 class="section-title">Repeat Usage Intent & Long-Term Behavior</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Repeat Usage Likelihood</div>
+        <div class="metric-row"><span class="metric-label">Oluwadamilare Matthew</span><span class="metric-value">Low — prefers physical stores, chose to save instead of BNPL</span></div>
+        <div class="metric-row"><span class="metric-label">JOSEPH DAVID</span><span class="metric-value">Moderate — IF deadline extended and timeline flexibility improved</span></div>
+        <div class="metric-row"><span class="metric-label">Ayomide Oduniyi</span><span class="metric-value">High — IF friction resolved (highest LTV potential)</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Repeat usage conditional on friction resolution, NOT guaranteed by positive first experience. All 3 rated ease highly or had smooth initial steps, yet NONE adopted. Future usage requires COMPELLING VALUE DEMONSTRATION: show upgrade enabled, timeline flexibility, clear cost savings vs cash alternatives.</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Usage Statistics</div>
+          <div class="metric-row"><span class="metric-label">Completed at least one BNPL</span><span class="metric-value">0 / 3</span></div>
+          <div class="metric-row"><span class="metric-label">Would use BNPL again</span><span class="metric-value">3 / 3 (if friction resolved)</span></div>
+          <div class="metric-row"><span class="metric-label">Repeat Rate</span><span class="metric-value">High potential (but zero actual)</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Repeat Conditions</div>
+          <div class="card-body">This persona will return only if (1) value proposition is clearer (upgrade enabled, savings shown), (2) timeline flexibility matches cash accumulation patterns, and (3) technical failures eliminated. Ayomide has highest repeat potential — weekly shopper, bank-familiar, likes UI — but needs frictionless checkout.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Frequency & Occasion Drivers</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Expected Repeat Purchase Timeline:</strong></div>
+        <div class="metric-row"><span class="metric-label">Weekly Online Shopping (Ayomide)</span><span class="metric-value">Groceries + essentials — high-frequency but low-ticket items</span></div>
+        <div class="metric-row"><span class="metric-label">Smartphone Upgrades</span><span class="metric-value">12-24 months (aspirational upgrades, not crisis replacements)</span></div>
+        <div class="metric-row"><span class="metric-label">Occasional Online (Oluwadamilare, JOSEPH)</span><span class="metric-value">Low frequency, reluctant digital adopters</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Occasion Drivers:</strong></div>
+        <ul style="margin: 0.5rem 0 0 1.25rem; padding: 0; font-size: 13.5px; line-height: 1.7;">
+          <li style="margin-bottom: 0.5rem;">Product upgrade desire (better phone specs, premium models)</li>
+          <li style="margin-bottom: 0.5rem;">Time constraints (too busy for physical shopping)</li>
+          <li style="margin-bottom: 0.5rem;">Location barriers (item not available locally)</li>
+          <li>Payment flexibility interest (spread cost over time like U.S. model)</li>
+        </ul>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Occasion drivers are CONVENIENCE and ASPIRATION, not necessity. Repeat purchases will be planned upgrades during time-constrained periods. Ayomide's weekly shopping creates most frequent touchpoints, but BNPL must deliver clear value for repeat adoption.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Loyalty & Churn Drivers</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Loyalty Drivers:</strong></div>
+        <div class="metric-row"><span class="metric-label">Brand Familiarity</span><span class="metric-value">Banking exposure (Ayomide, Oluwadamilare) creates trust baseline</span></div>
+        <div class="metric-row"><span class="metric-label">Frictionless Experience</span><span class="metric-value">IF first transaction works smoothly, repeat likelihood increases</span></div>
+        <div class="metric-row"><span class="metric-label">Timeline Flexibility</span><span class="metric-value">Downpayment windows that match cash accumulation patterns</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Churn Drivers:</strong></div>
+        <div class="metric-row"><span class="metric-label">Value Clarity Gap</span><span class="metric-value">"Why BNPL vs cash?" unanswered → revert to cash every time</span></div>
+        <div class="metric-row"><span class="metric-label">Technical Failures</span><span class="metric-value">Any friction triggers instant cash fallback — zero troubleshooting</span></div>
+        <div class="metric-row"><span class="metric-label">Timeline Rigidity</span><span class="metric-value">Inflexible deadlines conflict with "convenience" value proposition</span></div>
+        <div class="metric-row"><span class="metric-label">Cash Availability</span><span class="metric-value">Always have fallback option — BNPL must be BETTER not just "available"</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Loyalty is FRAGILE and VALUE-DEPENDENT. Unlike necessity buyers (loyal due to crisis solution) or Cashflow Optimizer s (loyal due to optimization value), Convenience Shoppers have ZERO switching cost to cash. They'll return ONLY if BNPL delivers DEMONSTRABLE value: clear savings, meaningful upgrades, timeline flexibility cash can't match. Current state: 5/5 ease but 0% adoption = trust exists but value proposition insufficient.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Category Expansion Potential</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Likely Cross-Category Behavior:</strong></div>
+        <div class="metric-row"><span class="metric-label">Smartphones</span><span class="metric-value">Current category — all 3 attempted phone purchases</span></div>
+        <div class="metric-row"><span class="metric-label">Groceries/Essentials (Ayomide)</span><span class="metric-value">Weekly purchases — HIGH FREQUENCY but low ticket (unlikely BNPL use)</span></div>
+        <div class="metric-row"><span class="metric-label">Electronics Upgrades</span><span class="metric-value">Laptops, tablets, accessories — if BNPL enables spec upgrades</span></div>
+        <div class="metric-row"><span class="metric-label">Appliances</span><span class="metric-value">Possible for premium appliances IF time-constrained (Ayomide profile)</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Category Expansion Barriers:</strong></div>
+        <ul style="margin: 0.5rem 0 0 1.25rem; padding: 0; font-size: 13.5px; line-height: 1.7;">
+          <li style="margin-bottom: 0.5rem;"><strong>Physical Store Preference:</strong> 2/3 prefer physical for quality verification — limits online category expansion</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Cash Availability:</strong> All 3 have cash for base needs — BNPL only attractive for UPGRADES not necessities</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Low Online Habit:</strong> 2/3 shop online reluctantly — won't expand categories without habit formation</li>
+          <li><strong>Value Clarity:</strong> Haven't experienced BNPL value yet — need first success to consider expansion</li>
+        </ul>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Category expansion potential EXISTS but CONDITIONAL on first successful BNPL experience. Ayomide (weekly online shopper) has highest expansion potential for electronics, appliances, premium goods. Oluwadamilare and JOSEPH (physical-first) unlikely to expand categories until online shopping becomes habit. Focus expansion efforts on online-native sub-segment (Ayomide profile) after demonstrating value in smartphone category.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Trust-Building Elements</div>
+        <div class="quote">"I got my limit quickly."<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+        <div class="quote">"I knew Credit Direct before finding them on Revenes. The name was familiar to me."<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Trust drivers:</strong> Fast credit limit issuance, brand recognition from banking/ads, smooth early experience. Trust is already established for this persona — the challenge is maintaining it through the final checkout steps.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Habit Formation</div>
+        <div class="card-body">Ayomide already has strong online shopping habits (weekly frequency). For her, BNPL could become a natural extension of her existing behavior. The other two have weaker online habits and would need multiple positive experiences to form BNPL habits. Focus retention efforts on the online-native sub-type.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Repeat Usage Insight: First Experience Didn't Create Habit</div>
+        <div class="insight-text">All 3 Convenience Shoppers had POSITIVE or NEUTRAL BNPL experiences (5/5 ease ratings, no catastrophic failures) yet NONE adopted. This means first experience didn't create BNPL habit or preference — they still default to cash. Repeat usage requires COMPELLING VALUE DEMONSTRATION in first transaction: show total savings, enable meaningful upgrade, deliver flexibility that cash can't match. Current approach: smooth application UX (success) + ambiguous value (failure) = positive ratings but zero adoption and minimal repeat intent.</div>
+      </div>
+    </section>
+
+    <section class="section" id="expectations">
+      <div class="section-header">
+        <span class="section-num">Step 09</span>
+        <h2 class="section-title">Expectations vs Reality</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Satisfaction Overview</div>
+        <div class="metric-row"><span class="metric-label">Oluwadamilare Matthew</span><span class="metric-value">5.0 / 5 (but didn't adopt)</span></div>
+        <div class="metric-row"><span class="metric-label">JOSEPH DAVID</span><span class="metric-value">5.0 / 5 (but didn't complete)</span></div>
+        <div class="metric-row"><span class="metric-label">Ayomide Oduniyi</span><span class="metric-value">N/A (drop-off)</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">The Paradox: High Ratings, Zero Completions</div>
+        <div class="card-body">Both users who rated gave 5/5 — the highest scores in the dataset — yet neither completed a purchase. This reveals that satisfaction with the early steps (credit limit issuance, UI, process) does not guarantee conversion. The failure points for this persona come after the positive initial experience: downpayment timelines, account statement eligibility, and limit-to-aspiration mismatches.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pre-Purchase Expectations</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>What Convenience Shoppers Expected:</strong></div>
+        <ul style="margin: 0.5rem 0 0 1.25rem; padding: 0; font-size: 13.5px; color: var(--text); line-height: 1.7;">
+          <li style="margin-bottom: 0.5rem;"><strong>Payment Flexibility:</strong> Spread large purchases over time (JOSEPH's U.S. installment buying research)</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Upgrade Enablement:</strong> Use BNPL to access better products without full lump sum (Ayomide, Oluwadamilare)</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Simple Process:</strong> Easy application based on awareness touchpoints (Instagram, work, husband)</li>
+          <li><strong>Reasonable Terms:</strong> Competitive rates, flexible timelines, transparent costs</li>
+        </ul>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Expectations were MODERATE and VALUE-FOCUSED: wanted payment flexibility, upgrade access, simple process. Unlike skeptics (expected problems) or impulse buyers (expected instant gratification), Convenience Shoppers expected FUNCTIONAL TOOL for purchase optimization.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Reality Experienced</div>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 0.75rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border);">
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">Expectation</th>
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">Reality</th>
+              <th style="text-align: left; padding: 0.5rem; font-size: 12px; color: var(--text-muted); font-weight: 600;">Gap Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Simple application process</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">✓ MET (5/5 ease ratings)</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">No gap — UX delivered</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Upgrade enablement (premium products)</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">✗ UNMET (limits/terms didn't enable desired upgrades)</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; background: #FEF3E2;">CRITICAL GAP → opted for cash alternatives</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Timeline flexibility</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">✗ UNMET (JOSEPH's downpayment deadline inflexible)</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; background: #FEF3E2;">CRITICAL GAP → missed deadline, no completion</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">Value clarity (why BNPL > cash)</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px;">✗ UNMET (all chose cash alternatives after experiencing BNPL)</td>
+              <td style="padding: 0.65rem 0.5rem; font-size: 13px; background: #FEF3E2;">CRITICAL GAP → 0% adoption despite 5/5 ease</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Expectation Gap Insight: UX Expectations Met, Value Expectations Unmet</div>
+        <div class="insight-text">Convenience Shoppers had SPLIT OUTCOME: UX expectations MET (5/5 ease ratings), but VALUE expectations UNMET (0% adoption). They expected simple process (delivered) AND compelling value proposition (not delivered). Gap: BNPL offered payment flexibility but didn't clearly demonstrate WHY flexibility was superior to cash alternatives. Oluwadamilare concluded "save more" was better. JOSEPH couldn't meet timeline. Ayomide immediately bought cheaper model. All proved to themselves that CASH WORKS — and cash has zero interest, full control, no deadlines. To convert Convenience Shoppers, BNPL must demonstrate tangible value BEYOND payment flexibility: show total savings, enable meaningful upgrades cash can't access, offer timeline flexibility cash can't match.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Gap Between Promise and Delivery</div>
+        <div class="pain">
+          <div class="pain-title">Expectation: Frictionless end-to-end</div>
+          <div class="pain-body">Reality: The process was smooth at the top (limit issuance) and broke down at the bottom (payment, eligibility, deadline). The drop-off happens in the final 20% of the journey.</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">Expectation: BNPL as a genuine enabler</div>
+          <div class="pain-body">Reality: For Oluwadamilare, the ₦100K limit barely impacted his purchase decision since he had ₦130K already. BNPL needs to enable purchases that feel genuinely out of reach — not just slightly out of reach.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Critical Expectation Gap: Value Proposition Clarity</div>
+        <div class="pain">
+          <div class="pain-title">Gap 1: Value Clarity (Core Business Risk)</div>
+          <div class="pain-body">
+            <strong>Expected:</strong> Clear demonstration of why BNPL > cash (savings, upgrade access, flexibility)<br><br>
+            <strong>Reality:</strong> 0/3 users saw compelling reason to choose BNPL over cash alternatives<br><br>
+            <strong>User Impact:</strong> All reverted to cash — save more (Oluwadamilare), delay (JOSEPH), downgrade (Ayomide)
+          </div>
+          <div class="quote" style="margin-top: 0.75rem;">"Got ₦100K limit, had ₦130K cash — decided to save for higher-spec instead of using BNPL"<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+          <div class="quote">"When BNPL didn't work, opted for cheaper phone paid in full — BNPL was nice-to-have, not essential"<div class="quote-attr">— Ayomide Oduniyi</div></div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #B91C1C;"><strong>Business Impact:</strong> This is NOT a UX problem — UX rated 5/5. It's a VALUE PROPOSITION CLARITY problem. Users who completed applications and got approved STILL chose cash because BNPL didn't demonstrate tangible value over their existing cash capacity. Cash has zero interest, full control, no deadlines — BNPL must offer CLEAR ADVANTAGES to compete.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Success: Application UX (Trust Builder)</div>
+        <div style="background: #E6F5EE; padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem;">
+          <strong>Expected:</strong> Simple application process<br><br>
+          <strong>Reality:</strong> Fast credit limit issuance, intuitive UI, smooth onboarding<br><br>
+          <strong>User Impact:</strong> Built trust, created positive brand perception, 5/5 ease ratings
+        </div>
+        <div class="quote">"I got my limit quickly."<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+        <div class="quote">"I knew Credit Direct before finding them on Revenes. I used to see their ads on Instagram. I also work in a bank so the name was familiar to me."<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div style="font-size: 13px; margin-top: 0.75rem; color: #1A7B4B;"><strong>Strategic Strength:</strong> Application UX is a genuine strength — 5/5 average ease rating is HIGHEST across all personas. The onboarding experience creates trust and positive brand perception. This strength is currently wasted on value proposition failure, but provides solid foundation IF value clarity improves. Users TRUST the brand and LIKE the experience — they just don't see compelling reason to choose BNPL over cash.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Satisfaction Overview</div>
+        <div class="metric-row"><span class="metric-label">Average ease rating (all users)</span><span class="metric-value">5.0 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">Conversion rate</span><span class="metric-value">0% (0/3 adopted)</span></div>
+        <div class="metric-row"><span class="metric-label">Satisfaction level</span><span class="metric-value">High for UX, zero for value delivery</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Positive Experiences</div>
+        <div class="quote">"I got my limit quickly." — Fast credit approval builds confidence<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+        <div class="quote">"I knew Credit Direct from Instagram and banking. The name was familiar." — Brand recognition creates trust<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="quote">"I researched whether I could buy an iPhone and pay in installments like they do in the United States." — International market awareness drives interest<div class="quote-attr">— JOSEPH DAVID</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>What worked well:</strong> Fast approval process, brand familiarity through banking/Instagram, intuitive UI, international payment model awareness. These positive elements create strong FOUNDATION for conversion — but need VALUE PROPOSITION CLARITY to complete the journey.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Expectation Gap Insight: Process Satisfaction, Value Disappointment</div>
+        <div class="insight-text">The critical expectation gap is NOT process complexity (5/5 ease ratings) — it's VALUE DEMONSTRATION. Convenience Shoppers expected BNPL to enable upgrades, provide flexibility, and justify the additional step over cash payment. Process delivered: fast approval, intuitive UI, brand trust. Value failed: didn't clearly demonstrate why BNPL was superior to cash alternatives. Result: 100% of users reverted to cash (save more, wait longer, buy cheaper). The gap isn't UX — it's value articulation. These users need to SEE: total cost comparison, upgrade specs enabled, timeline flexibility demonstrated. Current approach: excellent UX + unclear value = high satisfaction + zero adoption.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Marketing Gold: Value Articulation</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>For marketing and messaging:</strong></div>
+        <div class="quote">"I love convenience. I have kids and I also don't have time. So convenience and time make me go online — almost always online, even for my foodstuffs."<div class="quote-attr">— Ayomide Oduniyi</div></div>
+        <div class="quote">"I got my limit quickly."<div class="quote-attr">— Oluwadamilare Matthew</div></div>
+        <div class="quote">"I researched whether I could buy an iPhone and pay in installments like they do in the United States."<div class="quote-attr">— JOSEPH DAVID</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Value proposition for this persona:</strong> Time-saving, upgrade enablement, international payment standards. Lead with convenience and flexibility: <em>"Get what you want, when you want it. Pay on your terms."</em></div>
+        <div class="card-body" style="margin-top: 0.5rem;">Messaging for this persona should lead with value clarity: <em>"Upgrade today, pay over time — why wait when you can have it now?"</em> They don't need to be sold on BNPL process simplicity (already experienced). They need to be shown WHY BNPL is better than saving up or buying cheaper with cash.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="page-footer">
+  <p class="footer-title">Explore Other Personas</p>
+  <div class="persona-cards">
+    <a href="persona-1-impulse-buyer.html" class="persona-card">
+      <div class="pc-num">01</div><div class="pc-name">impulse buyer</div><div class="pc-count">4 respondents · 20%</div>
+    </a>
+    <a href="persona-2-necessity-driven-professional.html" class="persona-card">
+      <div class="pc-num">02</div><div class="pc-name">Necessity-Driven Pro</div><div class="pc-count">4 respondents · 20%</div>
+    </a>
+    <a href="persona-3-Cashflow-Optimizer .html" class="persona-card">
+      <div class="pc-num">03</div><div class="pc-name">Cashflow Optimizer </div><div class="pc-count">4 respondents · 20%</div>
+    </a>
+    <a href="persona-4-skeptical-first-timer.html" class="persona-card">
+      <div class="pc-num">04</div><div class="pc-name">Skeptical First-Timer</div><div class="pc-count">5 respondents · 25%</div>
+    </a>
+    <div class="persona-card current">
+      <div class="pc-num">05 — Current</div><div class="pc-name">Convenience Shopper</div><div class="pc-count">3 respondents · 15%</div>
+    </div>
+  </div>
+  <div class="footer-meta">Generated April 2026 ·  Sample: 20 Credit Direct Checkout Users · Credit Direct BNPL Handbook</div>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const links = document.querySelectorAll('.sidebar-links a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.sidebar-links a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

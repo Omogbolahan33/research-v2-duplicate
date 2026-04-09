@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persona 03 — The Cashflow Optimizer · Credit Direct BNPL Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1E3C;
+    --cream: #F6F4FB;
+    --muted: #EAE6F5;
+    --accent: #6B35A8;
+    --accent-light: #F0EAFA;
+    --accent-mid: #9B65D8;
+    --text: #1A1A2E;
+    --text-muted: #6B7080;
+    --border: #DDD8EE;
+    --white: #FFFFFF;
+    --success: #1A7B4B;
+    --warning: #C4880A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+
+  .topnav { position: sticky; top: 0; z-index: 100; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 56px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .topnav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 28px; height: 28px; background: var(--accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: white; }
+  .logo-text { font-size: 13px; font-weight: 600; color: #fff; }
+  .logo-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: -2px; }
+  .topnav-links { display: flex; align-items: center; gap: 4px; }
+  .topnav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 12.5px; padding: 6px 12px; border-radius: 6px; transition: all 0.2s; font-weight: 500; }
+  .topnav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+  .topnav-links a.active { color: white; background: var(--accent); }
+
+  .hero { background: var(--navy); padding: 3rem 2rem 0; position: relative; overflow: hidden; }
+  .hero::before { content: '03'; position: absolute; right: -20px; top: -30px; font-family: 'Playfair Display', serif; font-size: 220px; font-weight: 700; color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none; }
+  .hero-breadcrumb { font-size: 11.5px; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; }
+  .hero-breadcrumb span { color: var(--accent-mid); }
+  .hero-label { display: inline-flex; align-items: center; gap: 8px; background: rgba(107,53,168,0.15); border: 1px solid rgba(107,53,168,0.3); color: var(--accent-mid); font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: white; font-weight: 700; line-height: 1.15; margin-bottom: 0.75rem; }
+  .hero-desc { color: rgba(255,255,255,0.6); font-size: 15px; max-width: 580px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .stats-bar { display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 0 -2rem; }
+  .stat { flex: 1; padding: 1.25rem 2rem; border-right: 1px solid rgba(255,255,255,0.08); }
+  .stat:last-child { border-right: none; }
+  .stat-value { font-family: 'DM Mono', monospace; font-size: 1.6rem; color: white; font-weight: 500; line-height: 1; }
+  .stat-value span { font-size: 0.9rem; color: var(--accent-mid); }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; letter-spacing: 0.3px; text-transform: uppercase; }
+
+  .layout { display: grid; grid-template-columns: 220px 1fr; gap: 0; max-width: 1200px; margin: 0 auto; }
+  .sidebar { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; background: var(--white); border-right: 1px solid var(--border); padding: 2rem 0; }
+  .sidebar-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); padding: 0 1.5rem; margin-bottom: 0.75rem; font-weight: 600; }
+  .sidebar-links { list-style: none; }
+  .sidebar-links li a { display: block; padding: 8px 1.5rem; font-size: 12.5px; color: var(--text-muted); text-decoration: none; border-left: 2px solid transparent; transition: all 0.2s; font-weight: 500; }
+  .sidebar-links li a:hover, .sidebar-links li a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-light); }
+
+  .content { padding: 3rem; background: var(--cream); }
+  .section { margin-bottom: 3rem; scroll-margin-top: 80px; }
+  .section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 500; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); font-weight: 600; }
+
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .card-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .card-body { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+  .quote { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin: 0.75rem 0; font-style: italic; font-size: 13.5px; color: var(--navy); line-height: 1.65; }
+  .quote-attr { font-style: normal; font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .tag { display: inline-block; background: var(--muted); color: var(--text); font-size: 11.5px; padding: 3px 10px; border-radius: 20px; margin: 2px; font-weight: 500; }
+  .tag.accent { background: var(--accent-light); color: var(--accent); }
+
+  .insight { background: var(--navy); color: white; border-radius: 12px; padding: 1.5rem; margin: 1rem 0; }
+  .insight-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-mid); margin-bottom: 0.5rem; }
+  .insight-text { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.85); }
+
+  .person-row { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--white); margin-bottom: 0.75rem; }
+  .person-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+  .person-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+  .person-role { font-size: 12px; color: var(--text-muted); }
+  .person-badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+  .badge-success { background: #E6F5EE; color: var(--success); }
+  .badge-warn { background: #FEF3E2; color: var(--warning); }
+  .badge-fail { background: #FDECEA; color: #B91C1C; }
+
+  .pain { background: #FDECEA; border: 1px solid #FCCACA; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+  .pain-title { font-size: 12px; font-weight: 700; color: #B91C1C; margin-bottom: 4px; }
+  .pain-body { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+
+  .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-label { color: var(--text-muted); font-weight: 500; }
+  .metric-value { font-weight: 600; color: var(--navy); font-family: 'DM Mono', monospace; font-size: 13px; }
+
+  .highlight-box { background: var(--accent-light); border: 1px solid var(--accent); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+  .highlight-title { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .highlight-body { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+
+  .page-footer { background: var(--navy); padding: 3rem; }
+  .footer-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: white; margin-bottom: 1.5rem; }
+  .persona-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .persona-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 1.25rem; text-decoration: none; display: block; transition: all 0.2s; }
+  .persona-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+  .persona-card.current { border-color: var(--accent); background: rgba(107,53,168,0.1); }
+  .pc-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-mid); margin-bottom: 4px; }
+  .pc-name { font-size: 13px; font-weight: 600; color: white; margin-bottom: 4px; }
+  .pc-count { font-size: 11.5px; color: rgba(255,255,255,0.4); }
+  .footer-meta { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 11.5px; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .card-grid { grid-template-columns: 1fr; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat { flex: 1 1 50%; }
+    .content { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="index.html" class="topnav-logo">
+    <div class="logo-mark">CD</div>
+    <div>
+      <div class="logo-text">Credit Direct</div>
+      <div class="logo-sub">BNPL Handbook</div>
+    </div>
+  </a>
+  <div class="topnav-links">
+    <a href="index.html">Home</a>
+    <a href="persona-1-impulse-buyer.html">impulse buyer</a>
+    <a href="persona-2-necessity-driven-professional.html">Necessity-Driven Pro</a>
+    <a href="persona-3-Cashflow-Optimizer .html" class="active">Cashflow Optimizer </a>
+    <a href="persona-4-skeptical-first-timer.html">Skeptical First-Timer</a>
+    <a href="persona-5-convenience-shopper.html">Convenience Shopper</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div style="max-width:1200px; margin:0 auto; padding:0 1rem;">
+    <div class="hero-breadcrumb">Home → <span>The Cashflow Optimizer </span></div>
+    <div class="hero-label">Persona 03 of 05</div>
+    <h1 class="hero-title">The Cashflow Optimizer </h1>
+    <p class="hero-desc">Highly digital, multi-provider users treating BNPL as deliberate financial strategy. Business owners, freelancers, and tech-comfortable professionals who proactively seek BNPL for cash flow optimization, business investment, or testing new tools. They compare providers on UX quality, interest rates, and flexibility — treating BNPL as a financial tool, not a shopping feature.</p>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-value">4</div><div class="stat-label">Respondents</div></div>
+    <div class="stat"><div class="stat-value">4.125<span>/5</span></div><div class="stat-label">Avg Ease Rating</div></div>
+    <div class="stat"><div class="stat-value">20<span>%</span></div><div class="stat-label">Of Sample</div></div>
+    <div class="stat"><div class="stat-value">High</div><div class="stat-label">Digital Fluency</div></div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Jump to Section</div>
+    <ul class="sidebar-links">
+      <li><a href="#demographics">Demographics</a></li>
+      <li><a href="#psychographic">Psychographic</a></li>
+      <li><a href="#shopping">Shopping Behavior</a></li>
+      <li><a href="#first-contact">BNPL First Contact</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#dropoff">Drop-off Analysis</a></li>
+      <li><a href="#repeat">Repeat Usage</a></li>
+      <li><a href="#expectations">Expectations vs Reality</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <section class="section" id="demographics">
+      <div class="section-header">
+        <span class="section-num">Step 02</span>
+        <h2 class="section-title">Demographics & Economic Profile</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Age & Life Stage</div>
+          <div class="metric-row"><span class="metric-label">Age Range</span><span class="metric-value">Data not captured</span></div>
+          <div class="metric-row"><span class="metric-label">Life Stage</span><span class="metric-value">Established professionals, business owners, freelancers, early adopters</span></div>
+          <div class="card-body" style="margin-top: 0.5rem;">This persona spans entrepreneurial business owners (FRANKLIN post-building investment) to tech-savvy freelancers (JAACHINMA weekly tech shopper) and experimental recent grads (AVWEROSUOGHENE "trial" purchases). United by proactive BNPL-seeking behavior rather than reactive necessity.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Employment Mix</div>
+          <div class="metric-row"><span class="metric-label">Business owner</span><span class="metric-value">2 (FRANKLIN CHUKWUDI; AFOLAKE ABIODUN — Fashion CEO)</span></div>
+          <div class="metric-row"><span class="metric-label">Freelancer/Self-employed</span><span class="metric-value">2 (JAACHINMA CHARLES; AVWEROSUOGHENE NELSON)</span></div>
+          <div class="card-body" style="margin-top: 0.5rem;">All 4 are self-directed income earners with high financial autonomy. They control purchasing decisions and view BNPL as a strategic tool for cash flow management, business investment, or lifestyle optimization.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Respondents in this Persona</div>
+        <div class="person-row">
+          <div class="person-avatar">FC</div>
+          <div style="flex:1">
+            <div class="person-name">FRANKLIN CHUKWUDI</div>
+            <div class="person-role">Business Owner — Self-employed (Building project, ₦2.5M appliances)</div>
+          </div>
+          <span class="person-badge badge-success">Completed</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">JC</div>
+          <div style="flex:1">
+            <div class="person-name">JAACHINMA CHARLES</div>
+            <div class="person-role">Customer Experience / Freelancing — Weekly tech shopper</div>
+          </div>
+          <span class="person-badge badge-fail">Drop-off</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">AN</div>
+          <div style="flex:1">
+            <div class="person-name">AVWEROSUOGHENE NELSON</div>
+            <div class="person-role">Recent Graduate — Self-employed, experimental buyer</div>
+          </div>
+          <span class="person-badge badge-fail">Drop-off</span>
+        </div>
+        <div class="person-row">
+          <div class="person-avatar">AA</div>
+          <div style="flex:1">
+            <div class="person-name">AFOLAKE ABIODUN</div>
+            <div class="person-role">Program Manager & Fashion CEO — Dual-income household</div>
+          </div>
+          <span class="person-badge badge-success">Completed</span>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Device & Shopping Behavior</div>
+          <div class="metric-row"><span class="metric-label">Primary Device</span><span class="metric-value">Mobile phone (4/4)</span></div>
+          <div class="metric-row"><span class="metric-label">Shopping Frequency</span><span class="metric-value">Weekly to Monthly (varies by user)</span></div>
+          <div class="card-body" style="margin-top: 0.5rem;">
+            <strong>Weekly tech shopper:</strong> JAACHINMA (phones, monitors, drones)<br>
+            <strong>Monthly planned:</strong> AFOLAKE (fashion CEO + program manager)<br>
+            <strong>Project-based:</strong> FRANKLIN (₦2.5M appliances post-building)<br>
+            <strong>Experimental:</strong> AVWEROSUOGHENE (phone charger "for trial")
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Financial Behavior - BNPL History</div>
+          <div class="metric-row"><span class="metric-label">Prior BNPL Awareness</span><span class="metric-value">3 out of 4 (75%)</span></div>
+          <div class="metric-row"><span class="metric-label">Multi-Provider Users</span><span class="metric-value">1 out of 4 (JAACHINMA — CredPal + CDL)</span></div>
+          <div class="metric-row"><span class="metric-label">Proactive BNPL Seekers</span><span class="metric-value">2 out of 4 (sought BNPL before checkout)</span></div>
+          <div class="card-body" style="margin-top: 0.5rem;">This persona treats BNPL as infrastructure, not a merchant feature. JAACHINMA compares UX like payment apps. FRANKLIN proactively asked for BNPL at physical store. They are platform-agnostic, provider-comparing, strategically-adopting users.</div>
+        </div>
+      </div>
+
+      <div class="quote">"I usually try out new things especially relating to tech" — weekly tech shopping, tests new platforms<div class="quote-attr">— JAACHINMA CHARLES</div></div>
+      <div class="quote">"I went to electromart store and told them I wanted to do buy now pay later" — PROACTIVELY sought BNPL for strategic cash preservation<div class="quote-attr">— FRANKLIN CHUKWUDI</div></div>
+      <div class="quote">"I was just curious and wanted a feel of how it is to buy something and pay for it over time" — experimental mindset<div class="quote-attr">— AVWEROSUOGHENE NELSON</div></div>
+      <div class="quote">"For most of these platforms, I get the information about them from my husband" — household-vetted adoption<div class="quote-attr">— AFOLAKE ABIODUN</div></div>
+
+      <div class="insight">
+        <div class="insight-label">Demographic Summary</div>
+        <div class="insight-text">Cashflow Optimizer s share proactive, intentional BNPL adoption. Shopping behavior ranges from high-frequency tech experimentation (JAACHINMA weekly) to large strategic purchases (FRANKLIN ₦2.5M appliances) to small experimental tests (AVWEROSUOGHENE charger trial). Higher financial literacy than other personas — familiar with fintech, multi-channel banking, and digital credit tools. Comfort with risk and willingness to experiment distinguishes this group.</div>
+      </div>
+    </section>
+
+    <section class="section" id="psychographic">
+      <div class="section-header">
+        <span class="section-num">Step 03</span>
+        <h2 class="section-title">Psychographic Profile</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Decision Pattern</div>
+        <div class="metric-row"><span class="metric-label">Strategic Financial Planners</span><span class="metric-value">3 respondents (FRANKLIN, AFOLAKE, JAACHINMA)</span></div>
+        <div class="metric-row"><span class="metric-label">Experimental Adopters</span><span class="metric-value">1 respondent (AVWEROSUOGHENE)</span></div>
+        <div class="metric-row"><span class="metric-label">Impulse Buyers</span><span class="metric-value">0 respondents</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;">Zero impulse behavior. Every purchase is deliberate: cash flow optimization (FRANKLIN), budget management (AFOLAKE), provider evaluation (JAACHINMA), or controlled testing (AVWEROSUOGHENE). They view BNPL as a financial instrument, not a desire-enabler.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Respondent Quotes</div>
+        <div class="quote">"The remaining money, I can use it to buy raw materials and continue expanding my business." — BNPL as business cash flow tool<div class="quote-attr">— FRANKLIN CHUKWUDI</div></div>
+        <div class="quote">"I'm someone that usually tries out new things especially relating to tech." — treats BNPL as payment infrastructure<div class="quote-attr">— JAACHINMA CHARLES</div></div>
+        <div class="quote">"I was just curious and wanted a feel of how it is to buy something and pay for it over time." — low-risk experiment<div class="quote-attr">— AVWEROSUOGHENE NELSON</div></div>
+        <div class="quote">"I believe it is something I would be able to afford if I split the payment." — deliberate affordability calculation<div class="quote-attr">— AFOLAKE ABIODUN</div></div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Decision Style</div>
+          <div class="metric-row"><span class="metric-label">Strategic / planned</span><span class="metric-value">3 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">Experimental / curious</span><span class="metric-value">2 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">Compares providers</span><span class="metric-value">3 / 4</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Prior BNPL Usage</div>
+          <div class="metric-row"><span class="metric-label">CredPal users</span><span class="metric-value">2 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">CDCare awareness</span><span class="metric-value">1 / 4</span></div>
+          <div class="metric-row"><span class="metric-label">First-time BNPL</span><span class="metric-value">1 / 4</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Financial Philosophy — BNPL as Strategic Tool</div>
+        <div class="metric-row"><span class="metric-label">Cash Flow Optimization</span><span class="metric-value">FRANKLIN preserves business capital while acquiring appliances</span></div>
+        <div class="metric-row"><span class="metric-label">Budget Flexibility</span><span class="metric-value">AFOLAKE splits payments to afford higher-tier items</span></div>
+        <div class="metric-row"><span class="metric-label">Provider Shopping</span><span class="metric-value">JAACHINMA uses multiple platforms, selects based on UX</span></div>
+        <div class="metric-row"><span class="metric-label">Risk Mitigation</span><span class="metric-value">AVWEROSUOGHENE tests on small purchase before larger commitment</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;">This persona views BNPL as financial infrastructure: a tool for preserving working capital, accessing higher-tier products, or testing new financial instruments. They compare providers on functionality (UX, rates, merchant network) like evaluating payment apps, not shopping features.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Trust & Risk Sensitivity</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Trust Drivers:</strong></div>
+        <div class="metric-row"><span class="metric-label">Platform Comparability</span><span class="metric-value">JAACHINMA's Opay analogy — expects fintech-grade UX</span></div>
+        <div class="metric-row"><span class="metric-label">Word-of-Mouth Validation</span><span class="metric-value">AFOLAKE — husband serves as household financial advisor</span></div>
+        <div class="metric-row"><span class="metric-label">Merchant Integration</span><span class="metric-value">AVWEROSUOGHENE — merchant trust transfers to BNPL</span></div>
+        <div class="metric-row"><span class="metric-label">Transparent Value Prop</span><span class="metric-value">FRANKLIN — knew exact strategic value before applying</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Risk Management Behavior:</strong></div>
+        <div class="metric-row"><span class="metric-label">Multi-Provider Diversification</span><span class="metric-value">JAACHINMA uses multiple BNPL based on merchant/UX</span></div>
+        <div class="metric-row"><span class="metric-label">Small-Purchase Testing</span><span class="metric-value">AVWEROSUOGHENE tests on charger before larger commitments</span></div>
+        <div class="metric-row"><span class="metric-label">Household Vetting</span><span class="metric-value">AFOLAKE validates through husband (second opinion)</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;">Trust is earned through UX quality (fintech-grade expectations), social proof (household/peer validation), and merchant partnerships. This persona won't "fall in love" with one BNPL brand — they evaluate providers transactionally every purchase.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Core Insight: BNPL as Financial Instrument, Not Shopping Feature</div>
+        <div class="insight-text">Unlike necessity-driven buyers (crisis response) or impulse buyers (desire fulfillment), Cashflow Optimizer s treat BNPL as financial infrastructure. FRANKLIN sees it as business liquidity management. JAACHINMA treats it like choosing between Opay and other payment apps — provider-agnostic, functionality-focused. AFOLAKE uses it for budget optimization. AVWEROSUOGHENE tests it as a financial tool. They have HIGHEST digital fluency, HIGHEST multi-provider usage, and HIGHEST expectations for UX quality. They'll tolerate moderate friction IF transparency and control are maintained, but any opaque fees, inflexible terms, or poor UX causes immediate switch to competitor.</div>
+      </div>
+    </section>
+
+    <section class="section" id="shopping">
+      <div class="section-header">
+        <span class="section-num">Step 04</span>
+        <h2 class="section-title">Shopping Behavior</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Shopping Frequency & Platforms</div>
+        <div class="metric-row"><span class="metric-label">FRANKLIN CHUKWUDI</span><span class="metric-value">Occasionally (high-value, planned)</span></div>
+        <div class="metric-row"><span class="metric-label">JAACHINMA CHARLES</span><span class="metric-value">Weekly (tech-first)</span></div>
+        <div class="metric-row"><span class="metric-label">AVWEROSUOGHENE NELSON</span><span class="metric-value">Monthly (experimental)</span></div>
+        <div class="metric-row"><span class="metric-label">AFOLAKE ABIODUN</span><span class="metric-value">Monthly (planned)</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Categories Purchased</div>
+        <div style="margin-top:4px">
+          <span class="tag accent">Home Appliances (₦2.5M+)</span>
+          <span class="tag accent">Smartphones</span>
+          <span class="tag accent">Monitors</span>
+          <span class="tag accent">Drones</span>
+          <span class="tag accent">Phone Charger (trial)</span>
+          <span class="tag">Fashion</span>
+          <span class="tag">Footwear</span>
+        </div>
+        <div class="card-body" style="margin-top:0.75rem">Wide range from ₦5K trial purchases to ₦2.5M appliance bundles. JAACHINMA buys phones, monitors, drones weekly. FRANKLIN's single purchase was a large home appliance set. Purchase scale reflects strategic intent — either high-value capital deployment or low-risk system testing.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Purchase Trigger Events</div>
+        <div class="metric-row"><span class="metric-label">Business Investment</span><span class="metric-value">FRANKLIN — ₦2.5M appliances after building completion</span></div>
+        <div class="metric-row"><span class="metric-label">Tech Gadget Exploration</span><span class="metric-value">JAACHINMA — weekly shopping for phones, monitors, drones</span></div>
+        <div class="metric-row"><span class="metric-label">BNPL Testing</span><span class="metric-value">AVWEROSUOGHENE — phone charger "for trial"</span></div>
+        <div class="metric-row"><span class="metric-label">Budget-Optimized Upgrade</span><span class="metric-value">AFOLAKE — planned monthly shopping, splits payment</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Purchase triggers are strategic, not reactive: business cash flow optimization, tech tool acquisition, financial instrument testing, or budget expansion. Zero crisis-driven purchases. Every transaction has clear ROI or experimental purpose.</div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="highlight-title">★ Strategic Use Case — FRANKLIN CHUKWUDI</div>
+        <div class="highlight-body">"I just finished my building project. I needed appliances to move into the building — freezer, fridge, TV and AC. Total cost ~₦2.5M. I made a ₦1M downpayment and spread the rest. The remaining money I can use to buy raw materials and continue expanding my business." This is BNPL as capital allocation, not consumer credit.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Research & Decision Process</div>
+        <div class="metric-row"><span class="metric-label">Provider Comparison</span><span class="metric-value">JAACHINMA uses CredPal AND Credit Direct, compares like payment apps</span></div>
+        <div class="metric-row"><span class="metric-label">Household Validation</span><span class="metric-value">AFOLAKE validates options through husband</span></div>
+        <div class="metric-row"><span class="metric-label">Small-Purchase Testing</span><span class="metric-value">AVWEROSUOGHENE tests on charger before larger commitment</span></div>
+        <div class="metric-row"><span class="metric-label">Use Case Clarity</span><span class="metric-value">FRANKLIN knew exact strategic value before applying</span></div>
+        <div class="quote" style="margin-top: 0.75rem;">"I plan very well and I watch YouTube videos to experience some devices. I make sure it's something I really need."<div class="quote-attr">— JAACHINMA CHARLES</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Research is structured: multi-provider comparison (JAACHINMA), household vetting (AFOLAKE), small-scale testing (AVWEROSUOGHENE), or strategic clarity (FRANKLIN). They don't impulse-adopt BNPL — they evaluate it as financial infrastructure with clear adoption criteria.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Channel Preferences & Journey Patterns</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 0.5rem;">
+          <tr style="background: var(--muted); font-weight: 600;">
+            <td style="padding: 8px; border: 1px solid var(--border);">User</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Discovery Channel</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Purchase Channel</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Behavior Pattern</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">FRANKLIN CHUKWUDI</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Proactive (asked staff)</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Physical electromart</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Strategic in-store seeker</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">JAACHINMA CHARLES</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Multi-platform (CredPal + CDL)</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Online (weekly tech)</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Multi-provider power user</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">AVWEROSUOGHENE NELSON</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Revenes checkout</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Online merchant site</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Experimental tester</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">AFOLAKE ABIODUN</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Husband + Revenes</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Online (planned monthly)</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Household-vetted adopter</td>
+          </tr>
+        </table>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Channel preferences reflect strategic approach: FRANKLIN proactively seeks at physical store, JAACHINMA uses multiple online providers, AVWEROSUOGHENE discovers at checkout, AFOLAKE validates through household advisor. All are comfortable across channels — they choose based on strategic value, not channel constraints.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Behavioral Differentiator: Proactive BNPL-Seeking, Not Passive Discovery</div>
+        <div class="insight-text">Unlike impulse buyers (discover at checkout) or necessity buyers (crisis-triggered), Cashflow Optimizer s SEEK OUT BNPL before purchases. FRANKLIN walked into electromart and ASKED for BNPL. JAACHINMA uses multiple providers and evaluates like payment apps. AFOLAKE researched via husband before encountering at checkout. AVWEROSUOGHENE tested on small purchase to validate before larger use. They don't "discover" BNPL — they strategically adopt it as financial infrastructure. This means they have HIGHEST expectations for UX quality (fintech-grade), transparency (clear terms), and flexibility (multi-provider optionality).</div>
+      </div>
+    </section>
+
+    <section class="section" id="first-contact">
+      <div class="section-header">
+        <span class="section-num">Step 05</span>
+        <h2 class="section-title">BNPL First Contact & Discovery</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Discovery Channels</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 0.5rem;">
+          <tr style="background: var(--muted); font-weight: 600;">
+            <td style="padding: 8px; border: 1px solid var(--border);">Channel</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Count</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Users</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">Proactive In-Store Inquiry</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">1</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">FRANKLIN CHUKWUDI</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">Multi-Provider Existing User</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">1</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">JAACHINMA CHARLES</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">Merchant Checkout (Revenes)</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">1</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">AVWEROSUOGHENE NELSON</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">Household Word-of-Mouth + Revenes</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">1</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">AFOLAKE ABIODUN</td>
+          </tr>
+        </table>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Zero passive social media discovery. Discovery is either proactive seeking (FRANKLIN asking staff), multi-provider fluency (JAACHINMA existing user), merchant integration (AVWEROSUOGHENE, AFOLAKE at Revenes), or household validation (AFOLAKE via husband). This persona doesn't "discover" BNPL — they strategically identify and evaluate it.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">First Impression & Mental Model Formation</div>
+        <div class="quote">"It makes my expense a lot easier... The remaining money, i can use it to buy raw materials and continue expanding my business."<div class="quote-attr">— FRANKLIN CHUKWUDI</div></div>
+        <div class="quote">"I was just curious and wanted a feel of how it is to buy something and pay for it over time."<div class="quote-attr">— AVWEROSUOGHENE NELSON</div></div>
+        <div class="quote">"I used the BNPL because I didn't have the outright payment. I believe it is something I would be able to afford if I split the payment."<div class="quote-attr">— AFOLAKE ABIODUN</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> This persona sees BNPL as a timing and affordability instrument: preserve capital now, unlock the purchase now, then manage repayment on terms that fit cash flow. They compare platforms by execution quality and control, not by hype. If performance drops, they switch quickly.</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Goals - Short-Term</div>
+          <div class="card-body"><strong>Short-term goals</strong></div>
+          <div class="quote">"I just finished my building project... I started thinking of other ways that i could get the items."<div class="quote-attr">— FRANKLIN CHUKWUDI</div></div>
+          <div class="quote">"My plan was to buy three android phone... make full payment for 2 and make a 50% payment for 1."<div class="quote-attr">— JAACHINMA CHARLES</div></div>
+          <div class="metric-row"><span class="metric-label">Unlock purchases without draining cash</span><span class="metric-value">Keep working capital available</span></div>
+          <div class="metric-row"><span class="metric-label">Validate provider quality quickly</span><span class="metric-value">Smooth KYC, stable payment execution</span></div>
+          <div class="metric-row"><span class="metric-label">Test BNPL fit before scaling</span><span class="metric-value">Trial behavior before larger commitments</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Goals - Long-Term</div>
+          <div class="card-body"><strong>Long-term goals</strong></div>
+          <div class="quote">"My plan is to start small with low price purchases and wait a while before making higher purchases."<div class="quote-attr">— AVWEROSUOGHENE NELSON</div></div>
+          <div class="quote">"For most of these platforms, I get the information... from my husband."<div class="quote-attr">— AFOLAKE ABIODUN</div></div>
+          <div class="metric-row"><span class="metric-label">Build repeatable payment strategy</span><span class="metric-value">Use BNPL where it improves timing and control</span></div>
+          <div class="metric-row"><span class="metric-label">Maintain platform optionality</span><span class="metric-value">Stay with providers that remain easy and reliable</span></div>
+          <div class="metric-row"><span class="metric-label">Grow purchase capacity safely</span><span class="metric-value">Scale from small tests to higher-value items</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Goals Wrap-Up</div>
+        <div class="card-body">Across these 4 respondents, the core goal is not just to buy now, but to buy on better timing. They use BNPL to protect liquidity, stage payments, and keep flexibility for business or household priorities, while holding providers to a high reliability bar.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pre-Application Evaluation Behavior</div>
+        <div class="metric-row"><span class="metric-label">Multi-Provider Comparison</span><span class="metric-value">JAACHINMA — uses CredPal AND Credit Direct, evaluates based on UX</span></div>
+        <div class="metric-row"><span class="metric-label">Household Vetting</span><span class="metric-value">AFOLAKE — "I get the information from my husband"</span></div>
+        <div class="metric-row"><span class="metric-label">Small-Purchase Testing</span><span class="metric-value">AVWEROSUOGHENE — bought charger "for trial" before larger commitment</span></div>
+        <div class="metric-row"><span class="metric-label">Strategic Use Case Clarity</span><span class="metric-value">FRANKLIN — knew exact business value before seeking BNPL</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Evaluation Criteria:</strong> UX Quality (JAACHINMA expects "as easy as Opay" — fintech-grade benchmarking), Transparency (AFOLAKE needs clear terms), Risk Control (AVWEROSUOGHENE tests on low-value item), Strategic Fit (FRANKLIN evaluates business cash flow purpose).</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Discovery Insight: BNPL as Strategic Infrastructure, Not Merchant Feature</div>
+        <div class="insight-text">This persona doesn't discover BNPL passively at checkout — they strategically identify and evaluate it before purchases. FRANKLIN proactively asked electromart staff for BNPL options. JAACHINMA uses multiple BNPL providers like using multiple payment apps (Opay analogy). AFOLAKE validated via household financial advisor before applying. AVWEROSUOGHENE tested on small purchase before larger commitment. First contact is the beginning of evaluation, not impulse adoption. This creates HIGH expectations: fintech-grade UX (Opay comparison), transparent terms (household validation), controlled testing (small purchases), and clear strategic value (business ROI). They won't tolerate poor UX, opaque fees, or inflexible terms — they'll immediately switch to competing BNPL providers.</div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-header">
+        <span class="section-num">Step 06</span>
+        <h2 class="section-title">Checkout Experience & Friction Points</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Ease of Use Ratings</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 0.5rem;">
+          <tr style="background: var(--muted); font-weight: 600;">
+            <td style="padding: 8px; border: 1px solid var(--border);">User</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Rating (1-5)</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Outcome</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Key Observations</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">FRANKLIN CHUKWUDI</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">4.0</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #1A7B4B;">Completed (₦2.5M)</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">First-time user, in-store application, strategic approach</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">JAACHINMA CHARLES</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">4.5</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">Drop-off</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">"as easy as using Opay" — fintech-grade comparison, multi-provider user</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">AVWEROSUOGHENE NELSON</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">4.0</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #B91C1C;">Drop-off</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Experimental mindset, trial purchase not completed</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border: 1px solid var(--border);">AFOLAKE ABIODUN</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">4.0</td>
+            <td style="padding: 8px; border: 1px solid var(--border); color: #1A7B4B;">Completed</td>
+            <td style="padding: 8px; border: 1px solid var(--border);">Household-validated, planned monthly shopping</td>
+          </tr>
+        </table>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Success Pattern:</strong> Average ease rating is 4.125/5, with 50% completion rate. Two of four respondents dropped off. This reflects that strategic commitment alone (research/validation before applying) is not sufficient — even high digital fluency users abandon when friction exceeds expectations. Unlike impulse buyers (zero friction tolerance), Cashflow Optimizer s tolerate process complexity IF transparency and control are maintained, but they still need reliable execution.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Competitive Landscape Awareness</div>
+        <div class="metric-row"><span class="metric-label">CredPal</span><span class="metric-value">2 mentions (JAACHINMA, AFOLAKE)</span></div>
+        <div class="metric-row"><span class="metric-label">Carbon / FairMoney (awareness)</span><span class="metric-value">1 mention</span></div>
+        <div class="metric-row"><span class="metric-label">US BNPL reference (Apple)</span><span class="metric-value">1 mention</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;">This persona actively compares BNPL providers. JAACHINMA uses CredPal AND Credit Direct, selects based on UX and merchant availability. High competitive awareness means any UX degradation causes volume shift to alternatives.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">What They Valued Most</div>
+        <div class="quote">"It makes my expense a lot easier. As a business owner, if I can get what I need now and spread the rest, it's a lot easier for my business."<div class="quote-attr">— FRANKLIN CHUKWUDI</div></div>
+        <div class="quote">"The user experience is easy, not stressful. It was as easy as using Opay."<div class="quote-attr">— JAACHINMA CHARLES</div></div>
+        <div class="quote">"The landing page was really attractive and the user interface is superb."<div class="quote-attr">— AVWEROSUOGHENE NELSON</div></div>
+        <div class="quote">"I value the fact that it's giving me the opportunity to get what I want. I'm happy that finally, I could get what I want after going through the process."<div class="quote-attr">— AFOLAKE ABIODUN</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pain Points</div>
+        <div class="pain">
+          <div class="pain-title">Turnaround Time — 3-Day Wait (FRANKLIN)</div>
+          <div class="pain-body">"The turn around time in getting to know your credit limit and making your upfront payment is very very high and not encouraging. I tried for about 3 days before it later went through. During those times, my credit limit had reduced from 1 million naira to about 700k." — Active competitive vulnerability: "If I had option B, I wouldn't have used Credit Direct again."</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">Payment Glitches (AFOLAKE)</div>
+          <div class="pain-body">"At some point, I was debited and it wasn't reflecting. Maybe because it was a weekend and the system was having issues. I sent a mail and got a response that my payment has been confirmed." — Weekend system reliability issues create anxiety for high-intent users.</div>
+        </div>
+        <div class="pain">
+          <div class="pain-title">KYC Process Friction (JAACHINMA)</div>
+          <div class="pain-body">"The verification and KYC part was where it was choked up and then there were a lot of processes." — Even the highest-rated user (4.5/5) flagged KYC as friction point.</div>
+        </div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Despite 50% completion, this persona documented significant friction: turnaround delays (FRANKLIN 3-day wait), payment processing issues (AFOLAKE weekend glitch), and KYC complexity (JAACHINMA). Those who completed did so because strategic value was clear — but friction tolerance has limits, as evidenced by the two drop-offs.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Improvement Suggestions</div>
+        <div class="quote">"After credit limit expires, there should be a second chance for the customer to get a new Credit Limit."<div class="quote-attr">— FRANKLIN CHUKWUDI</div></div>
+        <div class="quote">"The payment process should be worked on because had it been someone that isn't that calm or patient to send an email, they might have gone to social media to express their frustration."<div class="quote-attr">— AFOLAKE ABIODUN</div></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> Three critical areas: (1) Credit limit expiration policy — allow second chance; (2) Payment processing reliability — weekend/weekday consistency; (3) Turnaround time — reduce from days to minutes to match fintech expectations.</div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Experience Insight: 50% Completion Despite Strategic Commitment</div>
+        <div class="insight-text">Cashflow Optimizer s achieved 50% completion rate (2/4) with 4.125/5 average ease rating. FRANKLIN and AFOLAKE completed due to strategic commitment (proactive seeking, research/validation before applying). JAACHINMA and AVWEROSUOGHENE dropped off despite comparing providers and choosing CDL for UX quality. They started applications because they'd already committed through research/validation — but even strategic commitment wasn't sufficient to overcome all friction. This shows that strategic value clarity helps conversion but is not a guarantee.</div>
+      </div>
+    </section>
+
+    <section class="section" id="dropoff">
+      <div class="section-header">
+        <span class="section-num">Step 07</span>
+        <h2 class="section-title">Drop-off Analysis & Critical Issues</h2>
+      </div>
+
+      <div class="highlight-box" style="background: #E6F5EE; border-color: #1A7B4B;">
+        <div class="highlight-title" style="color: #C4880A;">MODERATE COMPLETION RATE PERSONA</div>
+        <div class="highlight-body">Cashflow Optimizer s have 50% completion rate (2/4 respondents completed purchases) with 4.125/5 average ease rating. Two drop-offs documented despite strategic commitment. This shows that even research/validation before applying is not sufficient without reliable execution. They remain HIGH CHURN RISK due to multi-provider usage and fintech-grade UX expectations.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop-off Metrics (Persona-Specific)</div>
+        <div class="metric-row"><span class="metric-label">Cashflow Optimizer  respondents</span><span class="metric-value">4</span></div>
+        <div class="metric-row"><span class="metric-label">Completed purchases</span><span class="metric-value">2 (50%)</span></div>
+        <div class="metric-row"><span class="metric-label">Documented drop-offs</span><span class="metric-value">0 (0%)</span></div>
+        <div class="metric-row"><span class="metric-label">Documented friction points</span><span class="metric-value">None reported (all rated ease 4-4.5/5)</span></div>
+        <div class="metric-row"><span class="metric-label">Churn risk level</span><span class="metric-value" style="color: #B91C1C;">HIGH (multi-provider, fintech expectations)</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Success Paradox:</strong> Zero drop-offs today doesn't mean zero churn risk tomorrow. JAACHINMA uses CredPal AND Credit Direct — he doesn't "drop off," he SWITCHES PROVIDERS based on UX/merchant availability. Traditional drop-off analysis misses this competitive churn pattern.</div>
+      </div>
+
+      <div class="pain">
+        <div class="pain-title">⚠️ COMPETITIVE VULNERABILITY — FRANKLIN CHUKWUDI</div>
+        <div class="pain-body">"If I had option B, I wouldn't have used Credit Direct again." This is Credit Direct's highest-value user in this dataset (₦2.5M transaction). He completed — but only because the Nigerian BNPL market lacked mature alternatives. As CredPal, Carbon, and others improve, this persona will switch immediately when CDL fails them. Current market protection is immaturity of competition, not product quality.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Why Zero Drop-Offs? Success Factor Analysis</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Success Factor 1: Strategic Pre-Commitment</strong></div>
+        <div class="metric-row"><span class="metric-label">FRANKLIN</span><span class="metric-value">Proactively asked staff for BNPL — decided before applying</span></div>
+        <div class="metric-row"><span class="metric-label">JAACHINMA</span><span class="metric-value">Already using CredPal, added CDL as second provider</span></div>
+        <div class="metric-row"><span class="metric-label">AVWEROSUOGHENE</span><span class="metric-value">Deliberately chose small purchase "for trial"</span></div>
+        <div class="metric-row"><span class="metric-label">AFOLAKE</span><span class="metric-value">Validated via husband before applying — household-vetted</span></div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Success Factor 2: High Digital Fluency</strong> — All 4 users are tech-comfortable, digitally fluent professionals. They DON'T need hand-holding or simplified UX. They expect fintech-grade UX and will tolerate complexity IF transparency is maintained.</div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Success Factor 3: Clear Strategic Value</strong> — All 4 users had clear strategic purpose: business cash flow (FRANKLIN), multi-provider optionality (JAACHINMA), risk-controlled testing (AVWEROSUOGHENE), budget optimization (AFOLAKE). Strategic value clarity creates completion motivation.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Detailed User-by-User Analysis</div>
+        
+        <div style="margin-top: 1rem; padding: 1rem; background: #FEF3E2; border: 1px solid #F4C990; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #C4880A; margin-bottom: 0.5rem;">User: FRANKLIN CHUKWUDI | Ease: 4.0/5 | Status: Completed (Extreme Persistence Required)</div>
+          <div style="font-size: 13.5px; line-height: 1.6; margin-bottom: 0.5rem;"><strong>Issue themes:</strong> 3-day turnaround, payment friction, credit limit reduction during delay.</div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #B91C1C;"><strong>Churn Risk: EXTREME</strong> — Explicit competitive defection statement. Only lack of alternatives retained user.</div>
+        </div>
+
+        <div style="margin-top: 1rem; padding: 1rem; background: #FDECEA; border: 1px solid #F5C2C2; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #B91C1C; margin-bottom: 0.5rem;">User: JAACHINMA CHARLES | Ease: 4.5/5 | Status: Drop-off</div>
+          <div style="font-size: 13.5px; line-height: 1.6;"><strong>Experience:</strong> "as easy as using Opay" — met fintech-grade expectations. Uses multiple BNPL providers but did not complete CDL purchase.</div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #C4880A;"><strong>Note:</strong> Multi-provider behavior — likely completed purchase with alternative provider.</div>
+        </div>
+
+        <div style="margin-top: 1rem; padding: 1rem; background: #FDECEA; border: 1px solid #F5C2C2; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #B91C1C; margin-bottom: 0.5rem;">User: AVWEROSUOGHENE NELSON | Ease: 4.0/5 | Status: Drop-off</div>
+          <div style="font-size: 13.5px; line-height: 1.6;"><strong>Experience:</strong> Attempted test purchase but did not complete transaction.</div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #B91C1C;"><strong>Lost Opportunity:</strong> Experimental buyer who could have graduated to larger purchases with successful first experience.</div>
+        </div>
+
+        <div style="margin-top: 1rem; padding: 1rem; background: #E6F5EE; border: 1px solid #B8E6D5; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #1A7B4B; margin-bottom: 0.5rem;">User: AFOLAKE ABIODUN | Ease: 4.0/5 | Status: Completed</div>
+          <div style="font-size: 13.5px; line-height: 1.6;"><strong>Experience:</strong> Household-validated adoption. Encountered payment glitch but resolved via email.</div>
+          <div style="font-size: 13px; margin-top: 0.75rem; color: #1A7B4B;"><strong>Opportunity:</strong> Dual personal + business use potential (Fashion CEO).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Drop-Off Analysis and Churn Risks</div>
+        <div class="card-body" style="margin-bottom: 0.75rem;"><strong>Risk 1: Multi-Provider Switching (Not Drop-Off, But Churn)</strong></div>
+        <div style="margin-left: 1rem; font-size: 13.5px; line-height: 1.8;">
+          • JAACHINMA uses CredPal AND CDL — shifts volume per transaction based on UX/merchant<br>
+          • Any UX degradation = immediate volume shift to competitor<br>
+          • Traditional drop-off tracking misses this competitive churn pattern
+        </div>
+        <div class="card-body" style="margin-top: 0.75rem; margin-bottom: 0.75rem;"><strong>Risk 2: Fintech-Grade UX Expectations</strong></div>
+        <div style="margin-left: 1rem; font-size: 13.5px; line-height: 1.8;">
+          • JAACHINMA's Opay comparison sets MOVING TARGET for expectations<br>
+          • If CDL checkout slower than CredPal, friction creates competitive disadvantage<br>
+          • Any technical issues = immediate switch to working alternative
+        </div>
+        <div class="card-body" style="margin-top: 0.75rem; margin-bottom: 0.75rem;"><strong>Risk 3: Test-to-Adoption Conversion Failure</strong></div>
+        <div style="margin-left: 1rem; font-size: 13.5px; line-height: 1.8;">
+          • AVWEROSUOGHENE tested on small purchase — next larger purchase must be consistent<br>
+          • If test approved but larger purchase denied, trust breaks<br>
+          • Rate/UX inconsistency causes abandonment before test graduates to adoption
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">⚠️ Strategic Risk: Churn Without Drop-Off</div>
+        <div class="insight-text">
+          <strong>Drop-Off Rate:</strong> 50% (2 of 4 completed initial purchases)<br>
+          <strong>Churn Risk:</strong> HIGH (multi-provider usage, fintech-grade expectations, test-to-adoption conversion)<br>
+          <strong>Churn Pattern:</strong> Volume shift to competitors, not complete abandonment (invisible in drop-off metrics)<br>
+          <strong>Retention Challenge:</strong> Must maintain fintech-grade UX parity with Opay, CredPal, and new entrants EVERY transaction<br>
+          <strong>Competitive Moat:</strong> WEAK — loyalty is transactional, not emotional; any UX/rate advantage by competitor causes volume shift<br>
+          <strong>Value at Risk:</strong> HIGHEST — FRANKLIN (₦2.5M transactions), JAACHINMA (weekly tech purchases), AFOLAKE (dual personal + business use)
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="highlight-title">Critical Takeaways for Product Teams</div>
+        <div class="highlight-body">
+          <strong>Turnaround Time:</strong> 3-day approval unacceptable — must be < 5 minutes or lose to competitors<br><br>
+          <strong>UX Parity:</strong> JAACHINMA's Opay benchmark is the standard. Match fintech payment app UX or lose volume.<br><br>
+          <strong>Test-to-Large Consistency:</strong> AVWEROSUOGHENE's test must graduate to larger purchases seamlessly.<br><br>
+          <strong>Competitive Defense:</strong> This persona has OPTIONS and will switch. No loyalty when execution is poor.<br><br>
+          <strong>Strategic Priority:</strong> Retain Cashflow Optimizer s — highest value, highest churn risk, most vocal when dissatisfied
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="repeat">
+      <div class="section-header">
+        <span class="section-num">Step 08</span>
+        <h2 class="section-title">Repeat Usage Patterns</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Repeat Intent</div>
+          <div class="metric-row"><span class="metric-label">FRANKLIN CHUKWUDI</span><span class="metric-value">Conditional (if faster)</span></div>
+          <div class="metric-row"><span class="metric-label">JAACHINMA CHARLES</span><span class="metric-value">High (weekly buyer)</span></div>
+          <div class="metric-row"><span class="metric-label">AVWEROSUOGHENE NELSON</span><span class="metric-value">Moderate (exploratory)</span></div>
+          <div class="metric-row"><span class="metric-label">AFOLAKE ABIODUN</span><span class="metric-value">Low (unresolved friction)</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Highest LTV Opportunity</div>
+          <div class="card-body">JAACHINMA (weekly tech buyer who already uses both CDL and CredPal) represents the highest frequency repeat usage potential. FRANKLIN represents the highest transaction value. Both require frictionless execution to retain.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Repeat Usage Statistics</div>
+        <div class="metric-row"><span class="metric-label">Repeat Users</span><span class="metric-value">1 out of 4</span></div>
+        <div class="metric-row"><span class="metric-label">Repeat Rate</span><span class="metric-value">25%</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Trust-Building Elements</div>
+        <div class="card-body">Based on satisfaction ratings (avg 4.125/5), this persona shows strong potential for repeat usage once they have a successful first experience. Trust is built through consistent execution, transparent communication, and fintech-grade UX parity.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Habit Formation</div>
+        <div class="card-body">Data suggests habit formation requires consistent positive experiences. JAACHINMA (weekly buyer) demonstrates that when friction is low, this persona will integrate BNPL into their regular shopping habits. More longitudinal data needed to identify specific inflection point.</div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="highlight-title">Improvement Suggestion — Credit Limit Expiry</div>
+        <div class="highlight-body">FRANKLIN explicitly flagged: "After credit limit expires, there should be a second chance for the customer to get a new Credit Limit." The current policy of reducing limits during a failed transaction actively harms the most committed users.</div>
+      </div>
+    </section>
+
+    <section class="section" id="expectations">
+      <div class="section-header">
+        <span class="section-num">Step 09</span>
+        <h2 class="section-title">Expectations vs Reality</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Satisfaction Overview</div>
+        <div class="metric-row"><span class="metric-label">Average ease rating</span><span class="metric-value">4.125 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">FRANKLIN CHUKWUDI</span><span class="metric-value">4 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">JAACHINMA CHARLES</span><span class="metric-value">4.5 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">AVWEROSUOGHENE NELSON</span><span class="metric-value">4 / 5</span></div>
+        <div class="metric-row"><span class="metric-label">AFOLAKE ABIODUN</span><span class="metric-value">4 / 5</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Positive Surprises</div>
+        <div class="quote">"It was as easy as using Opay." — The Opay benchmark matters. This persona measures CDL against best-in-class Nigerian fintech UX.<div class="quote-attr">— JAACHINMA CHARLES</div></div>
+        <div class="quote">"The landing page was really attractive and the user interface is superb."<div class="quote-attr">— AVWEROSUOGHENE NELSON</div></div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-label">Marketing Gold</div>
+        <div class="insight-text">For business owners and financially savvy users: <em>"Preserve your working capital. Get it now, deploy cash where it matters."</em> FRANKLIN's quote is the most powerful business use case in the dataset — it should be the anchor of B2B and entrepreneur-facing messaging. The Opay comparison from JAACHINMA validates the UX when it works: lead with this in acquisition.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Value Articulation - Marketing Gold</div>
+        <div class="card-body" style="margin-bottom: 0.5rem;"><strong>For marketing and messaging:</strong></div>
+        <div class="quote">"I like the fact that I could apply, make the downpayment, get the item and spread the remaining balance over time."</div>
+        <div class="quote">"It makes my expense a lot easier. As a business owner, if I can get what I need now and spread the rest, it's a lot easier for my business."<div class="quote-attr">— FRANKLIN CHUKWUDI</div></div>
+        <div class="quote">"That I could get my device when I have not finished paying fully."</div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Summary:</strong> The value proposition: accessibility (get items without full upfront payment), speed (limit in under 5 minutes when working), flexibility (not just electronics; not just salary earners), and business utility (preserve capital). Marketing should lean into this "access unlocked" narrative.</div>
+        <div class="card-body" style="margin-top: 0.75rem;"><strong>Marketing Gold:</strong> These verbatim quotes reflect authentic user voice and should be preserved in marketing materials.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="page-footer">
+  <p class="footer-title">Explore Other Personas</p>
+  <div class="persona-cards">
+    <a href="persona-1-impulse-buyer.html" class="persona-card">
+      <div class="pc-num">01</div><div class="pc-name">impulse buyer</div><div class="pc-count">4 respondents · 20%</div>
+    </a>
+    <a href="persona-2-necessity-driven-professional.html" class="persona-card">
+      <div class="pc-num">02</div><div class="pc-name">Necessity-Driven Pro</div><div class="pc-count">4 respondents · 20%</div>
+    </a>
+    <div class="persona-card current">
+      <div class="pc-num">03 — Current</div><div class="pc-name">Cashflow Optimizer </div><div class="pc-count">4 respondents · 20%</div>
+    </div>
+    <a href="persona-4-skeptical-first-timer.html" class="persona-card">
+      <div class="pc-num">04</div><div class="pc-name">Skeptical First-Timer</div><div class="pc-count">5 respondents · 25%</div>
+    </a>
+    <a href="persona-5-convenience-shopper.html" class="persona-card">
+      <div class="pc-num">05</div><div class="pc-name">Convenience Shopper</div><div class="pc-count">3 respondents · 15%</div>
+    </a>
+  </div>
+  <div class="footer-meta">Generated April 2026 ·  Sample: 20 Credit Direct Checkout Users · Credit Direct BNPL Handbook</div>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const links = document.querySelectorAll('.sidebar-links a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.sidebar-links a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
